@@ -9,6 +9,7 @@ import {
   type Locale,
 } from "@/lib/i18n-config";
 import { isProductSlug } from "@/lib/products";
+import { productAppUrl } from "@/lib/product-links";
 import { pageMeta } from "@/lib/seo";
 import { ProductViewTracker } from "@/components/AnalyticsTrackers";
 
@@ -75,6 +76,7 @@ export default async function ProductRoute({ params }: Props) {
           eyebrow: `${d.nav.products} / ${p.name} / ${statusLabel}`,
           status,
           p,
+          appUrl: productAppUrl(slug),
           c: d.common,
           homeLabel: d.nav.home,
           productsLabel: d.nav.products,

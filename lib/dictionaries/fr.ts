@@ -67,6 +67,7 @@ const frRaw = {
     "sellOrImplement": "Vendre ou implémenter",
     "requestQuote": "Demander un devis",
     "requestQuoteArrow": "Demander un devis →",
+    "openMenuApp": "Ouvrir ESTINAD Menu →",
     "availableLabel": "Disponible",
     "comingSoonLabel": "Bientôt disponible",
     "registerInterest": "Manifestez votre intérêt →"
@@ -513,6 +514,7 @@ const frRaw = {
       "cardDescriptions": {
         "retail": "Gestion retail tout-en-un pour magasins modernes. Caisse, stocks, commandes, clients et analytique — parfaitement synchronisés.",
         "restaurant": "Opérations restaurant pour la salle, la cuisine et les commandes — sur la plateforme ESTINAD.",
+        "menu": "Un menu QR en arabe, français et anglais — mis à jour dès qu’un plat est épuisé.",
         "inventory": "Contrôle des stocks : réceptions, transferts et inventaires précis.",
         "central": "Synchronisation, accès distant et gestion centrale multi-sites.",
         "invoices": "Facturation claire pour les équipes qui ont besoin de documents nets et de suivi des encaissements.",
@@ -1464,6 +1466,224 @@ const frRaw = {
           }
         ],
         "ctaTitle": "Mettez ESTINAD Clinique sur vos opérations."
+      },
+      "menu": {
+        "glyph": "EM",
+        "vertical": "Restauration",
+        "name": "ESTINAD Menu",
+        "short": "Menu",
+        "oneLiner": "Un menu QR pour restaurants et cafés — arabe, français et anglais, mis à jour dès qu’un plat est épuisé.",
+        "positioning": "ESTINAD Menu transforme la carte imprimée en un menu QR rapide, hébergé dans le cloud. Le client scanne le code de sa table et lit la carte en arabe, en français ou en anglais sans rien installer ; le gérant change les prix, les photos et la disponibilité depuis son téléphone. C’est le premier module d’ESTINAD Restaurant : le menu est gratuit à exploiter, et la commande à table, l’écran cuisine puis la caisse suivent sur la même plateforme.",
+        "byline": "ESTINAD Menu par ESTINAD",
+        "problem": {
+          "eyebrow": "Le problème du secteur",
+          "title": "Les cartes imprimées vieillissent plus vite que la cuisine.",
+          "body": "Les prix changent, les plats s’épuisent et le papier reste le même : le client commande ce qui n’existe plus et le personnel répète les corrections tout le service."
+        },
+        "localFirst": {
+          "eyebrow": "Menu hébergé dans le cloud",
+          "title": "Assez léger pour le réseau mobile.",
+          "body": "Le menu client est une page rapide rendue côté serveur, ouverte depuis un scan, qui conserve la dernière bonne version sur l’appareil et ne demande ni compte, ni application, ni donnée personnelle.",
+          "points": [
+            "Menu rendu côté serveur, rien à installer",
+            "Dernier menu valide conservé hors ligne",
+            "Arabe RTL, français et anglais dès le premier jour"
+          ]
+        },
+        "worksWith": {
+          "eyebrow": "Compatibilité",
+          "title": "Le premier module d’ESTINAD Restaurant.",
+          "items": [
+            {
+              "name": "ESTINAD Restaurant",
+              "href": "/products/restaurant",
+              "role": "Commande à table, écran cuisine et caisse"
+            },
+            {
+              "name": "ESTINAD Central",
+              "href": "/products/central",
+              "role": "Catalogue partagé et visibilité centrale"
+            }
+          ]
+        },
+        "multiLocation": {
+          "eyebrow": "Multi-établissements",
+          "title": "Un menu par établissement, un catalogue derrière.",
+          "body": "Chaque établissement garde son menu, ses tables et ses QR codes, tandis que le catalogue reste partagé avec ESTINAD Central : une nouvelle adresse ou un passage à la caisse ne veut pas dire ressaisir la carte."
+        },
+        "implementation": {
+          "eyebrow": "Mise en place",
+          "title": "En ligne en une après-midi.",
+          "steps": [
+            { "t": "Cadrage", "d": "Établissement, langues et premières catégories." },
+            { "t": "Saisie", "d": "Articles, photos et prix depuis un téléphone." },
+            { "t": "Publication", "d": "Le menu s’ouvre sur son lien court." },
+            { "t": "Impression", "d": "Autocollants de table et planche A4." },
+            { "t": "Service", "d": "Bascules épuisé et prix ajustés en direct." }
+          ]
+        },
+        "partnerCta": {
+          "title": "Vous ouvrez un café ou un restaurant ?",
+          "body": "Nous accompagnons les établissements pilotes à la main : saisie du menu, autocollants QR et prise en main avec l’équipe.",
+          "label": "Parler d’ESTINAD Menu",
+          "href": "/company/contact"
+        },
+        "proof": {
+          "eyebrow": "Pilote",
+          "title": "Conçu pour le service, pas pour un argumentaire.",
+          "body": "ESTINAD Menu fonctionne avec des établissements pilotes. Cette page décrit le produit tel qu’il est déployé — la commande à table et la sortie cuisine sont la phase suivante.",
+          "label": "Produit pilote"
+        },
+        "icpTitle": "Pour qui",
+        "icpHeader": "Conçu pour les établissements dont la carte change plus vite que l’impression.",
+        "icp": [
+          "Cafés, fast-foods et pizzerias",
+          "Restaurants avec service en salle et carte imprimée",
+          "Gérants qui ajustent un prix ou une rupture chaque jour"
+        ],
+        "useCasesTitle": "Cas d’usage principaux",
+        "useCasesHeader": "Le travail qu’il remplace d’abord.",
+        "useCases": [
+          "Changer un prix sans réimprimer la carte",
+          "Marquer un plat épuisé pendant le service",
+          "Un QR par table, numéro de table intégré",
+          "Une carte lisible en arabe, français et anglais",
+          "Imprimer autocollants et planche A4 en quelques minutes"
+        ],
+        "visualEyebrow": "Concept visuel",
+        "visualTitle": "Un seul éditeur de menu. Toutes les tables couvertes.",
+        "visualCaption": "Concept d’interface illustratif · ESTINAD Menu",
+        "visualSidebar": [
+          "Tableau de bord",
+          "Menu",
+          "Tables",
+          "QR codes",
+          "Réglages"
+        ],
+        "visualKpis": [
+          "Scans aujourd’hui",
+          "Scans 7 jours",
+          "Articles"
+        ],
+        "visualChart": "Activité du menu",
+        "workflowsEyebrow": "Flux clés",
+        "workflowsTitle": "Trois flux qui font le service.",
+        "workflowsIntro": "Publier, ajuster, imprimer — la boucle qu’un établissement répète vraiment.",
+        "workflows": [
+          {
+            "title": "Publier",
+            "steps": [
+              "Créer catégories et articles en trois langues",
+              "Ajouter photos et prix en DZD",
+              "Publier le menu sur son lien court",
+              "Partager le lien ou imprimer le QR"
+            ]
+          },
+          {
+            "title": "Ajuster",
+            "steps": [
+              "Ouvrir l’éditeur depuis un téléphone",
+              "Marquer un plat épuisé en un geste",
+              "Modifier un prix sur place",
+              "Le client voit le changement au scan suivant"
+            ]
+          },
+          {
+            "title": "Imprimer",
+            "steps": [
+              "Ajouter tables et zones",
+              "Générer un QR par table",
+              "Télécharger les autocollants PNG ou SVG",
+              "Imprimer la planche A4 pour la salle"
+            ]
+          }
+        ],
+        "featuresEyebrow": "Groupes de fonctionnalités",
+        "featuresTitle": "Organisé par ce que fait l’établissement, pas par listes de fonctions.",
+        "featureClusters": [
+          {
+            "title": "Édition du menu",
+            "description": "La carte, modifiable depuis un téléphone.",
+            "points": [
+              "Catégories, articles et prix en DZD",
+              "Noms et descriptions en trois langues",
+              "Photos redimensionnées automatiquement",
+              "Bascules épuisé et masqué"
+            ]
+          },
+          {
+            "title": "QR et tables",
+            "description": "Des codes qui survivent à une refonte.",
+            "points": [
+              "Liens courts stables pour chaque code",
+              "Un QR par table, un pour l’établissement",
+              "Planche A4 imprimable, PNG et SVG",
+              "Régénérer un code en cas d’abus"
+            ]
+          },
+          {
+            "title": "Expérience client",
+            "description": "Rapide sur une connexion faible.",
+            "points": [
+              "Sans installation, sans compte, sans donnée",
+              "Arabe RTL, français et anglais",
+              "Recherche sur toute la carte",
+              "Dernier menu conservé hors ligne"
+            ]
+          }
+        ],
+        "deployEyebrow": "Déploiement",
+        "deployTitle": "Menu cloud aujourd’hui. Commande locale ensuite.",
+        "deployment": [
+          "Menu client hébergé dans le cloud sur son lien court",
+          "Administration dans le navigateur, mobile d’abord",
+          "La commande à table se synchronise avec le serveur local (phase suivante)"
+        ],
+        "integEyebrow": "Intégrations",
+        "integTitle": "Connecté à l’écosystème et au matériel.",
+        "integrations": [
+          "Catalogue ESTINAD Central",
+          "Base cloud Supabase",
+          "Autocollants QR et impression A4",
+          "Imprimantes thermiques cuisine (phase suivante)"
+        ],
+        "faqEyebrow": "FAQ",
+        "faqTitle": "Les questions que posent les gérants.",
+        "faq": [
+          {
+            "q": "Le client doit-il installer quelque chose ?",
+            "a": "Non. Le menu s’ouvre dans le navigateur du téléphone depuis le QR, sans compte, sans application et sans donnée personnelle."
+          },
+          {
+            "q": "Quelles langues sont prises en charge ?",
+            "a": "Arabe, français et anglais dès le premier jour, avec une mise en page de droite à gauche et un repli sur la langue par défaut de l’établissement si une traduction manque."
+          },
+          {
+            "q": "Le menu fonctionne-t-il avec une connexion faible ?",
+            "a": "Le dernier menu est conservé sur l’appareil : il s’ouvre encore quand le réseau tombe."
+          },
+          {
+            "q": "Que se passe-t-il quand un plat est épuisé ?",
+            "a": "Le gérant bascule l’interrupteur dans l’administration et l’article apparaît indisponible au scan suivant."
+          },
+          {
+            "q": "Peut-on imprimer des autocollants de table ?",
+            "a": "Oui. Chaque table a son code, téléchargeable en PNG ou SVG, avec une planche A4 prête à imprimer."
+          },
+          {
+            "q": "La commande à table est-elle incluse ?",
+            "a": "Pas encore. La commande, la sortie cuisine et la caisse arrivent avec la phase ESTINAD Restaurant ; le menu partage déjà le catalogue utilisé par ces modules."
+          },
+          {
+            "q": "Combien ça coûte ?",
+            "a": "Le menu est gratuit à exploiter, avec une mention ESTINAD. Une offre payante sans branding, avec statistiques et commande, est en cours de tarification avec les établissements pilotes."
+          },
+          {
+            "q": "Où se trouve l’application ?",
+            "a": "ESTINAD Menu est en ligne sur menu.estinad.com. Demandez un accès et nous ouvrons un établissement pour vous."
+          }
+        ],
+        "ctaTitle": "Mettez votre menu sur la table."
       },
       "inventory": {
         "name": "ESTINAD Inventory",

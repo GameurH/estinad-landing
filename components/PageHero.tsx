@@ -12,8 +12,8 @@ export function PageHero({
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
-  cta?: { label: string; href: string };
-  secondaryCta?: { label: string; href: string };
+  cta?: { label: string; href: string; external?: boolean };
+  secondaryCta?: { label: string; href: string; external?: boolean };
 }) {
   return (
     <section className="relative overflow-hidden hairline-b">
@@ -35,20 +35,42 @@ export function PageHero({
           {(cta || secondaryCta) && (
             <div className="mt-8 flex flex-wrap gap-3">
               {cta && (
-                <Link
-                  href={cta.href}
-                  className="inline-flex items-center h-11 px-5 text-sm font-medium bg-accent text-base hover:bg-accent-dim border border-accent transition-colors"
-                >
-                  {cta.label}
-                </Link>
+                cta.external ? (
+                  <a
+                    href={cta.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center h-11 px-5 text-sm font-medium bg-accent text-base hover:bg-accent-dim border border-accent transition-colors"
+                  >
+                    {cta.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={cta.href}
+                    className="inline-flex items-center h-11 px-5 text-sm font-medium bg-accent text-base hover:bg-accent-dim border border-accent transition-colors"
+                  >
+                    {cta.label}
+                  </Link>
+                )
               )}
               {secondaryCta && (
-                <Link
-                  href={secondaryCta.href}
-                  className="inline-flex items-center h-11 px-5 text-sm text-ivory border border-line-strong hover:border-ivory/40 transition-colors"
-                >
-                  {secondaryCta.label}
-                </Link>
+                secondaryCta.external ? (
+                  <a
+                    href={secondaryCta.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center h-11 px-5 text-sm text-ivory border border-line-strong hover:border-ivory/40 transition-colors"
+                  >
+                    {secondaryCta.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={secondaryCta.href}
+                    className="inline-flex items-center h-11 px-5 text-sm text-ivory border border-line-strong hover:border-ivory/40 transition-colors"
+                  >
+                    {secondaryCta.label}
+                  </Link>
+                )
               )}
             </div>
           )}

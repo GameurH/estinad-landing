@@ -52,7 +52,7 @@ function FeaturedRetailCard({
   description: string;
 }) {
   const L = (href: string) => lp(locale, href);
-  const src = productMedia.retail.featured;
+  const src = productMedia.retail?.featured ?? "/images/products/retail-image.png";
 
   return (
     <Link

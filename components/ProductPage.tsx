@@ -33,6 +33,7 @@ export type ProductPageData = {
   c: Dictionary["common"];
   homeLabel: string;
   productsLabel: string;
+  appUrl?: string;
   retailLanding?: RetailLandingCopy;
   restaurantLanding?: RestaurantLandingCopy;
   invoicesLanding?: InvoicesLandingCopy;
@@ -50,6 +51,7 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
     retailLanding,
     restaurantLanding,
     invoicesLanding,
+    appUrl,
   } = data;
   const L = (href: string) => lp(locale, href);
   const isAvailable = status === "available";
@@ -115,9 +117,11 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
             title={p.byline}
             intro={p.oneLiner}
             cta={
-              isAvailable
-                ? { label: c.requestQuoteArrow, href: L(`/quote?product=${slug}`) }
-                : { label: c.registerInterest, href: L("/company/contact") }
+              appUrl
+                ? { label: c.openMenuApp, href: appUrl, external: true }
+                : isAvailable
+                  ? { label: c.requestQuoteArrow, href: L(`/quote?product=${slug}`) }
+                  : { label: c.registerInterest, href: L("/company/contact") }
             }
             secondaryCta={
               isAvailable
@@ -372,7 +376,21 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
                 {p.ctaTitle}
               </h2>
               <div className="mt-7 flex flex-wrap gap-3">
-                {isAvailable ? (
+                {appUrl ? (
+                  <>
+                    <a
+                      href={appUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full text-[0.9375rem] font-medium tracking-tight transition-all duration-150 select-none active:scale-[0.98] bg-ink text-bg hover:bg-ink/85"
+                    >
+                      {c.openMenuApp}
+                    </a>
+                    <Button href={L("/products")} variant="secondary">
+                      {c.exploreProductsArrow}
+                    </Button>
+                  </>
+                ) : isAvailable ? (
                   <>
                     <Button href={L(`/quote?product=${slug}`)}>{c.requestQuoteArrow}</Button>
                     <Button href={L(`/products/${slug}/pricing`)} variant="secondary">

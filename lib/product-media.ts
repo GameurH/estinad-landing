@@ -1,7 +1,7 @@
 import type { ProductSlug } from "@/lib/i18n-config";
 
 /** 3D product visuals — keep filenames stable; swap files to refresh art. */
-export const productMedia = {
+export const productMedia: Partial<Record<ProductSlug, { icon: string; featured?: string }>> = {
   retail: {
     featured: "/images/products/retail-image.png",
     icon: "/images/products/retail-image.png",
@@ -24,14 +24,13 @@ export const productMedia = {
   central: {
     icon: "/images/products/central-icon.png",
   },
-} as const satisfies Record<
-  ProductSlug,
-  { icon: string; featured?: string }
->;
+};
+// ESTINAD Menu has no 3D art yet; its card renders with the line icon only.
 
 /** Showcase grid order under the featured Retail card. */
 export const portfolioGridOrder: ProductSlug[] = [
   "restaurant",
+  "menu",
   "inventory",
   "central",
   "invoices",
