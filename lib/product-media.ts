@@ -9,6 +9,9 @@ export const productMedia: Partial<Record<ProductSlug, { icon: string; featured?
   restaurant: {
     icon: "/images/products/restaurant-icon.png",
   },
+  menu: {
+    icon: "/estinad-menu-logo-trimmed.png",
+  },
   inventory: {
     icon: "/images/products/inventory-icon.png",
   },

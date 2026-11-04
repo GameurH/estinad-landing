@@ -68,6 +68,7 @@ const frRaw = {
     "requestQuote": "Demander un devis",
     "requestQuoteArrow": "Demander un devis →",
     "openMenuApp": "Ouvrir ESTINAD Menu →",
+    "openApp": "Ouvrir l’app",
     "availableLabel": "Disponible",
     "comingSoonLabel": "Bientôt disponible",
     "registerInterest": "Manifestez votre intérêt →"

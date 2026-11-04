@@ -36,6 +36,7 @@ export default async function ProductsPage({ params }: Props) {
           description: idx.description,
           statuses: idx.statuses,
           viewProduct: idx.viewProduct,
+          openApp: d.common.openApp,
           cardDescriptions: idx.cardDescriptions,
         }}
         variant="full"

@@ -13,6 +13,7 @@ import {
   roadmapSlugs,
   type ProductStatus,
 } from "@/lib/i18n-config";
+import { productAppUrl } from "@/lib/product-links";
 import {
   availableProductSlugs,
   listedProductSlugs,
@@ -62,7 +63,8 @@ export function primaryNavItems(d: Dictionary): PrimaryNavItem[] {
 export function productsNav(d: Dictionary): NavItem[] {
   return listedProductSlugs().map((slug) => ({
     label: d.products.items[slug].name,
-    href: productHref(slug),
+    // Live apps open directly; products without a standalone app go to their page.
+    href: productAppUrl(slug) ?? productHref(slug),
     desc: d.products.items[slug].oneLiner,
   }));
 }
@@ -77,7 +79,7 @@ export type FooterProductItem = {
 export function footerProductsNav(d: Dictionary): FooterProductItem[] {
   return listedProductSlugs().map((slug) => ({
     label: d.products.items[slug].name,
-    href: productHref(slug),
+    href: productAppUrl(slug) ?? productHref(slug),
     status: productStatus[slug],
     statusLabel: d.products.index.statuses[productStatus[slug]],
   }));

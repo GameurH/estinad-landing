@@ -43,6 +43,7 @@ export const en = {
     requestQuote: "Request a quote",
     requestQuoteArrow: "Request a quote →",
     openMenuApp: "Open ESTINAD Menu →",
+    openApp: "Open app",
     seePlatform: "See the platform",
     explorePlatform: "Explore the platform →",
     viewPricing: "View pricing",

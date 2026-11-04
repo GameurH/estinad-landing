@@ -4,6 +4,7 @@ import { ProductStatusBadge } from "@/components/products/ProductStatusBadge";
 import { productIcon } from "@/components/nav/ProductIcons";
 import { lp, PRODUCTS_HUB_HREF, productHref, type Locale, type ProductSlug, type ProductStatus } from "@/lib/i18n-config";
 import { portfolioGridOrder, productMedia } from "@/lib/product-media";
+import { productAppUrl } from "@/lib/product-links";
 import type { ProductCard } from "@/lib/nav";
 
 export type ProductPortfolioLabels = {
@@ -12,6 +13,7 @@ export type ProductPortfolioLabels = {
   description: string;
   statuses: Record<ProductStatus, string>;
   viewProduct: string;
+  openApp?: string;
   exploreAll?: string;
   cardDescriptions?: Partial<Record<ProductSlug, string>>;
 };
@@ -122,21 +124,26 @@ function PortfolioProductCard({
   locale,
   statusLabel,
   viewProductLabel,
+  appLabel,
   description,
 }: {
   product: ProductCard;
   locale: Locale;
   statusLabel: string;
   viewProductLabel: string;
+  appLabel?: string;
   description: string;
 }) {
   const L = (href: string) => lp(locale, href);
   const media = productMedia[product.slug as ProductSlug];
   const iconSrc = media?.icon;
+  // A product that runs as a standalone app opens directly from its card.
+  const appHref = productAppUrl(product.slug as ProductSlug);
+  const label = appHref ? (appLabel ?? viewProductLabel) : viewProductLabel;
 
   return (
     <Link
-      href={L(productHref(product.slug))}
+      href={appHref ?? L(productHref(product.slug))}
       className="group relative isolate flex min-h-[220px] flex-col overflow-hidden rounded-[24px] border border-line bg-card p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-line-strong hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:min-h-[240px] sm:p-6"
     >
       <div className="relative z-10 flex items-start justify-between gap-3">
@@ -158,7 +165,7 @@ function PortfolioProductCard({
           {description}
         </p>
         <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink/80 transition-colors duration-300 group-hover:text-ink">
-          {viewProductLabel}
+          {label}
           <span className="inline-block transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
             →
           </span>
@@ -248,6 +255,7 @@ export function ProductPortfolio({
               locale={locale}
               statusLabel={labels.statuses[product.status]}
               viewProductLabel={labels.viewProduct}
+              appLabel={labels.openApp}
               description={cardDescription(product, labels)}
             />
           ))}

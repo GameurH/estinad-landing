@@ -37,6 +37,7 @@ export default async function HomePage({ params }: Props) {
       description: d.homeV2.products.body,
       statuses: d.products.index.statuses,
       viewProduct: d.products.index.viewProduct,
+      openApp: d.common.openApp,
       exploreAll: d.products.index.exploreAll,
       cardDescriptions: d.products.index.cardDescriptions,
     },

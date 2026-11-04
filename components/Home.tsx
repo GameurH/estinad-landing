@@ -17,6 +17,7 @@ export type HomeData = {
     description: string;
     statuses: Dictionary["products"]["index"]["statuses"];
     viewProduct: string;
+    openApp?: string;
     exploreAll: string;
     cardDescriptions: Dictionary["products"]["index"]["cardDescriptions"];
   };

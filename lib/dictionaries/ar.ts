@@ -68,6 +68,7 @@ const arRaw = {
     "requestQuote": "اطلب عرض سعر",
     "requestQuoteArrow": "اطلب عرض سعر ←",
     "openMenuApp": "افتح ESTINAD Menu ←",
+    "openApp": "افتح التطبيق",
     "availableLabel": "متاح",
     "comingSoonLabel": "قريبًا",
     "registerInterest": "سجّل اهتمامك ←"
