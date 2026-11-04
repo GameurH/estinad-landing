@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 /** Thin-stroke product icons for the Products mega menu. */
@@ -41,11 +42,14 @@ export function productIcon(slug: string, className?: string) {
       );
     case "menu":
       return (
-        <IconFrame className={className}>
-          <rect x="3" y="4" width="18" height="16" rx="2" />
-          <path d="M7 8.5h6M7 12h6" />
-          <path d="M16 13.5h2v2h-2zM16 17h2M18.8 16.4V18" />
-        </IconFrame>
+        <Image
+          src="/images/products/menu-icon.png"
+          alt=""
+          aria-hidden
+          width={640}
+          height={562}
+          className={(className ?? "h-5 w-5") + " object-contain"}
+        />
       );
     case "inventory":
       return (
