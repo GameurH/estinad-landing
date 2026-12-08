@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PageHero } from "@/components/PageHero";
@@ -21,7 +22,8 @@ import {
   InvoicesLanding,
   type InvoicesLandingCopy,
 } from "@/components/invoices/InvoicesLanding";
-import { lp, type Locale, type ProductStatus } from "@/lib/i18n-config";
+import { lp, type Locale, type ProductSlug, type ProductStatus } from "@/lib/i18n-config";
+import { productMedia } from "@/lib/product-media";
 import type { Dictionary } from "@/lib/dictionaries/types";
 
 export type ProductPageData = {
@@ -59,6 +61,9 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
   const isRestaurant = slug === "restaurant" && restaurantLanding;
   const isInvoices = slug === "invoices" && invoicesLanding;
   const hasCustomLanding = Boolean(isRetail || isRestaurant || isInvoices);
+  const media = productMedia[slug as ProductSlug];
+  const heroVisual = media?.hero;
+  const operationalVisual = media?.operational;
 
   return (
     <>
@@ -131,6 +136,25 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
           />
           <Section>
             <p className="max-w-3xl text-lg leading-relaxed text-ivory-dim">{p.positioning}</p>
+            {operationalVisual ? (
+              <figure className="relative mt-10 md:mt-12">
+                <div className="relative overflow-hidden rounded-[12px] border border-line bg-surface shadow-lift sm:rounded-2xl">
+                  <div
+                    className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] ring-1 ring-inset ring-black/[0.035] dark:ring-white/[0.05]"
+                    aria-hidden
+                  />
+                  <Image
+                    src={operationalVisual.src}
+                    alt={`${p.name} — ${p.localFirst.title}`}
+                    width={operationalVisual.width}
+                    height={operationalVisual.height}
+                    priority
+                    sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1280px"
+                    className="relative h-auto w-full select-none"
+                  />
+                </div>
+              </figure>
+            ) : null}
           </Section>
         </>
       )}
@@ -201,48 +225,73 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
             <h2 className="mt-2 text-2xl md:text-3xl text-ivory font-semibold tracking-tight max-w-2xl">
               {p.visualTitle}
             </h2>
-            <div className="mt-10 relative hairline bg-base aspect-[16/9] overflow-hidden">
-              <div className="absolute inset-0 grid-fine opacity-60" aria-hidden />
-              <div className="absolute inset-0 p-6 md:p-10 grid gap-4 md:grid-cols-[200px_1fr]">
-                <div className="hidden md:flex flex-col gap-2">
-                  <div className="flex items-center gap-2 hairline p-3">
-                    <Monogram className="h-4 w-4 text-ivory" />
-                    <span className="text-xs text-ivory font-mono">ESTINAD</span>
-                  </div>
-                  {p.visualSidebar.map((l, i) => (
-                    <div
-                      key={l}
-                      className={`hairline p-3 text-xs ${i === 1 ? "text-ivory border-accent/40" : "text-muted"}`}
-                    >
-                      {l}
-                    </div>
-                  ))}
+            {heroVisual ? (
+              <figure className="mt-10">
+                <div className="relative overflow-hidden rounded-[12px] border border-line bg-card shadow-lift sm:rounded-2xl">
+                  <div
+                    className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] ring-1 ring-inset ring-black/[0.035] dark:ring-white/[0.05]"
+                    aria-hidden
+                  />
+                  <Image
+                    src={heroVisual.src}
+                    alt={p.visualCaption}
+                    width={heroVisual.width}
+                    height={heroVisual.height}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1280px"
+                    className="relative h-auto w-full select-none"
+                    loading="lazy"
+                  />
                 </div>
-                <div className="flex flex-col gap-4">
-                  <div className="grid grid-cols-3 gap-4">
-                    {p.visualKpis.map((k) => (
-                      <div key={k} className="hairline p-4">
-                        <div className="text-[0.65rem] font-mono uppercase tracking-wider text-muted-2">
-                          {k}
-                        </div>
-                        <div className="mt-2 h-5 w-2/3 bg-surface-3" />
+                <figcaption className="mt-4 text-xs text-muted-2 font-mono">
+                  {p.visualCaption}
+                </figcaption>
+              </figure>
+            ) : (
+              <>
+                <div className="mt-10 relative hairline bg-base aspect-[16/9] overflow-hidden">
+                  <div className="absolute inset-0 grid-fine opacity-60" aria-hidden />
+                  <div className="absolute inset-0 p-6 md:p-10 grid gap-4 md:grid-cols-[200px_1fr]">
+                    <div className="hidden md:flex flex-col gap-2">
+                      <div className="flex items-center gap-2 hairline p-3">
+                        <Monogram className="h-4 w-4 text-ivory" />
+                        <span className="text-xs text-ivory font-mono">ESTINAD</span>
                       </div>
-                    ))}
-                  </div>
-                  <div className="flex-1 hairline p-4 relative overflow-hidden">
-                    <div className="text-[0.65rem] font-mono uppercase tracking-wider text-muted-2">
-                      {p.visualChart}
-                    </div>
-                    <div className="mt-4 flex items-end gap-2 h-3/4">
-                      {[40, 65, 50, 80, 55, 90, 70, 60, 85, 75].map((h, i) => (
-                        <div key={i} className="flex-1 bg-line-strong" style={{ height: `${h}%` }} />
+                      {p.visualSidebar.map((l, i) => (
+                        <div
+                          key={l}
+                          className={`hairline p-3 text-xs ${i === 1 ? "text-ivory border-accent/40" : "text-muted"}`}
+                        >
+                          {l}
+                        </div>
                       ))}
                     </div>
+                    <div className="flex flex-col gap-4">
+                      <div className="grid grid-cols-3 gap-4">
+                        {p.visualKpis.map((k) => (
+                          <div key={k} className="hairline p-4">
+                            <div className="text-[0.65rem] font-mono uppercase tracking-wider text-muted-2">
+                              {k}
+                            </div>
+                            <div className="mt-2 h-5 w-2/3 bg-surface-3" />
+                          </div>
+                        ))}
+                      </div>
+                      <div className="flex-1 hairline p-4 relative overflow-hidden">
+                        <div className="text-[0.65rem] font-mono uppercase tracking-wider text-muted-2">
+                          {p.visualChart}
+                        </div>
+                        <div className="mt-4 flex items-end gap-2 h-3/4">
+                          {[40, 65, 50, 80, 55, 90, 70, 60, 85, 75].map((h, i) => (
+                            <div key={i} className="flex-1 bg-line-strong" style={{ height: `${h}%` }} />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-            <p className="mt-4 text-xs text-muted-2 font-mono">{p.visualCaption}</p>
+                <p className="mt-4 text-xs text-muted-2 font-mono">{p.visualCaption}</p>
+              </>
+            )}
           </div>
         </section>
       )}

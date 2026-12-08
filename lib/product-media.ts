@@ -1,13 +1,39 @@
 import type { ProductSlug } from "@/lib/i18n-config";
 
-/** 3D product visuals — keep filenames stable; swap files to refresh art. */
-export const productMedia: Partial<Record<ProductSlug, { icon: string; featured?: string }>> = {
+export type ProductVisualAsset = {
+  src: string;
+  width: number;
+  height: number;
+};
+
+/** 3D product visuals and product-page art — keep filenames stable; swap files to refresh art. */
+export const productMedia: Partial<
+  Record<
+    ProductSlug,
+    {
+      icon: string;
+      featured?: string;
+      hero?: ProductVisualAsset;
+      operational?: ProductVisualAsset;
+    }
+  >
+> = {
   retail: {
     featured: "/images/products/retail-image.png",
     icon: "/images/products/retail-image.png",
   },
   distribution: {
     icon: "/images/products/distribution-icon.png",
+    hero: {
+      src: "/images/distribution/hero.png",
+      width: 1248,
+      height: 832,
+    },
+    operational: {
+      src: "/images/distribution/operational.png",
+      width: 1344,
+      height: 756,
+    },
   },
   restaurant: {
     icon: "/images/products/restaurant-icon.png",
