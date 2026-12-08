@@ -1,10 +1,18 @@
-import type { ProductSlug } from "@/lib/i18n-config";
+import type { Locale, ProductSlug } from "@/lib/i18n-config";
 
 export type ProductVisualAsset = {
   src: string;
   width: number;
   height: number;
+  byLocale?: Partial<Record<Locale, string>>;
 };
+
+export function productVisualSrc(
+  asset: ProductVisualAsset,
+  locale: Locale,
+): string {
+  return asset.byLocale?.[locale] ?? asset.src;
+}
 
 /** 3D product visuals and product-page art — keep filenames stable; swap files to refresh art. */
 export const productMedia: Partial<
@@ -25,9 +33,14 @@ export const productMedia: Partial<
   distribution: {
     icon: "/images/products/distribution-icon.png",
     hero: {
-      src: "/images/distribution/hero.png",
-      width: 1248,
-      height: 832,
+      src: "/images/distribution/hero-en.png",
+      width: 948,
+      height: 574,
+      byLocale: {
+        en: "/images/distribution/hero-en.png",
+        fr: "/images/distribution/hero-fr.png",
+        ar: "/images/distribution/hero-ar.png",
+      },
     },
     operational: {
       src: "/images/distribution/operational.png",

@@ -23,7 +23,7 @@ import {
   type InvoicesLandingCopy,
 } from "@/components/invoices/InvoicesLanding";
 import { lp, type Locale, type ProductSlug, type ProductStatus } from "@/lib/i18n-config";
-import { productMedia } from "@/lib/product-media";
+import { productMedia, productVisualSrc } from "@/lib/product-media";
 import type { Dictionary } from "@/lib/dictionaries/types";
 
 export type ProductPageData = {
@@ -136,18 +136,18 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
           />
           <Section>
             <p className="max-w-3xl text-lg leading-relaxed text-ivory-dim">{p.positioning}</p>
-            {operationalVisual ? (
+            {heroVisual ? (
               <figure className="relative mt-10 md:mt-12">
-                <div className="relative overflow-hidden rounded-[12px] border border-line bg-surface shadow-lift sm:rounded-2xl">
+                <div className="relative overflow-hidden rounded-[12px] border border-line bg-card shadow-lift sm:rounded-2xl">
                   <div
                     className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] ring-1 ring-inset ring-black/[0.035] dark:ring-white/[0.05]"
                     aria-hidden
                   />
                   <Image
-                    src={operationalVisual.src}
-                    alt={`${p.name} — ${p.localFirst.title}`}
-                    width={operationalVisual.width}
-                    height={operationalVisual.height}
+                    src={productVisualSrc(heroVisual, locale)}
+                    alt={`${p.name} — ${p.visualTitle}`}
+                    width={heroVisual.width}
+                    height={heroVisual.height}
                     priority
                     sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1280px"
                     className="relative h-auto w-full select-none"
@@ -225,18 +225,18 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
             <h2 className="mt-2 text-2xl md:text-3xl text-ivory font-semibold tracking-tight max-w-2xl">
               {p.visualTitle}
             </h2>
-            {heroVisual ? (
+            {operationalVisual ? (
               <figure className="mt-10">
-                <div className="relative overflow-hidden rounded-[12px] border border-line bg-card shadow-lift sm:rounded-2xl">
+                <div className="relative overflow-hidden rounded-[12px] border border-line bg-surface shadow-lift sm:rounded-2xl">
                   <div
                     className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] ring-1 ring-inset ring-black/[0.035] dark:ring-white/[0.05]"
                     aria-hidden
                   />
                   <Image
-                    src={heroVisual.src}
-                    alt={p.visualCaption}
-                    width={heroVisual.width}
-                    height={heroVisual.height}
+                    src={productVisualSrc(operationalVisual, locale)}
+                    alt={`${p.name} — ${p.localFirst.title}`}
+                    width={operationalVisual.width}
+                    height={operationalVisual.height}
                     sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1280px"
                     className="relative h-auto w-full select-none"
                     loading="lazy"
