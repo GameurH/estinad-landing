@@ -183,10 +183,7 @@ function PortfolioProductCard({
             alt=""
             fill
             sizes="(max-width: 640px) 45vw, (max-width: 1024px) 28vw, 200px"
-            className={
-              "object-contain object-[100%_92%] rtl:object-[0%_92%] p-1 sm:p-2 opacity-[0.96] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] group-hover:-translate-y-2 group-hover:-translate-x-1 rtl:group-hover:translate-x-1" +
-              (product.slug === "menu" ? "" : " mix-blend-lighten dark:mix-blend-normal")
-            }
+            className="object-contain object-[100%_92%] rtl:object-[0%_92%] p-1 sm:p-2 opacity-[0.96] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] group-hover:-translate-y-2 group-hover:-translate-x-1 rtl:group-hover:translate-x-1"
           />
         </div>
       ) : null}

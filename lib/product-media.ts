@@ -57,7 +57,6 @@ export const productMedia: Partial<
     icon: "/images/products/central-icon.png",
   },
 };
-// ESTINAD Menu has no 3D art yet; its card renders with the line icon only.
 
 /** Showcase grid order under the featured Retail card. */
 export const portfolioGridOrder: ProductSlug[] = [
