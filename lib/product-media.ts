@@ -6,6 +6,9 @@ export const productMedia: Partial<Record<ProductSlug, { icon: string; featured?
     featured: "/images/products/retail-image.png",
     icon: "/images/products/retail-image.png",
   },
+  distribution: {
+    icon: "/images/products/distribution-icon.png",
+  },
   restaurant: {
     icon: "/images/products/restaurant-icon.png",
   },
@@ -32,6 +35,7 @@ export const productMedia: Partial<Record<ProductSlug, { icon: string; featured?
 
 /** Showcase grid order under the featured Retail card. */
 export const portfolioGridOrder: ProductSlug[] = [
+  "distribution",
   "restaurant",
   "menu",
   "inventory",

@@ -31,6 +31,15 @@ export function productIcon(slug: string, className?: string) {
           <path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7" />
         </IconFrame>
       );
+    case "distribution":
+      return (
+        <IconFrame className={className}>
+          <path d="M3 7h11v9H3V7Z" />
+          <path d="M14 10h4l3 3v3h-7v-6Z" />
+          <circle cx="7.5" cy="17.5" r="1.5" />
+          <circle cx="17.5" cy="17.5" r="1.5" />
+        </IconFrame>
+      );
     case "restaurant":
       return (
         <IconFrame className={className}>

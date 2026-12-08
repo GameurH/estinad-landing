@@ -636,6 +636,8 @@ export const en = {
       cardDescriptions: {
         retail:
           "All-in-one retail management for modern stores. POS, inventory, orders, customers and analytics — in perfect sync.",
+        distribution:
+          "Offline van-sales and depot control for distributors — loading, B2B invoicing, encrypted route journals, and fast end-of-day reconciliation.",
         restaurant:
           "Restaurant operations for floor, kitchen, and orders — built on the ESTINAD platform.",
         menu: "A QR menu in Arabic, French and English — updated the moment a dish sells out.",
@@ -1191,6 +1193,212 @@ export const en = {
           { q: "Where is the app?", a: "ESTINAD Menu is live at menu.estinad.com. Request access and we open a venue for you." },
         ],
         ctaTitle: "Put your menu on the table.",
+      },
+      distribution: {
+        glyph: "ED",
+        vertical: "Distribution",
+        name: "ESTINAD Distribution",
+        short: "Distribution",
+        oneLiner:
+          "Offline-first van sales and depot reconciliation for wholesale distributors — built for Algerian B2B routes.",
+        positioning:
+          "ESTINAD Distribution pairs a local depot host with a dedicated Android van app that runs all day without internet. Load vans from suggested sheets with automatic transfer slips, issue continuous per-van invoices and authorised delivery notes with full B2B legal identifiers, and reconcile every unsold carton and every dinar in minutes when the truck returns.",
+        byline: "ESTINAD Distribution by ESTINAD",
+        problem: {
+          eyebrow: "The industry problem",
+          title: "Paper stub books hide stock and cash gaps until month-end.",
+          body: "Drivers sell all day across weak coverage, write paper invoices by hand, and hand over crumpled stubs at night — leaving depot managers hours of manual recounting and untraceable shortages.",
+        },
+        localFirst: {
+          eyebrow: "True offline van architecture",
+          title: "Zero signal required on the road.",
+          body: "The van only docks over depot Wi-Fi twice a day: once at morning dispatch and once at evening upload. On the road, every sale, stock deduction and document number commits inside one encrypted, hash-chained SQLite transaction.",
+          points: [
+            "Hardware-backed encrypted local store (Android Keystore)",
+            "Tamper-evident hash-chained journal — field facts are never dropped",
+            "Offline driver PIN lock with 5-attempt depot-only unlock",
+          ],
+        },
+        worksWith: {
+          eyebrow: "Works with",
+          title: "Connected to the ESTINAD commerce platform.",
+          items: [
+            {
+              name: "ESTINAD Inventory",
+              href: "/products/inventory",
+              role: "Warehouse stock, van locations and variance ledgers",
+            },
+            {
+              name: "ESTINAD Central",
+              href: "/products/central",
+              role: "Multi-depot visibility and cloud analytics",
+            },
+          ],
+        },
+        multiLocation: {
+          eyebrow: "Fleet & continuous numbering",
+          title: "One dedicated series per van. Zero number collisions.",
+          body: "Each van gets its own invoice (F), delivery note (BL), credit note (AV) and receipt (RC) series. Morning dispatch reserves an exclusive number block; evening unload returns the unused tail so tomorrow starts at the very next number with no gaps.",
+        },
+        implementation: {
+          eyebrow: "Implementation",
+          title: "From depot setup to live route.",
+          steps: [
+            { t: "Setup", d: "Add B2B customers (NIF, NIS, RC, AI), vans, drivers and routes." },
+            { t: "Pair", d: "Pair each Android van phone over depot Wi-Fi with a 6-digit code." },
+            { t: "Load", d: "Load stock from the suggested sheet with an automatic BT transfer slip." },
+            { t: "Sell offline", d: "Drivers sell for cash, log visits and issue continuous F/BL numbers offline." },
+            { t: "Reconcile", d: "Upload over Wi-Fi, count returned stock and cash, and close the day." },
+          ],
+        },
+        partnerCta: {
+          title: "Running wholesale delivery vans?",
+          body: "The full cash van-sales cycle is ready for pilot testing today. Book a walkthrough and test it on a live route.",
+          label: "Request a pilot of ESTINAD Distribution",
+          href: "/company/contact",
+        },
+        proof: {
+          eyebrow: "Pilot ready",
+          title: "Built for real routes, real gaps, and real audits.",
+          body: "ESTINAD Distribution runs the complete cash van-sales workflow today — loading, offline selling, replay, exceptions and closing. Bluetooth thermal printing and customer credit accounts arrive in the next milestone.",
+          label: "Beta pilot",
+        },
+        icpTitle: "Who it's for",
+        icpHeader: "Built for distributors running delivery vans every morning.",
+        icp: [
+          "FMCG, food, beverage and wholesale distributors",
+          "Depots dispatching 2 to 50+ vans on daily routes",
+          "Operations needing Algerian B2B invoicing (NIF, NIS, RC, AI) and strict stock control",
+        ],
+        useCasesTitle: "Top use cases",
+        useCasesHeader: "What it replaces from day one.",
+        useCases: [
+          "Morning van loading with last-4-weeks weekday suggestions and BT slips",
+          "Offline cash sales with per-van continuous Invoice (F) and Delivery Note (BL) blocks",
+          "Recording non-sale stops (Closed, No order, Refused) with reasons",
+          "Automatic detection of negative stock, off-route sales and tampered entries",
+          "Fast evening unload that zeroes van stock and books exact stock/cash variances",
+        ],
+        visualEyebrow: "Visual concept",
+        visualTitle: "One depot console. Every van accounted for.",
+        visualCaption: "Illustrative interface concept · ESTINAD Distribution",
+        visualSidebar: ["Van days", "Fleet", "Document series", "Customers", "Inventory"],
+        visualKpis: ["Vans on road", "Expected cash", "Open exceptions"],
+        visualChart: "Daily route sales & returns",
+        workflowsEyebrow: "Key workflows",
+        workflowsTitle: "Three loops that run every distribution day.",
+        workflowsIntro: "Dispatch in the morning, sell offline all day, reconcile in minutes at night.",
+        workflows: [
+          {
+            title: "Morning dispatch",
+            steps: [
+              "Open the van day with driver, route, paired phone and cash float",
+              "Load warehouse stock using weekday sales suggestions (auto BT slip)",
+              "Freeze and dispatch the signed snapshot (5-min clock check)",
+              "Driver downloads the day over depot Wi-Fi and departs",
+            ],
+          },
+          {
+            title: "Offline route",
+            steps: [
+              "Unlock with offline driver PIN and follow stops in order",
+              "Sell from live van stock with Invoice or authorised Delivery Note",
+              "Every action commits atomically to the encrypted hash-chained journal",
+              "Log non-sale visits and tap End of day before returning",
+            ],
+          },
+          {
+            title: "Evening reconciliation",
+            steps: [
+              "Upload the journal in 200-entry pages over Wi-Fi (idempotent, gap-safe)",
+              "Review flagged breaches and resolve any held entries with audit trail",
+              "Count returned stock to warehouse — variances book automatically and unused block tails return",
+              "Verify counted cash vs expected cash and approve & close the van day",
+            ],
+          },
+        ],
+        featuresEyebrow: "Feature clusters",
+        featuresTitle: "Every link between warehouse, truck and cashbox.",
+        featureClusters: [
+          {
+            title: "Depot & fleet control",
+            description: "Structured preparation before a single truck leaves.",
+            points: [
+              "Dedicated van stock locations and automatic BT transfer slips",
+              "B2B customers with NIF, NIS, RC, AI and BL authorisation flags",
+              "Per-van continuous document series (F, BL, AV, RC) and reserved blocks",
+              "Suggested loading sheets computed from recent route sales",
+            ],
+          },
+          {
+            title: "Offline Android van app",
+            description: "Reliable in dead zones, power-outs and lost-phone scenarios.",
+            points: [
+              "Encrypted Drift/SQLite store with Keystore-wrapped 256-bit key",
+              "Single-transaction writes — crashes never desync stock and journal",
+              "Arabic RTL, French and English interface",
+              "5-failure PIN lockout unlocked only by a fresh depot pairing code",
+            ],
+          },
+          {
+            title: "Audit-grade replay & closing",
+            description: "Field facts are kept, never dropped.",
+            points: [
+              "Sequential hash-chain verification and block boundary checks",
+              "Rule breaches flagged; integrity failures held for manager approval",
+              "Mandatory reasons for stock and cash variances with full audit rows",
+              "Post-unload phone cleanup that preserves issued documents for reprints",
+            ],
+          },
+        ],
+        deployEyebrow: "Deployment",
+        deployTitle: "Local depot host. Disconnected Android vans.",
+        deployment: [
+          "Desktop depot host (Windows / macOS) running locally on port 8094",
+          "Android van app (Android 10+) docking over local Wi-Fi with zero cloud dependency on the road",
+          "Optional cloud relay to ESTINAD Central for owner visibility",
+        ],
+        integEyebrow: "Integrations",
+        integTitle: "Built for real depot hardware and upcoming modules.",
+        integrations: [
+          "ESTINAD Central & Control licensing",
+          "Local Wi-Fi auto-discovery (mDNS / IPv4)",
+          "Bluetooth ESC/POS thermal receipt & invoice printers (next phase)",
+          "Customer credit accounts & QR payment rails (next phase)",
+        ],
+        faqEyebrow: "FAQ",
+        faqTitle: "Questions distributors ask first.",
+        faq: [
+          {
+            q: "Does the driver need mobile data or 4G during the route?",
+            a: "No. The van app works 100% offline from morning dispatch to evening return. It only connects to the depot Wi-Fi to download the day and upload the journal.",
+          },
+          {
+            q: "What happens if the phone dies or crashes mid-sale?",
+            a: "Every sale writes its journal entry, stock deduction, document number and local invoice in one atomic database transaction. Either the entire sale commits or nothing changes.",
+          },
+          {
+            q: "How do multiple vans avoid duplicate invoice numbers offline?",
+            a: "Each van owns its own document series (for example F-V01, F-V02) and reserves an exclusive number block at morning dispatch. Unused numbers return to the series at evening unload.",
+          },
+          {
+            q: "Can a driver issue a Delivery Note (BL) to any customer?",
+            a: "No. Only customers explicitly marked as delivery-note authorised at the depot can receive a BL; all other customers receive an invoice.",
+          },
+          {
+            q: "What if returned stock or cash does not match?",
+            a: "During unload, any difference between expected and counted stock creates a van_variance ledger adjustment and exception while zeroing the van. Any cash difference requires a recorded reason before the manager can close the day.",
+          },
+          {
+            q: "What if a van phone is lost or stolen?",
+            a: "The phone only holds one day's route, encrypted with a hardware-backed Android Keystore key. Five wrong PINs lock the app without erasing the journal, and the depot can immediately block the device login.",
+          },
+          {
+            q: "Are Bluetooth printing and credit sales available now?",
+            a: "The full cash van-sales cycle is ready for pilot testing today. Bluetooth ESC/POS printing (Arabic/French) and customer credit allowances are the next scheduled milestones.",
+          },
+        ],
+        ctaTitle: "Control every van, every carton, and every dinar.",
       },
       inventory: {
         glyph: "IV",

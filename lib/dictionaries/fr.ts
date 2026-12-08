@@ -514,6 +514,7 @@ const frRaw = {
       },
       "cardDescriptions": {
         "retail": "Gestion retail tout-en-un pour magasins modernes. Caisse, stocks, commandes, clients et analytique — parfaitement synchronisés.",
+        "distribution": "Vente en tournée 100 % hors ligne et rapprochement dépôt pour distributeurs — chargement, facturation B2B et contrôle stock/caisse.",
         "restaurant": "Opérations restaurant pour la salle, la cuisine et les commandes — sur la plateforme ESTINAD.",
         "menu": "Un menu QR en arabe, français et anglais — mis à jour dès qu’un plat est épuisé.",
         "inventory": "Contrôle des stocks : réceptions, transferts et inventaires précis.",
@@ -1685,6 +1686,210 @@ const frRaw = {
           }
         ],
         "ctaTitle": "Mettez votre menu sur la table."
+      },
+      "distribution": {
+        "glyph": "ED",
+        "vertical": "Distribution",
+        "name": "ESTINAD Distribution",
+        "short": "Distribution",
+        "oneLiner": "Vente en tournée 100 % hors ligne et rapprochement dépôt pour grossistes et distributeurs — pensé pour le B2B en Algérie.",
+        "positioning": "ESTINAD Distribution associe un poste dépôt local à une application Android camion qui fonctionne toute la journée sans internet. Chargez vos camions à partir des quantités suggérées avec bon de transfert automatique, émettez des factures et bons de livraison continus avec identifiants légaux B2B, puis rapprochez chaque carton invendu et chaque dinar en quelques minutes au retour.",
+        "byline": "ESTINAD Distribution par ESTINAD",
+        "problem": {
+          "eyebrow": "Le problème du secteur",
+          "title": "Les carnets papier cachent les écarts jusqu’à la fin du mois.",
+          "body": "Les chauffeurs vendent toute la journée hors couverture réseau, remplissent des souches à la main et ramènent des liasses le soir — imposant des heures de ressaisie et des écarts de stock ou de caisse difficiles à tracer."
+        },
+        "localFirst": {
+          "eyebrow": "Architecture camion 100 % hors ligne",
+          "title": "Zéro réseau requis sur la route.",
+          "body": "Le camion ne se connecte au Wi-Fi du dépôt que deux fois par jour : au départ le matin et au retour le soir. Sur la route, chaque vente, déduction de stock et numéro de document s’enregistre dans une transaction SQLite chiffrée et chaînée.",
+          "points": [
+            "Stockage local chiffré adossé au matériel (Android Keystore)",
+            "Journal chaîné par hachage infalsifiable — aucun fait terrain n’est perdu",
+            "Verrouillage PIN chauffeur hors ligne (déblocage dépôt après 5 erreurs)"
+          ]
+        },
+        "worksWith": {
+          "eyebrow": "Compatibilité",
+          "title": "Connecté à la plateforme commerciale ESTINAD.",
+          "items": [
+            {
+              "name": "ESTINAD Inventory",
+              "href": "/products/inventory",
+              "role": "Stock entrepôt, emplacements camions et journal des écarts"
+            },
+            {
+              "name": "ESTINAD Central",
+              "href": "/products/central",
+              "role": "Visibilité multi-dépôts et suivi propriétaire"
+            }
+          ]
+        },
+        "multiLocation": {
+          "eyebrow": "Flotte et numérotation continue",
+          "title": "Une série dédiée par camion. Zéro doublon de numéro.",
+          "body": "Chaque camion dispose de ses propres séries Facture (F), Bon de livraison (BL), Avoir (AV) et Reçu (RC). Le départ réserve un bloc exclusif ; le déchargement du soir restitue la fin non utilisée pour que le lendemain reprenne exactement au numéro suivant."
+        },
+        "implementation": {
+          "eyebrow": "Mise en place",
+          "title": "Du dépôt à la tournée en production.",
+          "steps": [
+            { "t": "Configuration", "d": "Clients B2B (NIF, NIS, RC, AI), camions, chauffeurs et tournées." },
+            { "t": "Appairage", "d": "Appairez chaque téléphone camion en Wi-Fi dépôt par code à 6 chiffres." },
+            { "t": "Chargement", "d": "Chargez depuis la feuille suggérée avec bon de transfert BT automatique." },
+            { "t": "Vente hors ligne", "d": "Ventes espèces, visites et numéros F/BL continus sans internet." },
+            { "t": "Rapprochement", "d": "Envoi Wi-Fi, comptage stock et caisse, puis clôture validée." }
+          ]
+        },
+        "partnerCta": {
+          "title": "Vous gérez une flotte de camions de distribution ?",
+          "body": "Le cycle complet de vente comptant est prêt pour les tests pilotes. Planifiez une démo sur une vraie tournée.",
+          "label": "Tester ESTINAD Distribution en pilote",
+          "href": "/company/contact"
+        },
+        "proof": {
+          "eyebrow": "Prêt pour pilote",
+          "title": "Conçu pour le terrain, les imprévus et l’audit.",
+          "body": "ESTINAD Distribution exécute dès aujourd’hui tout le cycle comptant — chargement, vente hors ligne, rejeu, exceptions et clôture. L’impression thermique Bluetooth et les comptes crédit clients arrivent dans la phase suivante.",
+          "label": "Pilote bêta"
+        },
+        "icpTitle": "Pour qui",
+        "icpHeader": "Conçu pour les distributeurs qui expédient des camions chaque matin.",
+        "icp": [
+          "Grossistes et distributeurs agroalimentaires, boissons et produits grande consommation",
+          "Dépôts gérant de 2 à plus de 50 camions en tournée quotidienne",
+          "Équipes exigeant facturation B2B algérienne (NIF, NIS, RC, AI) et contrôle strict des écarts"
+        ],
+        "useCasesTitle": "Cas d’usage clés",
+        "useCasesHeader": "Ce que le système remplace dès le premier jour.",
+        "useCases": [
+          "Chargement matinal assisté par l’historique des 4 mêmes jours précédents + bon BT",
+          "Ventes espèces hors ligne avec blocs continus Facture (F) et Bon de livraison (BL)",
+          "Traçabilité des arrêts sans vente (Fermé, Pas de commande, Refusé) avec motif",
+          "Détection automatique des stocks négatifs, ventes hors tournée ou anomalies de journal",
+          "Déchargement rapide remettant le camion à zéro avec écarts stock et caisse audités"
+        ],
+        "visualEyebrow": "Aperçu produit",
+        "visualTitle": "Une console dépôt. Chaque camion maîtrisé.",
+        "visualCaption": "Concept d’interface illustratif · ESTINAD Distribution",
+        "visualSidebar": ["Journées camion", "Flotte", "Séries de documents", "Clients", "Stock"],
+        "visualKpis": ["Camions en route", "Espèces attendues", "Exceptions ouvertes"],
+        "visualChart": "Ventes et retours par tournée",
+        "workflowsEyebrow": "Flux clés",
+        "workflowsTitle": "Trois étapes qui rythment chaque journée de tournée.",
+        "workflowsIntro": "Charger le matin, vendre hors ligne toute la journée, clôturer en quelques minutes le soir.",
+        "workflows": [
+          {
+            "title": "Départ matin",
+            "steps": [
+              "Ouvrir la journée (camion, chauffeur, tournée, téléphone appairé, fond de caisse)",
+              "Transférer le stock entrepôt avec quantités suggérées et bon BT",
+              "Figer et signer l’instantané du jour (contrôle d’horloge ≤ 5 min)",
+              "Le chauffeur télécharge sa journée en Wi-Fi et prend la route"
+            ]
+          },
+          {
+            "title": "Tournée hors ligne",
+            "steps": [
+              "Déverrouiller hors ligne avec le PIN chauffeur et suivre les arrêts",
+              "Vendre sur le stock camion en Facture ou BL autorisé",
+              "Chaque opération s’écrit de façon atomique dans le journal chiffré",
+              "Noter les visites sans vente puis clôturer la tournée sur le téléphone"
+            ]
+          },
+          {
+            "title": "Rapprochement soir",
+            "steps": [
+              "Envoyer le journal au dépôt par pages de 200 écritures (idempotent, sans trou)",
+              "Examiner les alertes et traiter les écritures retenues avec trace d’audit",
+              "Décharger le stock compté : les écarts s’enregistrent et les numéros non utilisés reviennent",
+              "Comparer espèces comptées et attendues puis approuver et clôturer la journée"
+            ]
+          }
+        ],
+        "featuresEyebrow": "Blocs fonctionnels",
+        "featuresTitle": "Chaque maillon entre l’entrepôt, le camion et la caisse.",
+        "featureClusters": [
+          {
+            "title": "Contrôle dépôt et flotte",
+            "description": "Une préparation propre avant chaque départ.",
+            "points": [
+              "Emplacements stock par camion et bons de transfert BT automatiques",
+              "Fiches clients B2B avec NIF, NIS, RC, AI et autorisation BL",
+              "Séries continues par camion (F, BL, AV, RC) et réservation de blocs",
+              "Feuilles de chargement suggérées sur l’historique de la tournée"
+            ]
+          },
+          {
+            "title": "Application mobile camion",
+            "description": "Fiable sans réseau, en cas de coupure batterie ou de perte du téléphone.",
+            "points": [
+              "Base SQLite chiffrée protégée par Android Keystore (256 bits)",
+              "Transactions atomiques : aucun décalage entre stock et journal",
+              "Interface complète en arabe RTL, français et anglais",
+              "Verrouillage après 5 PIN erronés, déblocage uniquement par le dépôt"
+            ]
+          },
+          {
+            "title": "Rejeu et clôture auditables",
+            "description": "Les faits terrain sont conservés, jamais perdus.",
+            "points": [
+              "Vérification de la chaîne de hachage et des plages de numéros",
+              "Alertes sur écarts de règles ; anomalies d’intégrité mises en attente pour le responsable",
+              "Motif obligatoire sur les écarts de caisse avec journal d’audit complet",
+              "Nettoyage du téléphone après déchargement en conservant les documents pour réimpression"
+            ]
+          }
+        ],
+        "deployEyebrow": "Déploiement",
+        "deployTitle": "Serveur dépôt local. Camions Android autonomes.",
+        "deployment": [
+          "Application dépôt locale (Windows / macOS) sur le port 8094",
+          "Application mobile Android (10+) synchronisée au Wi-Fi du dépôt, 0 % cloud sur la route",
+          "Relais cloud optionnel vers ESTINAD Central pour le suivi propriétaire"
+        ],
+        "integEyebrow": "Intégrations",
+        "integTitle": "Pensé pour l’équipement terrain et les prochaines phases.",
+        "integrations": [
+          "Licences ESTINAD Control et visibilité ESTINAD Central",
+          "Découverte automatique sur Wi-Fi local (mDNS / IPv4)",
+          "Imprimantes thermiques Bluetooth ESC/POS arabe/français (prochaine phase)",
+          "Comptes crédit clients et paiements QR (prochaine phase)"
+        ],
+        "faqEyebrow": "FAQ",
+        "faqTitle": "Les questions que les distributeurs posent en premier.",
+        "faq": [
+          {
+            "q": "Le chauffeur a-t-il besoin de 4G sur la route ?",
+            "a": "Non. L’application fonctionne 100 % hors ligne du départ jusqu’au retour. Le Wi-Fi du dépôt sert uniquement le matin pour télécharger la journée et le soir pour envoyer le journal."
+          },
+          {
+            "q": "Que se passe-t-il si le téléphone s’éteint en pleine vente ?",
+            "a": "Chaque vente écrit le journal, le stock, le numéro de document et le reçu dans une seule transaction atomique : soit tout est enregistré, soit rien n’est modifié."
+          },
+          {
+            "q": "Comment éviter les doublons de numéros entre plusieurs camions hors ligne ?",
+            "a": "Chaque camion possède ses propres séries (ex. F-V01, F-V02) et réserve un bloc exclusif au départ. Les numéros non utilisés sont restitués au déchargement pour garantir une suite continue."
+          },
+          {
+            "q": "Un chauffeur peut-il émettre un BL à n’importe quel client ?",
+            "a": "Non. L’option Bon de livraison (BL) n’est autorisée que pour les clients explicitement validés au dépôt ; les autres reçoivent une facture."
+          },
+          {
+            "q": "Comment sont gérés les écarts de stock ou de caisse le soir ?",
+            "a": "Au déchargement, tout écart génère un ajustement van_variance et une exception tout en remettant le camion à zéro. Tout écart de caisse exige un motif avant que le responsable puisse clôturer."
+          },
+          {
+            "q": "Que se passe-t-il si un téléphone est perdu ou volé ?",
+            "a": "Il ne contient que la tournée du jour, chiffrée par clé matérielle Android Keystore. Cinq codes PIN erronés verrouillent l’app sans effacer le journal, et le dépôt peut bloquer l’appareil immédiatement."
+          },
+          {
+            "q": "L’impression Bluetooth et la vente à crédit sont-elles disponibles ?",
+            "a": "Le cycle comptant complet est prêt pour les pilotes dès maintenant. L’impression thermique Bluetooth et la gestion des plafonds crédit arrivent dans la prochaine étape."
+          }
+        ],
+        "ctaTitle": "Maîtrisez chaque camion, chaque carton et chaque dinar."
       },
       "inventory": {
         "name": "ESTINAD Inventory",

@@ -43,6 +43,7 @@ export function isNavActive(pathname: string, locale: Locale, href: string): boo
 
 export const productSlugs = [
   "retail",
+  "distribution",
   "restaurant",
   "menu",
   "inventory",
@@ -66,6 +67,7 @@ export type ProductStatus = (typeof productStatuses)[number];
 /** Single source of truth — change status here to update the whole site. */
 export const productStatus = {
   retail: "available",
+  distribution: "beta",
   restaurant: "beta",
   menu: "beta",
   inventory: "development",
