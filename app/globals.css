@@ -36,6 +36,12 @@
   --color-product-central: #3e5066;
   --color-product-menu: #0a0a0b;
 
+  /* Page brand accent: neutral by default, set per product with a .brand-* scope */
+  --color-brand: var(--color-ink);
+  --color-on-brand: var(--color-bg);
+  --color-brand-soft: var(--color-accent-soft);
+  --color-brand-on-dark: #fafafa;
+
   /* --- Locked semantic status colors (sahara_colors.dart) --- */
   --color-success: #059669;
   --color-warning: #f59e0b;
@@ -209,6 +215,10 @@ html.dark {
   --color-inv-muted: var(--color-inv-muted);
   --color-inv-line: var(--color-inv-line);
   --color-inv-line-strong: var(--color-inv-line-strong);
+  --color-brand: var(--color-brand);
+  --color-on-brand: var(--color-on-brand);
+  --color-brand-soft: var(--color-brand-soft);
+  --color-brand-on-dark: var(--color-brand-on-dark);
 
   /* Legacy aliases (deprecated) */
   --color-base: var(--color-base);
@@ -531,4 +541,57 @@ html.dark .hero-img-light {
   border: 2px solid var(--color-bg);
   border-radius: 999px;
 }
+}
+
+/* ============================================================
+   Product brand scopes. A product page wraps its content in one,
+   and its primary buttons, selected states and marks take the accent.
+   ============================================================ */
+.brand-retail {
+  --color-brand: var(--color-product-retail);
+  --color-on-brand: #ffffff;
+  --color-brand-soft: color-mix(in srgb, var(--color-product-retail) 12%, transparent);
+  --color-brand-on-dark: #6b7ce6;
+}
+
+html.dark .brand-retail {
+  --color-on-brand: #0a0a0b;
+  --color-brand-soft: color-mix(in srgb, var(--color-product-retail) 18%, transparent);
+}
+
+/* Square Kufic lattice drawn from the ESTINAD mark, used as a quiet surface pattern */
+.kufic-fade-end {
+  mask-image: radial-gradient(ellipse 70% 80% at 85% 20%, #000 0%, transparent 70%);
+}
+
+html[dir="rtl"] .kufic-fade-end {
+  mask-image: radial-gradient(ellipse 70% 80% at 15% 20%, #000 0%, transparent 70%);
+}
+
+.kufic-fade-center {
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 0%, transparent 75%);
+}
+
+/* A sale travelling along the shop network in the offline diagram */
+@keyframes ledger-pulse {
+  from { inset-inline-start: 0%; opacity: 1; }
+  to { inset-inline-start: 100%; opacity: 0.2; }
+}
+
+@keyframes ledger-pulse-down {
+  from { top: 0%; opacity: 1; }
+  to { top: 100%; opacity: 0.2; }
+}
+
+@keyframes ledger-cell-in {
+  from { transform: scale(0.4); }
+  to { transform: scale(1); }
+}
+
+.ledger-cell-in {
+  animation: ledger-cell-in 420ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger-cell-in { animation: none; }
 }

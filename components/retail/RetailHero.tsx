@@ -1,130 +1,146 @@
 import Image from "next/image";
 import { Button } from "@/components/ui";
+import { Monogram } from "@/components/Monogram";
 import { Reveal } from "@/components/motion/Reveal";
-import { RetailPosPreview } from "@/components/retail/RetailAppPreview";
-import { lp, type Locale } from "@/lib/i18n-config";
+import { KuficPattern } from "@/components/retail/KuficPattern";
+import { Cell } from "@/components/retail/RetailKit";
+import type { Locale } from "@/lib/i18n-config";
 import { productMedia, productVisualSrc } from "@/lib/product-media";
-import type { Dictionary } from "@/lib/dictionaries/types";
-
-export type RetailLandingCopy = Dictionary["products"]["items"]["retail"]["landing"];
+import type { RetailLandingCopy } from "@/lib/dictionaries/retail-landing/en";
 
 type Props = {
   locale: Locale;
   name: string;
-  oneLiner: string;
-  landing: RetailLandingCopy;
-  requestQuoteLabel: string;
-  viewPricingLabel: string;
+  copy: RetailLandingCopy["hero"];
+  facts: RetailLandingCopy["facts"];
+  trialHref: string;
+  pricingHref: string;
 };
 
-export function RetailHero({
-  locale,
-  name,
-  oneLiner,
-  landing,
-  requestQuoteLabel,
-  viewPricingLabel,
-}: Props) {
-  const L = (href: string) => lp(locale, href);
-  const quietPoints = landing.benefits.slice(0, 2);
-  const heroAsset = productMedia.retail?.hero;
+/** Where each numbered note points on the till capture, measured from the reading start. */
+const NOTE_POINTS = [
+  { start: "87%", top: "81%" },
+  { start: "51%", top: "40%" },
+];
+
+/** Opening of the Retail page: the promise, one action and the real till in front of the dashboard. */
+export function RetailHero({ locale, name, copy, facts, trialHref, pricingHref }: Props) {
+  const dashboard = productMedia.retail?.hero;
+  const till = productMedia.retail?.workflow?.sell;
 
   return (
-    <section className="relative overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,var(--color-surface)_0%,transparent_60%)]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent opacity-70"
-        aria-hidden
-      />
+    <section className="relative overflow-hidden" aria-labelledby="retail-hero-title">
+      <KuficPattern id="kufic-hero" tile={176} className="kufic-fade-end text-ink/[0.07] dark:text-ink/[0.045]" />
 
-      <div className="relative shell pt-24 md:pt-32 lg:pt-36">
-        <div className="mx-auto max-w-[720px] text-center">
+      <div className="relative shell-wide pt-28 md:pt-36 lg:pt-40">
+        <div className="max-w-[54rem]">
           <Reveal>
-            <p className="eyebrow mb-0">{landing.badge}</p>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-secondary">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] bg-brand text-white">
+                <Monogram className="h-4 w-4" />
+              </span>
+              <span className="font-medium text-ink">{name}</span>
+              <span aria-hidden className="h-4 w-px bg-line-strong" />
+              <span className="inline-flex items-center gap-2">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                {copy.status}
+              </span>
+            </p>
           </Reveal>
 
           <Reveal delay={0.06}>
-            <h1 className="mt-4 md:mt-5 text-[clamp(2.25rem,7vw,4.5rem)] leading-[1.08] md:leading-[1.02] tracking-[-0.04em] font-semibold text-ink [text-wrap:balance]">
-              {name}
+            <h1
+              id="retail-hero-title"
+              className="mt-7 text-[clamp(2.6rem,6.4vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-ink [text-wrap:balance]"
+            >
+              {copy.title}
             </h1>
           </Reveal>
 
           <Reveal delay={0.12}>
-            <p className="mx-auto mt-4 md:mt-5 max-w-[540px] text-[0.975rem] md:text-lg leading-relaxed text-ink-secondary [text-wrap:pretty]">
-              {oneLiner}
+            <p className="mt-7 max-w-[38rem] text-[1.0625rem] leading-relaxed text-ink-secondary md:text-[1.1875rem] [text-wrap:pretty]">
+              {copy.body}
             </p>
           </Reveal>
 
           <Reveal delay={0.18}>
-            <div className="mt-7 md:mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 [&_a]:w-full sm:[&_a]:w-auto">
-              <Button href={L("/quote?product=retail")}>{requestQuoteLabel}</Button>
-              <Button href={L("/products/retail/pricing")} variant="secondary">
-                {viewPricingLabel}
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center [&_a]:w-full sm:[&_a]:w-auto">
+              <Button href={trialHref} variant="brand">
+                {copy.primaryCta}
+              </Button>
+              <Button href={pricingHref} variant="secondary">
+                {copy.secondaryCta}
               </Button>
             </div>
+            <p className="mt-5 text-sm text-muted">{copy.requirements}</p>
           </Reveal>
-
-          {quietPoints.length > 0 ? (
-            <Reveal delay={0.22}>
-              <p className="mx-auto mt-5 md:mt-6 max-w-md text-sm text-muted">
-                {quietPoints.join(" · ")}
-              </p>
-            </Reveal>
-          ) : null}
         </div>
-      </div>
 
-      <div className="relative mt-10 md:mt-16 lg:mt-[4.5rem]">
-        {/* Full-bleed on mobile; inset shell-wide from md up */}
-        <div className="shell-wide max-md:!px-0">
-          <Reveal delay={0.2}>
-            <figure className="relative mx-auto">
-              <div
-                className="pointer-events-none absolute inset-x-0 md:-inset-x-6 top-8 bottom-0 rounded-none md:rounded-[40px] bg-[radial-gradient(ellipse_70%_80%_at_50%_0%,var(--color-surface)_0%,transparent_72%)] md:-inset-x-10"
-                aria-hidden
-              />
-
-              <div
-                className={
-                  heroAsset
-                    ? "relative overflow-hidden"
-                    : "relative overflow-hidden rounded-none border-y border-line md:rounded-[12px] md:border bg-card md:shadow-float"
-                }
-              >
-                <div
-                  className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] ring-1 ring-inset ring-black/[0.035] dark:ring-white/[0.05]"
-                  aria-hidden
+        {dashboard && till ? (
+          <Reveal delay={0.24}>
+            <figure className="relative mt-14 md:mt-20">
+              <div className="relative max-md:hidden ms-auto w-[80%]">
+                <Image
+                  src={productVisualSrc(dashboard, locale)}
+                  alt={copy.dashboardAlt}
+                  width={dashboard.width}
+                  height={dashboard.height}
+                  priority
+                  sizes="(max-width: 1400px) 75vw, 1080px"
+                  className="h-auto w-full select-none"
                 />
-
-                {heroAsset ? (
-                  <div className="relative max-h-[min(52vh,420px)] overflow-hidden sm:max-h-[min(60vh,640px)] lg:max-h-[min(70vh,820px)]">
-                    <Image
-                      src={productVisualSrc(heroAsset, locale)}
-                      alt={landing.heroImageAlt}
-                      width={heroAsset.width}
-                      height={heroAsset.height}
-                      priority
-                      sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1360px"
-                      className="relative h-full w-full select-none object-cover object-[center_18%] md:object-top md:h-auto"
-                    />
-                  </div>
-                ) : (
-                  <RetailPosPreview locale={locale} />
-                )}
               </div>
 
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-14 bg-gradient-to-t from-bg from-10% via-bg/55 to-transparent md:h-32 lg:h-40"
-                aria-hidden
-              />
+              <div className="relative md:absolute md:start-0 md:top-[30%] md:w-[60%]">
+                <Image
+                  src={productVisualSrc(till, locale)}
+                  alt={copy.tillAlt}
+                  width={till.width}
+                  height={till.height}
+                  priority
+                  sizes="(max-width: 768px) 100vw, (max-width: 1400px) 58vw, 820px"
+                  className="h-auto w-full select-none drop-shadow-[0_24px_48px_rgb(0_0_0/0.18)]"
+                />
+                {NOTE_POINTS.map((point, i) => (
+                  <span
+                    key={i}
+                    aria-hidden
+                    style={{ insetInlineStart: point.start, top: point.top }}
+                    className="absolute flex h-6 w-6 -translate-y-1/2 items-center justify-center bg-brand font-mono text-[0.7rem] font-medium text-on-brand ring-4 ring-brand-soft ltr:-translate-x-1/2 rtl:translate-x-1/2"
+                  >
+                    {i + 1}
+                  </span>
+                ))}
+              </div>
+
+              <figcaption className="relative mt-6 flex flex-col gap-3 text-sm text-ink-secondary sm:flex-row sm:gap-8 md:mt-0 md:pt-[12%]">
+                {copy.notes.map((note, i) => (
+                  <span key={note} className="inline-flex items-center gap-3">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-brand font-mono text-[0.65rem] text-on-brand">
+                      {i + 1}
+                    </span>
+                    {note}
+                  </span>
+                ))}
+              </figcaption>
             </figure>
           </Reveal>
-        </div>
+        ) : null}
 
-        <div className="h-3 md:h-8" aria-hidden />
+        <ul className="mt-16 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4 md:mt-20">
+          {facts.map((fact) => (
+            <li
+              key={fact.title}
+              className="border-b border-line py-7 sm:px-6 sm:first:ps-0 sm:[&:nth-child(2n)]:border-s lg:border-b-0 lg:[&:not(:first-child)]:border-s"
+            >
+              <p className="flex items-center gap-3 font-medium tracking-tight text-ink">
+                <Cell />
+                {fact.title}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{fact.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

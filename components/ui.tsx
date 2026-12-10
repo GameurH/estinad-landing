@@ -43,7 +43,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "brand" | "secondary" | "ghost";
   className?: string;
 };
 
@@ -58,6 +58,7 @@ export function Button({
 
   const styles: Record<string, string> = {
     primary: "bg-ink text-bg hover:bg-ink/85",
+    brand: "bg-brand text-on-brand hover:bg-brand/90 focus-visible:outline-brand",
     secondary:
       "bg-transparent text-ink border border-line-strong hover:border-ink hover:bg-surface",
     ghost: "bg-transparent text-ink-secondary hover:text-ink",

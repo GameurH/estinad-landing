@@ -1,19 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
 import { PageHero } from "@/components/PageHero";
 import { Section, SectionHeader, Eyebrow, Button, Tag, NodeDivider } from "@/components/ui";
 import { Monogram } from "@/components/Monogram";
-import { RetailHero, type RetailLandingCopy } from "@/components/retail/RetailHero";
-import { RetailTrust } from "@/components/retail/RetailTrust";
+import { RetailHero } from "@/components/retail/RetailHero";
+import { RetailOffline } from "@/components/retail/RetailOffline";
+import { RetailDay } from "@/components/retail/RetailDay";
 import { RetailFeatures } from "@/components/retail/RetailFeatures";
-import { RetailOperationalConfidence } from "@/components/retail/RetailOperationalConfidence";
-import { RetailBuiltForStore } from "@/components/retail/RetailBuiltForStore";
-import {
-  RetailCertifiedHardwareFallback,
-  RetailCertifiedHardwareSection,
-} from "@/components/retail/RetailCertifiedHardwareSection";
+import { RetailPillars } from "@/components/retail/RetailPillars";
+import { RetailStart } from "@/components/retail/RetailStart";
+import { RetailPricing } from "@/components/retail/RetailPricing";
+import { RetailFaq } from "@/components/retail/RetailFaq";
 import { RetailFinalCta } from "@/components/retail/RetailFinalCta";
+import type { RetailLandingCopy } from "@/lib/dictionaries/retail-landing/en";
 import {
   RestaurantLanding,
   type RestaurantLandingCopy,
@@ -21,6 +20,9 @@ import {
 import { lp, type Locale, type ProductSlug, type ProductStatus } from "@/lib/i18n-config";
 import { productMedia, productVisualSrc } from "@/lib/product-media";
 import type { Dictionary } from "@/lib/dictionaries/types";
+
+/** Where every Retail trial button leads until a dedicated trial page exists. */
+const TRIAL_HREF = "/demo?product=retail";
 
 export type ProductPageData = {
   locale: Locale;
@@ -60,33 +62,35 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
   return (
     <>
       {isRetail ? (
-        <>
+        <div className="brand-retail">
           <RetailHero
             locale={locale}
             name={p.name}
-            oneLiner={p.oneLiner}
-            landing={retailLanding}
-            requestQuoteLabel={c.requestQuoteArrow}
-            viewPricingLabel={c.viewPricing}
+            copy={retailLanding.hero}
+            facts={retailLanding.facts}
+            trialHref={L(TRIAL_HREF)}
+            pricingHref={L("/products/retail/pricing")}
           />
-          <RetailTrust label={retailLanding.trustLabel} marks={retailLanding.trustMarks} />
+          <RetailOffline locale={locale} copy={retailLanding.offline} />
+          <RetailDay copy={retailLanding.day} />
           <RetailFeatures locale={locale} copy={retailLanding.features} />
-          <RetailOperationalConfidence locale={locale} copy={retailLanding.operationalConfidence} />
-          <RetailBuiltForStore copy={retailLanding.builtForStore} />
-          <Suspense
-            fallback={
-              <RetailCertifiedHardwareFallback
-                copy={retailLanding.certifiedHardware}
-              />
-            }
-          >
-            <RetailCertifiedHardwareSection
-              locale={locale}
-              copy={retailLanding.certifiedHardware}
-            />
-          </Suspense>
-          <RetailFinalCta locale={locale} copy={retailLanding.finalCta} />
-        </>
+          <RetailPillars locale={locale} copy={retailLanding.pillars} />
+          <RetailStart copy={retailLanding.start} />
+          <RetailPricing
+            copy={retailLanding.pricing}
+            ctaLabel={retailLanding.hero.primaryCta}
+            trialHref={L(TRIAL_HREF)}
+            pricingHref={L("/products/retail/pricing")}
+          />
+          <RetailFaq copy={retailLanding.faq} />
+          <RetailFinalCta
+            copy={retailLanding.final}
+            trialHref={L(TRIAL_HREF)}
+            contactHref={L("/company/contact")}
+            compatibilityHref={L("/hardware/compatibility")}
+            kitHref={L("/hardware/quote")}
+          />
+        </div>
       ) : isRestaurant ? (
         <RestaurantLanding
           locale={locale}
