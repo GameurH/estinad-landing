@@ -14,7 +14,7 @@ export function productVisualSrc(
   return asset.byLocale?.[locale] ?? asset.src;
 }
 
-/** 3D product visuals and product-page art — keep filenames stable; swap files to refresh art. */
+/** Public ESTINAD product visuals — real captures where available, keyed per locale. */
 export const productMedia: Partial<
   Record<
     ProductSlug,
@@ -27,8 +27,31 @@ export const productMedia: Partial<
   >
 > = {
   retail: {
-    featured: "/images/products/retail-image.png",
+    featured: "/images/retail/ui-en.png",
     icon: "/images/products/retail-image.png",
+    hero: {
+      src: "/images/retail/ui-en.png",
+      width: 1514,
+      height: 995,
+      byLocale: {
+        en: "/images/retail/ui-en.png",
+        fr: "/images/retail/ui-fr.png",
+        ar: "/images/retail/ui-ar.png",
+      },
+    },
+    operational: {
+      src: "/images/retail/stock-en.png",
+      width: 1514,
+      height: 999,
+      byLocale: {
+        en: "/images/retail/stock-en.png",
+        fr: "/images/retail/stock-fr.png",
+        ar: "/images/retail/stock-ar.png",
+      },
+    },
+  },
+  restaurant: {
+    icon: "/images/products/restaurant-icon.png",
   },
   distribution: {
     icon: "/images/products/distribution-icon.png",
@@ -48,35 +71,18 @@ export const productMedia: Partial<
       height: 756,
     },
   },
-  restaurant: {
-    icon: "/images/products/restaurant-icon.png",
+  central: {
+    icon: "/images/products/central-icon.png",
   },
   menu: {
     icon: "/images/products/menu-icon.png",
   },
-  inventory: {
-    icon: "/images/products/inventory-icon.png",
-  },
-  invoices: {
-    icon: "/images/products/invoices-icon.png",
-  },
-  workforce: {
-    icon: "/images/products/workforce-icon.png",
-  },
-  clinic: {
-    icon: "/images/products/clinic-icon.png",
-  },
-  central: {
-    icon: "/images/products/central-icon.png",
-  },
 };
 
-/** Showcase grid order under the featured Retail card. */
+/** Public portfolio grid order under the flagship ESTINAD Retail card (Brand Guide §1). */
 export const portfolioGridOrder: ProductSlug[] = [
-  "distribution",
   "restaurant",
-  "menu",
-  "inventory",
+  "distribution",
   "central",
-  "invoices",
+  "menu",
 ];

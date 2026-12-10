@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono, Cairo } from "next/font/google";
+import { Inter, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { Header, type HeaderData } from "@/components/Header";
@@ -27,22 +27,22 @@ import {
 import { getHardwareMegaNav } from "@/lib/hardware-mega-nav";
 import { hreflangMeta } from "@/lib/seo";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
-const cairo = Cairo({
-  variable: "--font-cairo",
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({
+  variable: "--font-ibm-plex-arabic",
   subsets: ["arabic", "latin"],
-  weight: ["200", "300", "400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -52,8 +52,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0c0c" },
+    { media: "(prefers-color-scheme: light)", color: "#f9f9fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f10" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -210,7 +210,7 @@ export default async function LocaleLayout({ children, params }: Props & { child
       lang={meta.htmlLang}
       dir={meta.dir}
       data-primary-nav="expanded"
-      className={`${geistSans.variable} ${geistMono.variable} ${cairo.variable} ${l === "ar" ? `${cairo.className} locale-ar` : ""} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${ibmPlexArabic.variable} ${l === "ar" ? `${ibmPlexArabic.className} locale-ar` : ""} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-bg text-ink">

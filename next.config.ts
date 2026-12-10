@@ -35,11 +35,28 @@ const nextConfig: NextConfig = {
         destination: "/:locale/products/restaurant",
         permanent: true,
       },
-      // Components moved under /products/components/
+      // Internal component slugs → public products hub
       {
         source: `/:locale(${locales})/products/:slug(pos|waiter|kds|core|ui|native|importer)`,
-        destination: "/:locale/products/components/:slug",
+        destination: "/:locale/products",
         permanent: true,
+      },
+      {
+        source: `/:locale(${locales})/products/components/:slug`,
+        destination: "/:locale/products",
+        permanent: true,
+      },
+      // Frozen/unlisted product lines → public products hub
+      {
+        source: `/:locale(${locales})/products/:slug(inventory|invoices|workforce|clinic)`,
+        destination: "/:locale/products",
+        permanent: true,
+      },
+      // Hardware cart & checkout removed — route to kit/setup quote request
+      {
+        source: `/:locale(${locales})/hardware/:page(cart|checkout|confirmation)`,
+        destination: "/:locale/hardware/quote",
+        permanent: false,
       },
       // ESTINAD Cloud renamed to ESTINAD Central
       {
@@ -52,9 +69,9 @@ const nextConfig: NextConfig = {
         destination: "/:locale/products/central",
         permanent: true,
       },
-      // Coming-soon products: no public pricing pages
+      // Non-Retail products: no public pricing pages
       {
-        source: `/:locale(${locales})/products/:slug(restaurant|inventory|invoices|workforce|clinic|central)/pricing`,
+        source: `/:locale(${locales})/products/:slug(restaurant|distribution|menu|inventory|invoices|workforce|clinic|central)/pricing`,
         destination: "/:locale/products/:slug",
         permanent: true,
       },

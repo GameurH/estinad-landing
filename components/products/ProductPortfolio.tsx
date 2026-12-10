@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProductMarkTile } from "@/components/Monogram";
 import { ProductStatusBadge } from "@/components/products/ProductStatusBadge";
-import { productIcon } from "@/components/nav/ProductIcons";
 import { lp, PRODUCTS_HUB_HREF, productHref, type Locale, type ProductSlug, type ProductStatus } from "@/lib/i18n-config";
-import { portfolioGridOrder, productMedia } from "@/lib/product-media";
+import { portfolioGridOrder, productMedia, productVisualSrc } from "@/lib/product-media";
 import { productAppUrl } from "@/lib/product-links";
 import type { ProductCard } from "@/lib/nav";
 
@@ -54,27 +54,28 @@ function FeaturedRetailCard({
   description: string;
 }) {
   const L = (href: string) => lp(locale, href);
-  const src = productMedia.retail?.featured ?? "/images/products/retail-image.png";
+  const retailHero = productMedia.retail?.hero;
+  const src = retailHero
+    ? productVisualSrc(retailHero, locale)
+    : (productMedia.retail?.featured ?? "/images/products/retail-image.png");
 
   return (
     <Link
       href={L(productHref(product.slug))}
-      className="group relative grid overflow-hidden rounded-[28px] bg-pure-black text-bg shadow-[0_24px_64px_rgba(0,0,0,0.18)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_32px_80px_rgba(0,0,0,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]"
+      className="group relative grid overflow-hidden rounded-[24px] border border-white/10 bg-[#0F0F10] text-[#FAFAFA] shadow-[0_24px_64px_rgba(0,0,0,0.22)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_32px_80px_rgba(0,0,0,0.32)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink dark:border-line dark:bg-[#141416] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]"
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-80"
         aria-hidden
         style={{
           background:
-            "radial-gradient(ellipse 70% 80% at 85% 45%, rgba(255,255,255,0.08), transparent 55%), radial-gradient(ellipse 50% 40% at 15% 0%, rgba(255,255,255,0.06), transparent 50%)",
+            "radial-gradient(ellipse 70% 80% at 85% 45%, rgba(255,255,255,0.06), transparent 55%), radial-gradient(ellipse 50% 40% at 15% 0%, rgba(255,255,255,0.05), transparent 50%)",
         }}
       />
 
       <div className="relative z-10 flex flex-col p-7 sm:p-9 lg:p-11 lg:pe-6">
         <div className="flex items-start justify-between gap-4">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-white/10 bg-white/[0.07] text-bg shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-            {productIcon("retail", "h-5 w-5")}
-          </span>
+          <ProductMarkTile slug="retail" size="lg" />
           <ProductStatusBadge
             status="available"
             label={statusLabel}
@@ -83,19 +84,22 @@ function FeaturedRetailCard({
           />
         </div>
 
-        <p className="mt-8 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-white/40">
+        <p className="mt-8 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-white/50">
           {product.vertical}
         </p>
-        <h3 className="mt-3 text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold tracking-[-0.03em] text-bg">
+        <h3 className="mt-3 text-[clamp(1.75rem,3.4vw,2.75rem)] font-semibold tracking-[-0.03em] text-[#FAFAFA]">
           {product.name}
         </h3>
-        <p className="mt-4 max-w-md text-[0.975rem] leading-relaxed text-white/65 sm:text-base">
+        <p className="mt-4 max-w-md text-[0.975rem] leading-relaxed text-white/70 sm:text-base">
           {description}
         </p>
 
-        <span className="mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium text-white/80 transition-colors duration-300 group-hover:text-bg">
+        <span className="mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium text-white/85 transition-colors duration-300 group-hover:text-white">
           {viewProductLabel}
-          <span className="inline-block transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+          <span
+            className="inline-block transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+            aria-hidden
+          >
             →
           </span>
         </span>
@@ -147,9 +151,7 @@ function PortfolioProductCard({
       className="group relative isolate flex min-h-[220px] flex-col overflow-hidden rounded-[24px] border border-line bg-card p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:border-line-strong hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:min-h-[240px] sm:p-6"
     >
       <div className="relative z-10 flex items-start justify-between gap-3">
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-surface text-ink transition-colors duration-300 group-hover:border-line-strong group-hover:bg-surface-2">
-          {productIcon(product.slug, "h-4 w-4")}
-        </span>
+        <ProductMarkTile slug={product.slug} size="sm" />
         <ProductStatusBadge
           status={product.status}
           label={statusLabel}
@@ -166,7 +168,10 @@ function PortfolioProductCard({
         </p>
         <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink/80 transition-colors duration-300 group-hover:text-ink">
           {label}
-          <span className="inline-block transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+          <span
+            className="inline-block transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
+            aria-hidden
+          >
             →
           </span>
         </span>
@@ -246,7 +251,7 @@ export function ProductPortfolio({
         <div
           className={`grid gap-4 sm:gap-5 ${
             featured ? "mt-4 sm:mt-5" : ""
-          } grid-cols-1 md:grid-cols-2 xl:grid-cols-3`}
+          } grid-cols-1 md:grid-cols-2`}
         >
           {grid.map((product) => (
             <PortfolioProductCard
@@ -268,7 +273,7 @@ export function ProductPortfolio({
             href={L(PRODUCTS_HUB_HREF)}
             className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-card px-6 text-sm font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
           >
-            <span>{labels.exploreAll.replace(/\s*→\s*$/, "")}</span>
+            <span>{labels.exploreAll.replace(/\s*[→←]\s*$/, "")}</span>
             <span className="inline-block rtl:-scale-x-100" aria-hidden>
               →
             </span>

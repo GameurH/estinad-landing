@@ -276,7 +276,10 @@ function ReceiveStage({ ui, reduce }: { ui: RetailWorkflowUiCopy; reduce: boolea
         className="mt-auto rounded-[10px] border border-line bg-surface px-3 py-3 text-sm text-ink-secondary"
         transition={{ duration: reduce ? 0 : UI, ease: EASE }}
       >
-        {ui.inventoryUpdated}: {ui.product} →{" "}
+        {ui.inventoryUpdated}: {ui.product}{" "}
+        <span className="inline-block rtl:-scale-x-100" aria-hidden>
+          →
+        </span>{" "}
         <span className="font-medium text-ink tabular-nums">{STORY.onHand}</span>
       </motion.div>
     </div>

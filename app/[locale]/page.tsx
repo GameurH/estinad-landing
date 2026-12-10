@@ -51,7 +51,7 @@ export default async function HomePage({ params }: Props) {
         "@id": "https://estinad.com/#org",
         name: "ESTINAD",
         url: "https://estinad.com",
-        logo: "https://estinad.com/full-logo.png",
+        logo: "https://estinad.com/brand/estinad-wordmark-light.svg",
         description: d.meta.ogDescription,
       },
       {

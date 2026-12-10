@@ -18,10 +18,6 @@ import {
   RestaurantLanding,
   type RestaurantLandingCopy,
 } from "@/components/restaurant/RestaurantLanding";
-import {
-  InvoicesLanding,
-  type InvoicesLandingCopy,
-} from "@/components/invoices/InvoicesLanding";
 import { lp, type Locale, type ProductSlug, type ProductStatus } from "@/lib/i18n-config";
 import { productMedia, productVisualSrc } from "@/lib/product-media";
 import type { Dictionary } from "@/lib/dictionaries/types";
@@ -38,7 +34,6 @@ export type ProductPageData = {
   appUrl?: string;
   retailLanding?: RetailLandingCopy;
   restaurantLanding?: RestaurantLandingCopy;
-  invoicesLanding?: InvoicesLandingCopy;
 };
 
 export function ProductPageView({ data }: { data: ProductPageData }) {
@@ -49,18 +44,15 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
     status,
     p,
     c,
-    productsLabel,
     retailLanding,
     restaurantLanding,
-    invoicesLanding,
     appUrl,
   } = data;
   const L = (href: string) => lp(locale, href);
   const isAvailable = status === "available";
   const isRetail = slug === "retail" && retailLanding;
   const isRestaurant = slug === "restaurant" && restaurantLanding;
-  const isInvoices = slug === "invoices" && invoicesLanding;
-  const hasCustomLanding = Boolean(isRetail || isRestaurant || isInvoices);
+  const hasCustomLanding = Boolean(isRetail || isRestaurant);
   const media = productMedia[slug as ProductSlug];
   const heroVisual = media?.hero;
   const operationalVisual = media?.operational;
@@ -79,7 +71,7 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
           />
           <RetailTrust label={retailLanding.trustLabel} marks={retailLanding.trustMarks} />
           <RetailFeatures copy={retailLanding.features} />
-          <RetailOperationalConfidence copy={retailLanding.operationalConfidence} />
+          <RetailOperationalConfidence locale={locale} copy={retailLanding.operationalConfidence} />
           <RetailBuiltForStore copy={retailLanding.builtForStore} />
           <Suspense
             fallback={
@@ -101,17 +93,6 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
           byline={p.byline}
           oneLiner={p.oneLiner}
           landing={restaurantLanding}
-          registerInterestLabel={c.registerInterest}
-          exploreProductsLabel={c.exploreProductsArrow}
-        />
-      ) : isInvoices ? (
-        <InvoicesLanding
-          locale={locale}
-          byline={p.byline}
-          oneLiner={p.oneLiner}
-          name={p.name}
-          productsLabel={productsLabel}
-          landing={invoicesLanding}
           registerInterestLabel={c.registerInterest}
           exploreProductsLabel={c.exploreProductsArrow}
         />

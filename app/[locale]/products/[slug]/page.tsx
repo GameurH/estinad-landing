@@ -4,11 +4,11 @@ import { ProductPageView } from "@/components/ProductPage";
 import { getDict } from "@/lib/i18n";
 import {
   isLocale,
+  isProductListed,
   productStatus,
-  productSlugs,
   type Locale,
 } from "@/lib/i18n-config";
-import { isProductSlug } from "@/lib/products";
+import { isProductSlug, listedProductSlugs } from "@/lib/products";
 import { productAppUrl } from "@/lib/product-links";
 import { pageMeta } from "@/lib/seo";
 import { ProductViewTracker } from "@/components/AnalyticsTrackers";
@@ -16,14 +16,14 @@ import { ProductViewTracker } from "@/components/AnalyticsTrackers";
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export function generateStaticParams() {
-  return productSlugs.map((slug) => ({ slug }));
+  return listedProductSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const l: Locale = isLocale(locale) ? locale : "en";
   const d = getDict(l);
-  if (!isProductSlug(slug)) return {};
+  if (!isProductSlug(slug) || !isProductListed(slug)) return {};
   const p = d.products.items[slug];
   const status = productStatus[slug];
   const statusLabel = d.products.index.statuses[status];
@@ -38,7 +38,7 @@ export default async function ProductRoute({ params }: Props) {
   const l: Locale = isLocale(locale) ? locale : "en";
   const d = getDict(l);
 
-  if (!isProductSlug(slug)) notFound();
+  if (!isProductSlug(slug) || !isProductListed(slug)) notFound();
 
   const p = d.products.items[slug];
   const status = productStatus[slug];
@@ -83,8 +83,6 @@ export default async function ProductRoute({ params }: Props) {
           retailLanding: slug === "retail" ? d.products.items.retail.landing : undefined,
           restaurantLanding:
             slug === "restaurant" ? d.products.items.restaurant.landing : undefined,
-          invoicesLanding:
-            slug === "invoices" ? d.products.items.invoices.landing : undefined,
         }}
       />
     </>

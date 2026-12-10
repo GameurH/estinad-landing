@@ -334,7 +334,7 @@ export function MobileNav({
                                 </span>
                                 <span className="mt-1 flex items-center justify-between gap-2">
                                   <span className="text-sm font-semibold text-ink">{card.title}</span>
-                                  <span className="text-muted-2 text-xs">→</span>
+                                  <span className="inline-block rtl:-scale-x-100 text-muted-2 text-xs">→</span>
                                 </span>
                                 <span className="mt-1 block text-xs leading-relaxed text-muted line-clamp-2">
                                   {card.body}
@@ -405,7 +405,7 @@ export function MobileNav({
                                     {category.count}
                                   </span>
                                 </span>
-                                <span className="text-muted-2 text-sm">→</span>
+                                <span className="inline-block rtl:-scale-x-100 text-muted-2 text-sm">→</span>
                               </Link>
                             ))}
                           </div>

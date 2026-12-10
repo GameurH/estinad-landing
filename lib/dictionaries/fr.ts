@@ -4,11 +4,11 @@ import { deepFill } from "./deep-fill";
 
 const frRaw = {
   "meta": {
-    "title": "ESTINAD — Produits logiciels pour les opérations réelles",
+    "title": "ESTINAD — Logiciels métier hors ligne conçus en Algérie",
     "titleTemplate": "%s · ESTINAD",
-    "description": "ESTINAD est une société produit qui lance avec ESTINAD Retail, avec d'autres produits en développement sur la plateforme ESTINAD. Conçu en Algérie.",
-    "ogTitle": "ESTINAD — Produits logiciels pour les opérations réelles",
-    "ogDescription": "Lancement avec ESTINAD Retail ; Restaurant, Inventory, Invoices, Workforce, Clinic et Central font partie du portefeuille ESTINAD en développement."
+    "description": "Logiciels métier hors ligne dédiés, à commencer par ESTINAD Retail — ainsi que ESTINAD Restaurant, ESTINAD Distribution + Van, ESTINAD Central et ESTINAD Menu.",
+    "ogTitle": "ESTINAD — Logiciels métier hors ligne",
+    "ogDescription": "Démarrez avec ESTINAD Retail dès aujourd'hui. Découvrez ESTINAD Restaurant, ESTINAD Distribution + Van, ESTINAD Central et ESTINAD Menu."
   },
   "lang": {
     "switchLabel": "Langue",
@@ -18,6 +18,7 @@ const frRaw = {
   },
   "theme": {
     "toggleLabel": "Changer de thème",
+    "sectionLabel": "Thème",
     "light": "Clair",
     "dark": "Sombre"
   },
@@ -89,24 +90,24 @@ const frRaw = {
     "megaArchitecture": "Une plateforme, pas des applications juxtaposées",
     "megaSecurity": "La discipline par défaut",
     "megaDeployment": "Local-first, enrichi par le cloud",
-    "megaProductsIntro": "ESTINAD Retail est disponible aujourd'hui. D'autres produits sont en développement dans le portefeuille ESTINAD.",
+    "megaProductsIntro": "ESTINAD Retail est disponible aujourd'hui. Restaurant, Distribution + Van, Central et Menu sont en déploiement progressif.",
     "softwareProducts": "Produits logiciels",
-    "certifiedHardware": "Matériel certifié",
+    "certifiedHardware": "Équipement et installation",
     "compareSolutions": "Comparer les solutions",
     "megaHardwareIntro": "Sélectionné et testé — prêt pour ESTINAD.",
     "megaHardware": {
-      "eyebrow": "Matériel certifié",
-      "title": "Du matériel qui mérite sa place.",
-      "body": "Une sélection ciblée pour les déploiements ESTINAD — pas un catalogue interminable dans le menu.",
+      "eyebrow": "Équipement testé",
+      "title": "Matériel de caisse standard, testé avec ESTINAD.",
+      "body": "Vérifiez si votre PC Windows, imprimante thermique et lecteur code-barres sont compatibles — ou demandez un devis pour un kit complet.",
       "categoriesLabel": "Catégories clés",
       "featuredLabel": "À la une",
-      "viewCatalog": "Voir le catalogue complet",
+      "viewCatalog": "Voir les équipements de référence",
       "catalogHref": "/hardware/catalog",
-      "requestQuote": "Demander un devis",
+      "requestQuote": "Demander un devis kit",
       "quoteHref": "/hardware/quote",
-      "checkCompatibility": "Vérifier la compatibilité",
+      "checkCompatibility": "Vérifier votre matériel actuel",
       "compatibilityHref": "/hardware/compatibility",
-      "emptyHint": "Ouvrez le catalogue matériel complet pour parcourir tous les produits disponibles.",
+      "emptyHint": "Demandez une vérification de compatibilité pour votre PC actuel ou un devis pour un kit préparé.",
       "kitCategories": {
         "retail-counter-kit": "Matériel d’encaissement",
         "restaurant-counter-kit": "Matériel de service",
@@ -123,11 +124,233 @@ const frRaw = {
     "megaServicesIntro": "Livraison logicielle sur mesure — bâtie de bout en bout.",
     "megaPlatformIntro": "Architecture hybride, local-first.",
     "megaPartnersIntro": "Vendez, déployez, accompagnez ou intégrez ESTINAD.",
-    "megaCaseIntro": "Travaux clients réels, par secteur et résultat.",
+    "megaCaseIntro": "Exemples illustratifs de scénarios opérationnels.",
     "hardware": "Catalogue",
     "requestQuote": "Demander un devis",
     "currentLabel": "Actuel",
-    "megaResourcesIntro": "Guides, documentation et réponses."
+    "megaResourcesIntro": "Guides, documentation et réponses.",
+    "megaProductsHelpTitle": "Besoin d'aide pour choisir ?",
+    "megaProductsHelpBody": "Notre équipe vous aide à vérifier le bon produit et le matériel adapté à votre activité.",
+    "megaProductsTalkExpert": "Parler à notre équipe",
+    "megaProductsExploreAll": "Explorer tous les produits",
+    "megaProductsHighlights": [
+      {
+        "icon": "secure",
+        "title": "Hors ligne par conception",
+        "body": "Votre caisse continue à vendre même lorsque la connexion internet s'arrête."
+      },
+      {
+        "icon": "platform",
+        "title": "Stock traçable",
+        "body": "Chaque quantité en stock remonte à un mouvement enregistré."
+      },
+      {
+        "icon": "insights",
+        "title": "Clôture de session claire",
+        "body": "Comptez la caisse face au montant attendu à la fin de chaque session de caisse."
+      },
+      {
+        "icon": "scale",
+        "title": "Gamme cohérente",
+        "body": "Une même architecture pour Retail, Restaurant, Distribution, Central et Menu."
+      }
+    ],
+    "megaSolutions": {
+      "eyebrow": "Solutions par métier",
+      "title": "Conçues pour le quotidien des magasins, cafés et dépôts.",
+      "body": "Des logiciels ciblés qui tournent d'abord sur votre propre machine et restent fiables aux heures de pointe.",
+      "highlights": [
+        {
+          "icon": "industry",
+          "title": "Fiabilité locale",
+          "body": "Votre propre PC encaisse et enregistre chaque vente"
+        },
+        {
+          "icon": "coverage",
+          "title": "Stock traçable",
+          "body": "Réceptions, ventes et inventaires dans un seul registre"
+        },
+        {
+          "icon": "scale",
+          "title": "Tarification claire",
+          "body": "Abonnement simple par magasin avec essai de 14 jours"
+        },
+        {
+          "icon": "insights",
+          "title": "Périmètre honnête",
+          "body": "Conçu pour les vrais comptoirs, sans promesses exagérées"
+        }
+      ],
+      "helpTitle": "Besoin d'aide pour choisir ?",
+      "helpBody": "Notre équipe vous oriente vers la configuration la plus adaptée.",
+      "talkExpert": "Parler à notre équipe",
+      "viewAll": "Voir toutes les solutions",
+      "trustTitle": "Conçu pour les commerces en Algérie",
+      "trustBody": "Logiciels hors ligne d'abord avec support en français, arabe et anglais.",
+      "tabs": [
+        {
+          "id": "business",
+          "label": "Par activité",
+          "icon": "business"
+        },
+        {
+          "id": "operation",
+          "label": "Par opération",
+          "icon": "operation"
+        },
+        {
+          "id": "role",
+          "label": "Par rôle",
+          "icon": "role"
+        },
+        {
+          "id": "goal",
+          "label": "Par objectif",
+          "icon": "goal"
+        }
+      ],
+      "exploreCategory": "Et plus encore",
+      "exploreTitle": "Explorer toutes les solutions",
+      "exploreBody": "Découvrez comment ESTINAD accompagne chaque type d'exploitation.",
+      "cards": {
+        "business": [
+          {
+            "slug": "retail",
+            "icon": "retail",
+            "tint": "violet",
+            "category": "Magasins et supérettes",
+            "title": "Pour le commerce",
+            "body": "Caisse, mouvements de stock traçables, réceptions et clôture de session de caisse."
+          },
+          {
+            "slug": "restaurants",
+            "icon": "restaurants",
+            "tint": "green",
+            "category": "Restaurants et cafés",
+            "title": "Pour la restauration",
+            "body": "Caisse comptoir, tickets cuisine et menu QR avec ESTINAD Menu."
+          },
+          {
+            "slug": "smes",
+            "icon": "smes",
+            "tint": "amber",
+            "category": "Grossistes et dépôts",
+            "title": "Pour la distribution",
+            "body": "Chargement dépôt, vente hors ligne sur ESTINAD Van et rapprochement en fin de journée."
+          },
+          {
+            "slug": "multi-branch",
+            "icon": "multi",
+            "tint": "sky",
+            "category": "Commerces en croissance",
+            "title": "Pour plusieurs caisses",
+            "body": "Caisses sur réseau local aujourd'hui et suivi des ventes via ESTINAD Central."
+          }
+        ],
+        "operation": [
+          {
+            "slug": "retail",
+            "icon": "retail",
+            "tint": "violet",
+            "category": "Ventes et stock",
+            "title": "Opérations magasin",
+            "body": "Un seul registre local pour l'encaissement, les réceptions et les clôtures."
+          },
+          {
+            "slug": "restaurants",
+            "icon": "restaurants",
+            "tint": "green",
+            "category": "Comptoir et cuisine",
+            "title": "Opérations restaurant",
+            "body": "Coordonnez commandes au comptoir, tickets cuisine et clôture de caisse."
+          },
+          {
+            "slug": "smes",
+            "icon": "smes",
+            "tint": "amber",
+            "category": "Dépôt et tournées",
+            "title": "Opérations distribution",
+            "body": "Chargez vos camions, vendez hors ligne sur Android et rapprochez au retour."
+          },
+          {
+            "slug": "multi-branch",
+            "icon": "multi",
+            "tint": "sky",
+            "category": "Vue dirigeant",
+            "title": "Suivi des ventes à distance",
+            "body": "Consultez les ventes synchronisées dans ESTINAD Central tout en restant local-first."
+          }
+        ],
+        "role": [
+          {
+            "slug": "retail",
+            "icon": "retail",
+            "tint": "violet",
+            "category": "Gérants de magasin",
+            "title": "Pour le commerce",
+            "body": "Voyez ce qui s'est vendu, chaque mouvement de stock et l'état exact de la caisse."
+          },
+          {
+            "slug": "restaurants",
+            "icon": "restaurants",
+            "tint": "green",
+            "category": "Restaurateurs",
+            "title": "Pour la restauration",
+            "body": "Gardez un service fluide du comptoir à la cuisine pendant le coup de feu."
+          },
+          {
+            "slug": "smes",
+            "icon": "smes",
+            "tint": "amber",
+            "category": "Responsables de dépôt",
+            "title": "Pour la distribution",
+            "body": "Suivez chaque carton chargé, chaque facture camion et chaque dinar encaissé."
+          },
+          {
+            "slug": "multi-branch",
+            "icon": "multi",
+            "tint": "sky",
+            "category": "Gestionnaires multi-caisses",
+            "title": "Pour équipes structurées",
+            "body": "Accès par code PIN, journal d'audit et synthèses journalières claires."
+          }
+        ],
+        "goal": [
+          {
+            "slug": "retail",
+            "icon": "retail",
+            "tint": "violet",
+            "category": "Vendre hors ligne",
+            "title": "Ne jamais bloquer la caisse",
+            "body": "Continuez à encaisser même lorsque la connexion internet coupe."
+          },
+          {
+            "slug": "restaurants",
+            "icon": "restaurants",
+            "tint": "green",
+            "category": "Service maîtrisé",
+            "title": "Organiser commandes et tickets",
+            "body": "Tickets cuisine lisibles, ventes à emporter et clôture de session claire."
+          },
+          {
+            "slug": "smes",
+            "icon": "smes",
+            "tint": "amber",
+            "category": "Maîtriser les tournées",
+            "body": "Journaux de tournée signés et rapprochement rapide au retour au dépôt.",
+            "title": "Supprimer les écarts de tournée"
+          },
+          {
+            "slug": "multi-branch",
+            "icon": "multi",
+            "tint": "sky",
+            "category": "Remplacer les tableurs",
+            "title": "Un registre vérifiable",
+            "body": "Passez des cahiers et fichiers dispersés à une base locale fiable."
+          }
+        ]
+      }
+    }
   },
   "footer": {
     "ctaEyebrow": "Produits ESTINAD",
@@ -158,30 +381,26 @@ const frRaw = {
       "services": "Services",
       "platform": "Plateforme",
       "partners": "Partenaires",
-      "caseStudies": "Études de cas",
+      "caseStudies": "Exemples illustratifs",
       "resources": "Ressources",
       "company": "Société",
-      "hardware": "Matériel"
+      "hardware": "Équipement"
     },
     "solutionLinks": [
       {
-        "label": "Pour le Commerce",
+        "label": "Magasins de détail",
         "href": "/solutions/retail"
       },
       {
-        "label": "Pour la Restauration",
+        "label": "Restaurants et cafés",
         "href": "/solutions/restaurants"
       },
       {
-        "label": "Pour les Cliniques",
-        "href": "/solutions/clinics"
-      },
-      {
-        "label": "Pour les PME",
+        "label": "Grossistes et PME",
         "href": "/solutions/smes"
       },
       {
-        "label": "Pour le multi-sites",
+        "label": "Magasins multi-caisses",
         "href": "/solutions/multi-branch"
       }
     ],
@@ -227,7 +446,7 @@ const frRaw = {
     ],
     "platformLinks": [
       {
-        "label": "ESTINAD OS",
+        "label": "Plateforme ESTINAD",
         "href": "/platform"
       },
       {
@@ -267,15 +486,15 @@ const frRaw = {
     ],
     "hardwareLinks": [
       {
-        "label": "Catalogue",
-        "href": "/hardware/catalog"
-      },
-      {
-        "label": "Matériel certifié",
+        "label": "Aperçu équipement",
         "href": "/hardware"
       },
       {
-        "label": "Demander un devis",
+        "label": "Catalogue de référence",
+        "href": "/hardware/catalog"
+      },
+      {
+        "label": "Demander un devis kit",
         "href": "/hardware/quote"
       },
       {
@@ -293,19 +512,19 @@ const frRaw = {
   },
   "homeV2": {
     "hero": {
-      "eyebrow": "ESTINAD / LOGICIELS MÉTIERS FIABLES",
-      "title": "Des logiciels conçus avec précision. Une fiabilité sur laquelle compter.",
-      "titleLine1": "Des logiciels conçus avec",
-      "titleLine2": "précision.",
-      "titleTail": "Une fiabilité sur laquelle compter.",
-      "sub": "Des logiciels métiers prêts à l'emploi, conçus pour répondre aux exigences de votre activité — avec des solutions sur mesure lorsque vos besoins vont au-delà du prêt à l'emploi.",
-      "cta1": "Demander une démo",
-      "cta2": "Découvrir les produits",
-      "supporting": "Des produits conçus avec précision · Une ingénierie pensée pour durer · Depuis l'Algérie"
+      "eyebrow": "ESTINAD · LOGICIELS MÉTIER HORS LIGNE",
+      "title": "Continuez à vendre, même quand internet s'arrête.",
+      "titleLine1": "Continuez à vendre,",
+      "titleLine2": "même quand internet",
+      "titleTail": "s'arrête.",
+      "sub": "Des logiciels hors ligne conçus pour les magasins, cafés et dépôts de gros. Votre propre PC encaisse chaque vente, trace chaque mouvement de stock et clôture chaque session de caisse — à commencer par ESTINAD Retail.",
+      "cta1": "Démarrer l'essai de 14 jours",
+      "cta2": "Explorer les produits",
+      "supporting": "Vend sans internet · Stock explicable · Caisse comptée à la clôture"
     },
     "whoWeAre": {
-      "title": "Les logiciels font partie de votre activité.",
-      "body": "C'est pourquoi nous les concevons selon ce principe : une performance fiable, une expérience claire, et une ingénierie pensée pour durer."
+      "title": "Des logiciels ciblés conçus pour de vrais comptoirs.",
+      "body": "ESTINAD conçoit des logiciels local-first pour le commerce en Algérie. Chaque produit fonctionne d'abord sur votre propre matériel, résiste aux coupures internet et annonce honnêtement son stade d'avancement."
     },
     "products": {
       "title": "Produits ESTINAD",
@@ -352,14 +571,14 @@ const frRaw = {
   },
   "platform": {
     "overview": {
-      "eyebrow": "Plateforme / ESTINAD OS",
+      "eyebrow": "Plateforme / Architecture",
       "title": "Le système d'exploitation derrière chaque produit ESTINAD.",
-      "intro": "ESTINAD OS est une fondation hybride local-first. Chaque produit repose sur le même modèle : un serveur local auto-hébergé dédié comme source de vérité autoritaire, des appareils connectés au LAN pour un travail local rapide, et une couche cloud qui synchronise les données sélectionnées pour l'accès à distance et la gestion centrale.",
+      "intro": "ESTINAD repose sur une fondation hybride local-first : un serveur local dédié sur votre machine comme source de vérité, des postes reliés sur le réseau local pour un travail fluide, et une synchronisation cloud unidirectionnelle optionnelle.",
       "cta1": "Demander une démo →",
       "cta2": "Voir les produits",
       "pillarsEyebrow": "Ce que la plateforme apporte",
       "pillarsTitle": "Trois choses dont chaque produit hérite.",
-      "pillarsIntro": "Chaque produit vertical est une couche concentrée au-dessus d'ESTINAD OS. Aucun ne réinvente la fondation — tous s'appuient dessus.",
+      "pillarsIntro": "Chaque produit est une couche dédiée sur la fondation ESTINAD — partageant fiabilité hors ligne, contrôle d'accès par rôle et traçabilité.",
       "pillars": [
         {
           "t": "Opérations local-first",
@@ -378,12 +597,12 @@ const frRaw = {
       "stackTitle": "Vertical sur partagé. De la précision là où ça compte.",
       "stackVertical": "Produits verticaux",
       "stackShared": "Services partagés",
-      "stackOs": "ESTINAD OS",
+      "stackOs": "Fondation ESTINAD",
       "stackServices": [
         "Identité",
         "Catalogue",
         "Documents",
-        "Reporting"
+        "Rapports"
       ],
       "stackOsLine": "Un registre · Un moteur de synchro · Un modèle d'accès",
       "deepEyebrow": "Aller plus loin",
@@ -397,7 +616,7 @@ const frRaw = {
         "intro": "Chaque produit ESTINAD suit la même architecture de déploiement hybride : des serveurs locaux auto-hébergés pour la fiabilité et la propriété, avec une couche de synchronisation cloud pour l'accès à distance et la gestion centrale — pas une base opérationnelle SaaS partagée.",
         "principles": [
           {
-            "t": "Local-first & offline-first",
+            "t": "Local-first et hors ligne",
             "d": "Chaque site possède un serveur local auto-hébergé dédié et une base de données locale. Les opérations métier essentielles continuent sans internet."
           },
           {
@@ -513,15 +732,11 @@ const frRaw = {
         "planned": "Prévu"
       },
       "cardDescriptions": {
-        "retail": "Gestion retail tout-en-un pour magasins modernes. Caisse, stocks, commandes, clients et analytique — parfaitement synchronisés.",
-        "distribution": "Vente en tournée 100 % hors ligne et rapprochement dépôt pour distributeurs — chargement, facturation B2B et contrôle stock/caisse.",
-        "restaurant": "Opérations restaurant pour la salle, la cuisine et les commandes — sur la plateforme ESTINAD.",
-        "menu": "Un menu QR en arabe, français et anglais — mis à jour dès qu’un plat est épuisé.",
-        "inventory": "Contrôle des stocks : réceptions, transferts et inventaires précis.",
-        "central": "Synchronisation, accès distant et gestion centrale multi-sites.",
-        "invoices": "Facturation claire pour les équipes qui ont besoin de documents nets et de suivi des encaissements.",
-        "workforce": "Planification, présence et opérations d'équipe pour les entreprises multi-sites.",
-        "clinic": "Planification clinique, dossiers et facturation sur la plateforme ESTINAD."
+        "retail": "Caisse magasin, mouvements de stock traçables, achats et clôture de session sur votre propre PC — même sans internet.",
+        "restaurant": "Caisse de comptoir, tickets cuisine et clôture journalière pour restaurants, cafés et boulangeries.",
+        "distribution": "Back-office dépôt couplé à l'application Android ESTINAD Van — chargement hors ligne, facturation B2B et rapprochement en fin de journée.",
+        "central": "Tableau de bord web propriétaire pour suivre les ventes synchronisées tout en gardant vos serveurs locaux maîtres.",
+        "menu": "Menu QR en arabe, français et anglais (menu.estinad.com) associé à ESTINAD Restaurant."
       },
       "exploreAll": "Explorer tous les produits →",
       "groupAvailable": "Disponible maintenant",
@@ -541,8 +756,8 @@ const frRaw = {
         "vertical": "Commerce",
         "name": "ESTINAD Retail",
         "short": "Commerce",
-        "oneLiner": "Le système d'exploitation du commerce de prêt-à-porter et multi-catégories — stocks, caisse et performance magasin dans un seul registre.",
-        "positioning": "ESTINAD Commerce unifie la caisse, les stocks et l'analytique magasin dans un registre unique et fiable. Conçu pour les détaillants de prêt-à-porter et les magasins multi-catégories qui ont besoin d'un contrôle précis des stocks, d'une caisse rapide et d'une visibilité claire sur tous les points de vente.",
+        "oneLiner": "Votre caisse continue à vendre quand internet s'arrête, et chaque chiffre de stock remonte à un mouvement enregistré.",
+        "positioning": "ESTINAD Retail s'exécute sur un PC Windows local dans votre magasin comme système principal. Scannez les codes-barres, encaissez hors ligne, réceptionnez vos commandes fournisseurs, tracez chaque ajustement de stock et comptez votre caisse à la clôture — avec un essai complet de 14 jours.",
         "byline": "ESTINAD Retail par ESTINAD",
         "problem": {
           "eyebrow": "Le problème métier",
@@ -561,29 +776,24 @@ const frRaw = {
         },
         "worksWith": {
           "eyebrow": "Fonctionne avec",
-          "title": "Composants ESTINAD connectés.",
+          "title": "Surfaces ESTINAD connectées.",
           "items": [
-            {
-              "name": "ESTINAD POS",
-              "href": "/products/components/pos",
-              "role": "Counter operations"
-            },
             {
               "name": "ESTINAD Central",
               "href": "/products/central",
-              "role": "Central visibility"
+              "role": "Vue ventes propriétaire (en développement)"
             },
             {
-              "name": "ESTINAD Importer",
-              "href": "/products/components/importer",
-              "role": "Catalog migration"
+              "name": "Équipement testé",
+              "href": "/hardware",
+              "role": "PC Windows, imprimante 80 mm ESC/POS et lecteur code-barres"
             }
           ]
         },
         "multiLocation": {
-          "eyebrow": "Multi-sites",
-          "title": "Opérer localement, suivre de manière centralisée.",
-          "body": "Chaque site garde son environnement local tandis que les données sélectionnées se synchronisent pour les équipes autorisées."
+          "eyebrow": "Caisses et vue cloud",
+          "title": "Un serveur par magasin aujourd'hui, une évolution claire demain.",
+          "body": "Aujourd'hui, ESTINAD Retail fonctionne avec un serveur local dédié par magasin, des caisses sur votre réseau local et une vue ventes propriétaire dans ESTINAD Central (bêta). Les transferts de stock multi-magasins et le catalogue central ne sont pas encore livrés."
         },
         "implementation": {
           "eyebrow": "Implémentation",
@@ -633,11 +843,11 @@ const frRaw = {
         "useCasesTitle": "Cas d'usage principaux",
         "useCasesHeader": "Le travail qu'il remplace en premier.",
         "useCases": [
-          "Stocks par variantes taille/couleur sur les saisons",
-          "Caisse en magasin rapide avec reçus et retours",
-          "Transferts de stock et inventaires multi-sites",
-          "Réconciliation de caisse et rapports de poste par employé",
-          "Commandes fournisseurs et réception d'achats"
+          "Encaissement par code-barres qui continue sans coupure si internet s'arrête",
+          "Catalogue avec variantes (taille, couleur, code-barres et prix unitaire)",
+          "Bons de commande fournisseurs, réceptions et journal de stock traçable",
+          "Ouverture de session de caisse, comptage du tiroir et suivi des écarts à la clôture",
+          "Sauvegardes locales planifiées vérifiées avant toute restauration"
         ],
         "visualEyebrow": "Concept visuel",
         "visualTitle": "Une console. Un registre. Une vue calme de l'opération.",
@@ -692,33 +902,33 @@ const frRaw = {
         "featuresTitle": "Organisés par ce que fait l'entreprise, pas par listes de fonctions.",
         "featureClusters": [
           {
-            "title": "Caisse",
-            "description": "Un comptoir qui reste rapide sous pression.",
+            "title": "Encaissement au comptoir",
+            "description": "Conçu pour servir sans interruption, même sans connexion.",
             "points": [
-              "Caisse tolérante au hors ligne",
-              "Grille produit par variantes (taille / couleur)",
-              "Mises de côté, retours et échanges",
-              "Paiements mixtes et divisés"
+              "Le serveur local sur le PC du magasin valide et enregistre chaque vente",
+              "Scan code-barres, recherche rapide, remises et tickets 80 mm thermiques",
+              "Accès caissier par code PIN et autorisations manager",
+              "Paniers mis en attente et gestion claire des retours"
             ]
           },
           {
-            "title": "Registre de stocks",
-            "description": "Une source de vérité pour chaque unité.",
+            "title": "Journal de stock traçable",
+            "description": "Chaque variation d'unité correspond à un mouvement enregistré.",
             "points": [
-              "Mises à jour de stock synchronisées lorsque la connexion est disponible",
-              "Transférer, recevoir et ajuster avec piste d'audit",
-              "Seuils de stock bas et réapprovisionnement",
-              "Traçabilité série/lot quand nécessaire"
+              "Les commandes fournisseurs et réceptions mettent le stock à jour automatiquement",
+              "Chaque vente, retour et inventaire écrit une ligne d'audit",
+              "Alertes de stock bas et suivi par variante",
+              "Import CSV du catalogue pour démarrer depuis vos listes existantes"
             ]
           },
           {
-            "title": "Performance magasin",
-            "description": "Voir l'entreprise d'en haut.",
+            "title": "Sessions de caisse et synthèses",
+            "description": "Clôturez la journée avec une situation de caisse exacte.",
             "points": [
-              "Ventes par site, catégorie et employé",
-              "Analyse des marges et remises",
-              "Meilleures et pires ventes du jour",
-              "Rapports programmés par e-mail ou WhatsApp"
+              "Fonds de caisse, ventes espèces, total attendu et écart compté",
+              "Synthèses journalières par produit, catégorie et mode de paiement",
+              "Sauvegardes locales planifiées contrôlées avant restauration",
+              "Synchronisation cloud unidirectionnelle des ventes vers ESTINAD Central (bêta)"
             ]
           }
         ],
@@ -732,58 +942,55 @@ const frRaw = {
         "integEyebrow": "Intégrations",
         "integTitle": "Se connecte au matériel et canaux que vous utilisez déjà.",
         "integrations": [
-          "Imprimantes de reçus thermiques et A4",
-          "Lecteurs de codes-barres et tiroirs-caisses",
-          "Terminaux de paiement (acquéreurs locaux)",
-          "Livraison de rapports via WhatsApp Business"
+          "Imprimantes thermiques USB 80 mm ESC/POS",
+          "Lecteurs codes-barres USB et sans fil 1D/2D",
+          "Tiroirs-caisse pilotés par l'imprimante",
+          "Import de catalogue produits CSV",
+          "Synchronisation unidirectionnelle des ventes vers ESTINAD Central"
         ],
         "faqEyebrow": "FAQ",
         "faqTitle": "Les questions que se posent d'abord les dirigeants.",
         "faq": [
           {
-            "q": "La caisse continue-t-elle si internet tombe ?",
-            "a": "Oui. Le serveur local auto-hébergé est le système principal — la caisse reste active pendant les coupures. Les données sélectionnées se synchronisent vers le cloud au retour de la connexion."
+            "q": "La caisse continue-t-elle à fonctionner en cas de coupure internet ?",
+            "a": "Oui. Le serveur local sur votre PC valide et enregistre chaque vente. La synchronisation cloud attend simplement le retour de la connexion."
           },
           {
-            "q": "Puis-je gérer finement les variantes taille et couleur ?",
-            "a": "Chaque produit porte une matrice de variantes complète. Stock, prix et reporting fonctionnent au niveau de la variante, pour des chiffres exacts."
+            "q": "Puis-je essayer ESTINAD Retail avant de payer ?",
+            "a": "Oui. Vous bénéficiez d'un essai complet de 14 jours sur votre propre PC Windows, sans carte bancaire. Faites une demande et nous vous envoyons le lien sur WhatsApp le jour ouvré même avec un appel d'installation de 30 minutes."
           },
           {
-            "q": "Combien de temps pour ouvrir un nouveau point de vente ?",
-            "a": "Un site standard est opérationnel en une journée : configurer le catalogue, apparier le matériel, ouvrir le poste."
+            "q": "Comment mes données sont-elles sauvegardées ?",
+            "a": "ESTINAD Retail effectue des sauvegardes locales planifiées et vérifie chaque archive avant restauration. Si la synchronisation cloud est activée, redémarrez l'application après une restauration avant de reprendre les ventes."
           },
           {
-            "q": "Quelle infrastructure locale est requise ?",
-            "a": "Chaque magasin est évalué pour un serveur local dédié, le réseau et les appareils opérationnels."
+            "q": "De quel matériel ai-je besoin ?",
+            "a": "Un PC Windows 10/11, une imprimante thermique USB 80 mm ESC/POS, un lecteur code-barres USB et un tiroir-caisse relié à l'imprimante. Vous pouvez utiliser votre matériel compatible ou demander un devis pour un kit."
           },
           {
-            "q": "Quels appareils fonctionnent avec Commerce ?",
-            "a": "Caisses, scanners, imprimantes et appareils connectés compatibles sont examinés lors de l'implémentation."
+            "q": "ESTINAD Retail gère-t-il les transferts de stock entre plusieurs magasins ?",
+            "a": "Pas encore. Aujourd'hui ESTINAD Retail se concentre sur la fiabilité d'un magasin avec ses caisses locales et la vue ventes dans ESTINAD Central."
           },
           {
-            "q": "Comment les sites partagent-ils les informations ?",
-            "a": "Les données opérationnelles sélectionnées se synchronisent vers le cloud lorsque la connexion est disponible."
-          },
-          {
-            "q": "Comment se déroule l'implémentation ?",
-            "a": "Découverte, installation, configuration, formation et support sont planifiés avec votre équipe."
-          },
-          {
-            "q": "Comment sont gérés la tarification et la propriété ?",
-            "a": "Les conditions commerciales dépendent des sites, de l'infrastructure, du périmètre d'implémentation et du support continu."
+            "q": "Comment se passent l'installation et le support ?",
+            "a": "L'installation à distance est incluse partout en Algérie. L'installation sur site est disponible à Alger, Blida, Boumerdès et Tipaza pour 15 000 DA. Le support WhatsApp et téléphone est ouvert du dimanche au jeudi, de 9h à 17h, en français et en arabe."
           }
         ],
         "ctaTitle": "Mettez ESTINAD Commerce sur vos opérations.",
         "landing": {
-          "badge": "Disponible maintenant",
+          "badge": "Disponible · Essai gratuit de 14 jours",
           "benefits": [
-            "Opérations local-first",
-            "Registre magasin unifié"
+            "Continue à vendre sans internet",
+            "Chaque mouvement de stock tracé sur votre propre PC"
           ],
-          "heroImageAlt":
-            "ESTINAD Retail — performance magasin, inventaire et point de vente dans un seul système",
-          "trustLabel": "Conçu pour le retail algérien — mode et magasins multi-catégories.",
-          "trustMarks": [],
+          "heroImageAlt": "Aperçu de l'interface de caisse ESTINAD Retail fonctionnant sur serveur local hors ligne",
+          "trustLabel": "Conçu pour le commerce en Algérie",
+          "trustMarks": [
+            "Serveur local hors ligne",
+            "Journal de stock traçable",
+            "Essai complet 14 jours",
+            "Français, arabe et anglais"
+          ],
           "features": {
             "eyebrow": "ESTINAD RETAIL",
             "title": "De l’achat à la vente, dans un seul système.",
@@ -860,7 +1067,7 @@ const frRaw = {
               "navUnderstand": "Rapports",
               "product": "Chemise Oxford · M",
               "secondaryProduct": "Chino slim · 32",
-              "supplier": "Atlas Apparel",
+              "supplier": "Atelier Atlas",
               "poNumber": "PO-1042",
               "purchaseOrders": "Bons de commande",
               "supplierLabel": "Fournisseur",
@@ -901,8 +1108,7 @@ const frRaw = {
             "eyebrow": "Confiance opérationnelle",
             "title": "Un système, dans tout votre magasin.",
             "intro": "Faites tourner ESTINAD Retail sur un serveur local et connectez terminaux POS, PC et appareils opérationnels approuvés dans votre magasin — avec des données opérationnelles partagées sur le système local.",
-            "imageAlt":
-              "ESTINAD Retail sur téléphone, ordinateur portable et tablette au comptoir — opérations magasin partagées sur les appareils connectés.",
+            "imageAlt": "Aperçu du journal de mouvements de stock et de clôture de session ESTINAD Retail",
             "principles": [
               {
                 "id": "one-system",
@@ -922,7 +1128,7 @@ const frRaw = {
                 "title": "Gardez vos données opérationnelles fiables",
                 "body": "Maintenez un enregistrement opérationnel cohérent sur le système local, avec synchronisation cloud et sauvegardes planifiées. Le périmètre de sauvegarde est confirmé lors de la mise en œuvre."
               }
-            ],
+            ]
           },
           "builtForStore": {
             "eyebrow": "Conçu pour votre magasin",
@@ -965,22 +1171,22 @@ const frRaw = {
             }
           },
           "certifiedHardware": {
-            "eyebrow": "Matériel certifié",
-            "title": "Le bon matériel, prêt pour le Retail.",
-            "intro": "Matériel sélectionné et testé pour la compatibilité avec ESTINAD Retail, avec un accompagnement pour l’installation, le déploiement et l’usage quotidien.",
+            "eyebrow": "Équipement testé",
+            "title": "Utilisez votre propre PC Windows — ou demandez un devis de kit testé.",
+            "intro": "ESTINAD Retail fonctionne sur des PC Windows 10/11 standards avec imprimantes thermiques USB 80 mm ESC/POS et lecteurs code-barres USB. Utilisez votre matériel, vérifiez sa compatibilité ou demandez un devis de kit.",
             "hierarchy": {
-              "software": "ESTINAD Retail",
-              "hardware": "Matériel certifié",
-              "support": "Accompagnement à la mise en œuvre"
+              "software": "Logiciel ESTINAD Retail (essai gratuit 14 jours)",
+              "hardware": "Équipement testé (sur devis — aucun stock détenu)",
+              "support": "Installation à distance incluse · Sur site région d'Alger"
             },
             "productsLabel": "Derniers produits du catalogue",
-            "loadingLabel": "Chargement du matériel certifié…",
+            "loadingLabel": "Chargement des équipements de référence…",
             "emptyTitle": "Catalogue en cours de mise à jour",
             "emptyBody": "Ouvrez le catalogue matériel complet pour parcourir tous les produits disponibles, ou demandez un devis pour un accompagnement.",
             "viewProduct": "Voir le produit",
-            "scopeNote": "Produits en direct du catalogue matériel ESTINAD. L’équipement final est confirmé lors du devis et de la revue de compatibilité. Le matériel est optionnel — l’équipement existant peut être utilisé s’il passe la vérification de compatibilité.",
-            "primaryCta": "Explorer le matériel certifié",
-            "secondaryCta": "Demander un devis"
+            "scopeNote": "ESTINAD est un éditeur logiciel et ne détient pas de stock matériel. Les kits sont sourcés sur devis, ou vous pouvez acheter les modèles compatibles localement.",
+            "primaryCta": "Voir les équipements de référence",
+            "secondaryCta": "Demander un devis kit"
           },
           "finalCta": {
             "eyebrow": "ESTINAD Retail",
@@ -996,7 +1202,7 @@ const frRaw = {
         "vertical": "Restauration",
         "name": "ESTINAD Restaurant",
         "short": "Restauration",
-        "oneLiner": "Bientôt disponible — opérations restaurant pour salle, cuisine et commandes sur la plateforme ESTINAD.",
+        "oneLiner": "Caisse de comptoir, tickets cuisine et clôture de session pour restaurants, cafés, fast-food et boulangeries.",
         "positioning": "ESTINAD Restauration coordonne la salle, la cuisine et la caisse comme un seul flux. Conçu pour les restaurants comptoir et à table qui ont besoin de vitesse au comptoir, de clarté en cuisine et de chiffres propres à la clôture.",
         "byline": "ESTINAD Restaurant par ESTINAD",
         "problem": {
@@ -1015,28 +1221,18 @@ const frRaw = {
           ]
         },
         "worksWith": {
-          "eyebrow": "Fonctionne avec",
-          "title": "Composants ESTINAD connectés.",
+          "eyebrow": "Produits ESTINAD connectés",
+          "title": "Membre de la gamme ESTINAD.",
           "items": [
             {
-              "name": "ESTINAD POS",
-              "href": "/products/components/pos",
-              "role": "Counter operations"
-            },
-            {
-              "name": "ESTINAD Waiter",
-              "href": "/products/components/waiter",
-              "role": "Tableside ordering"
-            },
-            {
-              "name": "ESTINAD KDS",
-              "href": "/products/components/kds",
-              "role": "Kitchen workflow"
+              "name": "ESTINAD Menu",
+              "href": "/products/menu",
+              "role": "Menu QR cloud (en bêta)"
             },
             {
               "name": "ESTINAD Central",
               "href": "/products/central",
-              "role": "Central visibility"
+              "role": "Vue ventes propriétaire (en développement)"
             }
           ]
         },
@@ -1233,241 +1429,85 @@ const frRaw = {
             "a": "Les conditions dépendent des sites, appareils, périmètre d'implémentation et modalités de support."
           }
         ],
-        "ctaTitle": "Mettez ESTINAD Restauration sur vos opérations."
-      },
-      "clinic": {
-        "glyph": "CL",
-        "vertical": "Clinique",
-        "name": "ESTINAD Clinic",
-        "short": "Clinique",
-        "oneLiner": "Bientôt disponible — planification, dossiers et facturation clinique sur la plateforme ESTINAD.",
-        "positioning": "ESTINAD Clinique réunit le planning, les dossiers patients et la facturation dans un système discipliné. Conçu pour les cliniques qui ont besoin d'un flux d'accueil calme, de dossiers fiables et d'un reporting financier propre, sans le bruit d'un logiciel générique.",
-        "byline": "ESTINAD Clinic par ESTINAD",
-        "problem": {
-          "eyebrow": "Le problème métier",
-          "title": "Des opérations réparties entre plusieurs outils.",
-          "body": "Les équipes peuvent avoir du mal à coordonner leurs flux lorsque les outils locaux et centraux sont déconnectés."
-        },
-        "localFirst": {
-          "eyebrow": "Déploiement local-first",
-          "title": "Gardez les opérations sur le réseau local.",
-          "body": "Les flux locaux passent par le serveur du site et les appareils connectés au LAN.",
-          "points": [
-            "Flux de travail local",
-            "Appareils connectés au réseau local",
-            "Synchronisation cloud lorsque disponible"
-          ]
-        },
-        "worksWith": {
-          "eyebrow": "Fonctionne avec",
-          "title": "Composants ESTINAD connectés.",
-          "items": [
+        "ctaTitle": "Mettez ESTINAD Restauration sur vos opérations.",
+        "landing": {
+          "badge": "En bêta",
+          "callouts": [
             {
-              "name": "ESTINAD Central",
-              "href": "/products/central",
-              "role": "Authorized central visibility"
+              "icon": "kitchen",
+              "label": "Cuisine",
+              "value": "12 tickets en cours"
             },
             {
-              "name": "ESTINAD Core",
-              "href": "/products/components/core",
-              "role": "Shared platform foundation"
+              "icon": "floor",
+              "label": "Comptoir",
+              "value": "Service continu"
+            },
+            {
+              "icon": "orders",
+              "label": "Commandes",
+              "value": "Sur place et à emporter"
             }
-          ]
-        },
-        "multiLocation": {
-          "eyebrow": "Multi-sites",
-          "title": "Opérer localement, suivre de manière centralisée.",
-          "body": "Chaque site garde son environnement local tandis que les données sélectionnées se synchronisent pour les équipes autorisées."
-        },
-        "implementation": {
-          "eyebrow": "Implémentation",
-          "title": "Un déploiement progressif.",
-          "steps": [
+          ],
+          "pillars": [
             {
-              "t": "Découverte",
-              "d": "Cartographier les sites et les flux."
+              "icon": "unified",
+              "title": "Comptoir local-first",
+              "body": "Les commandes et tickets cuisine continuent de s'imprimer même sans internet."
             },
             {
-              "t": "Installation",
-              "d": "Préparer le serveur local et les appareils."
+              "icon": "faster",
+              "title": "Flux cuisine clair",
+              "body": "Acheminez suppléments, à emporter et sur place vers les imprimantes cuisine."
             },
             {
-              "t": "Configuration",
-              "d": "Définir les rôles et règles opérationnelles."
+              "icon": "insights",
+              "title": "Clôture de session maîtrisée",
+              "body": "Contrôlez espèces, totaux et ventes par produit à chaque clôture."
             },
             {
-              "t": "Formation",
-              "d": "Former les équipes concernées."
-            },
-            {
-              "t": "Support",
-              "d": "Définir les modalités de support continu."
+              "icon": "enterprise",
+              "title": "Associé à ESTINAD Menu",
+              "body": "Publiez votre menu QR en arabe, français et anglais sur menu.estinad.com."
             }
-          ]
-        },
-        "partnerCta": {
-          "title": "Vous vendez ou implémentez des logiciels Clinic ?",
-          "body": "Travaillez avec ESTINAD pour présenter et déployer des opérations local-first.",
-          "label": "Devenir partenaire ESTINAD",
-          "href": "/partners"
-        },
-        "proof": {
-          "eyebrow": "Références",
-          "title": "Conçu pour les flux opérationnels.",
-          "body": "Des exemples illustratifs présentent les résultats opérationnels que ce produit ESTINAD est conçu pour accompagner.",
-          "label": "Exemple illustratif"
-        },
-        "icpTitle": "Pour qui",
-        "icpHeader": "Pour les opérateurs qui sentent les limites de leurs outils.",
-        "icp": [
-          "Dirigeants et gestionnaires de cliniques",
-          "Cliniques médicales et dentaires mono et multi-sites",
-          "Opérateurs remplaçant dossiers papier et facturation fragmentée"
-        ],
-        "useCasesTitle": "Cas d'usage principaux",
-        "useCasesHeader": "Le travail qu'il remplace en premier.",
-        "useCases": [
-          "Prise de rendez-vous et flux patients",
-          "Dossiers patients et historique de visites",
-          "Facturation des actes, factures et paiements",
-          "Plannings des praticiens et occupation des salles",
-          "Reporting patients et financier multi-sites"
-        ],
-        "visualEyebrow": "Concept visuel",
-        "visualTitle": "Une console. Un registre. Une vue calme de l'opération.",
-        "visualCaption": "Concept d'interface illustratif · ESTINAD Clinique",
-        "visualSidebar": [
-          "Tableau de bord",
-          "Clinique",
-          "Registre",
-          "Rapports",
-          "Points de vente",
-          "Réglages"
-        ],
-        "visualKpis": [
-          "Aujourd'hui",
-          "Cette semaine",
-          "MTD"
-        ],
-        "visualChart": "Performance",
-        "workflowsEyebrow": "Flux clés",
-        "workflowsTitle": "Trois flux qui font la journée.",
-        "workflowsIntro": "La boucle cœur du métier, en séquence claire — pas un labyrinthe d'écrans.",
-        "workflows": [
-          {
-            "title": "Planifier",
-            "steps": [
-              "Prendre le RDV avec praticien et salle",
-              "Le patient reçoit une confirmation automatique",
-              "L'accueil voit le flux du jour d'un coup d'œil",
-              "Conflits et temps d'attente signalés tôt"
-            ]
-          },
-          {
-            "title": "Soigner",
-            "steps": [
-              "Ouvrir le dossier patient à l'arrivée",
-              "Saisir notes de visite, diagnostic et traitement",
-              "Joindre ordonnances et suivi",
-              "Le dossier reste complet d'une visite à l'autre"
-            ]
-          },
-          {
-            "title": "Facturer",
-            "steps": [
-              "Actes et articles postés sur la facture",
-              "Appliquer le règlement assurance ou patient",
-              "Reçu et relevé émis",
-              "Clôture financière quotidienne par praticien"
-            ]
-          }
-        ],
-        "featuresEyebrow": "Groupes de fonctionnalités",
-        "featuresTitle": "Organisés par ce que fait l'entreprise, pas par listes de fonctions.",
-        "featureClusters": [
-          {
-            "title": "Planning",
-            "description": "Un accueil calme et prévisible.",
-            "points": [
-              "Agendas praticiens et salles",
-              "Rappels patients automatisés",
-              "Liste d'attente et rappels",
-              "Vue de disponibilité multi-sites"
-            ]
-          },
-          {
-            "title": "Dossiers",
-            "description": "Un historique patient fiable, prêt pour la visite.",
-            "points": [
-              "Notes de visite structurées et historique",
-              "Ordonnances et plans de traitement",
-              "Accès par rôles pour le personnel",
-              "Piste d'audit sur chaque modification de dossier"
-            ]
-          },
-          {
-            "title": "Facturation",
-            "description": "De l'argent propre, des dossiers propres.",
-            "points": [
-              "Facturation des actes et articles",
-              "Règlement assurance et patient",
-              "Relevés et suivi des impayés",
-              "Reporting financier par praticien et site"
-            ]
-          }
-        ],
-        "deployEyebrow": "Déploiement hybride",
-        "deployTitle": "Auto-hébergé en local. Enrichi par le cloud quand la connexion est là.",
-        "deployment": [
-          "Serveur local dédié et auto-hébergé à chaque clinique",
-          "Appareils connectés au LAN pour les flux locaux",
-          "Données sélectionnées synchronisées vers ESTINAD Cloud lorsque disponible"
-        ],
-        "integEyebrow": "Intégrations",
-        "integTitle": "Se connecte au matériel et canaux que vous utilisez déjà.",
-        "integrations": [
-          "Imprimantes thermiques et A4 pour reçus et ordonnances",
-          "Terminaux de paiement (acquéreurs locaux)",
-          "Rappels SMS et WhatsApp",
-          "Export d'agenda pour les praticiens"
-        ],
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Les questions que se posent d'abord les dirigeants.",
-        "faq": [
-          {
-            "q": "Les données patients sont-elles privées et auditées ?",
-            "a": "Les dossiers sont à accès par rôles et chaque modification est journalisée. Les options de déploiement permettent de garder les données dans le pays quand la résidence l'exige."
-          },
-          {
-            "q": "Puis-je voir les disponibilités sur plusieurs cliniques ?",
-            "a": "Oui. Le planning couvre tous les sites, l'accueil peut donc inscrire un patient chez le bon praticien et au bon endroit en une vue."
-          },
-          {
-            "q": "Gérez-vous l'assurance et le paiement patient ?",
-            "a": "Les factures gèrent le règlement assurance et patient, avec suivi des impayés et relevés propres pour chacun."
-          },
-          {
-            "q": "Que se passe-t-il en cas de coupure internet ?",
-            "a": "Les flux locaux de la clinique continuent via le serveur du site ; les données sélectionnées se synchronisent lorsque la connexion est disponible."
-          },
-          {
-            "q": "Qu'est-ce qui est installé à chaque clinique ?",
-            "a": "L'implémentation évalue le serveur local, le réseau, les appareils et les exigences d'exploitation pour chaque site."
-          },
-          {
-            "q": "Comment fonctionne la gestion multi-cliniques ?",
-            "a": "Les équipes autorisées peuvent consulter les informations synchronisées sélectionnées entre les sites."
-          },
-          {
-            "q": "Comment se déroule l'implémentation ?",
-            "a": "Découverte, installation, configuration, formation et support sont planifiés avec les équipes de la clinique."
-          },
-          {
-            "q": "Comment sont gérés la tarification et la propriété ?",
-            "a": "Les conditions commerciales dépendent des sites, de l'infrastructure, du périmètre d'implémentation et du support."
-          }
-        ],
-        "ctaTitle": "Mettez ESTINAD Clinique sur vos opérations."
+          ],
+          "builtTitle": "Conçu pour les restaurants et cafés",
+          "builtBody": "ESTINAD Restaurant s'appuie sur la même architecture locale hors ligne qu'ESTINAD Retail pour les restaurants au comptoir, cafés, fast-food et boulangeries. Actuellement en déploiement bêta.",
+          "builtPoints": [
+            "Tourne sur un serveur local dédié — caisse et cuisine restent actives hors ligne",
+            "S'associe à ESTINAD Menu pour un menu QR trilingue (AR / FR / EN)",
+            "Clôture de session claire, tickets cuisine et rapports journaliers"
+          ],
+          "expectEyebrow": "Ce qu'il couvre",
+          "expectTitle": "L'essentiel du comptoir à la cuisine",
+          "expectLink": "Voir tous les produits",
+          "expectCards": [
+            {
+              "icon": "floor",
+              "title": "Prise de commande",
+              "body": "Commandes sur place et à emporter avec options et notes cuisine."
+            },
+            {
+              "icon": "kitchen",
+              "title": "Tickets cuisine",
+              "body": "Impression directe des bons de préparation sur votre réseau local."
+            },
+            {
+              "icon": "orders",
+              "title": "Menu QR connecté",
+              "body": "Reliez ESTINAD Menu pour permettre à vos clients de consulter la carte en AR, FR ou EN."
+            },
+            {
+              "icon": "insights",
+              "title": "Synthèses de session",
+              "body": "Suivez le chiffre du jour, les produits phares et l'écart de caisse à la clôture."
+            }
+          ],
+          "interestEyebrow": "Accès anticipé",
+          "interestTitle": "Manifestez votre intérêt",
+          "interestBody": "Recevez les prochaines disponibilités bêta d'ESTINAD Restaurant.",
+          "interestCta": "Manifester mon intérêt →"
+        }
       },
       "menu": {
         "glyph": "EM",
@@ -1499,12 +1539,12 @@ const frRaw = {
             {
               "name": "ESTINAD Restaurant",
               "href": "/products/restaurant",
-              "role": "Commande à table, écran cuisine et caisse"
+              "role": "Caisse comptoir et tickets cuisine (en bêta)"
             },
             {
               "name": "ESTINAD Central",
               "href": "/products/central",
-              "role": "Catalogue partagé et visibilité centrale"
+              "role": "Tableau de bord propriétaire (en développement)"
             }
           ]
         },
@@ -1517,11 +1557,26 @@ const frRaw = {
           "eyebrow": "Mise en place",
           "title": "En ligne en une après-midi.",
           "steps": [
-            { "t": "Cadrage", "d": "Établissement, langues et premières catégories." },
-            { "t": "Saisie", "d": "Articles, photos et prix depuis un téléphone." },
-            { "t": "Publication", "d": "Le menu s’ouvre sur son lien court." },
-            { "t": "Impression", "d": "Autocollants de table et planche A4." },
-            { "t": "Service", "d": "Bascules épuisé et prix ajustés en direct." }
+            {
+              "t": "Cadrage",
+              "d": "Établissement, langues et premières catégories."
+            },
+            {
+              "t": "Saisie",
+              "d": "Articles, photos et prix depuis un téléphone."
+            },
+            {
+              "t": "Publication",
+              "d": "Le menu s’ouvre sur son lien court."
+            },
+            {
+              "t": "Impression",
+              "d": "Autocollants de table et planche A4."
+            },
+            {
+              "t": "Service",
+              "d": "Bascules épuisé et prix ajustés en direct."
+            }
           ]
         },
         "partnerCta": {
@@ -1692,7 +1747,7 @@ const frRaw = {
         "vertical": "Distribution",
         "name": "ESTINAD Distribution",
         "short": "Distribution",
-        "oneLiner": "Vente en tournée 100 % hors ligne et rapprochement dépôt pour grossistes et distributeurs — pensé pour le B2B en Algérie.",
+        "oneLiner": "Back-office dépôt couplé à ESTINAD Van (Android) — chargement hors ligne, facturation B2B, journaux de tournée chiffrés et rapprochement rapide en fin de journée.",
         "positioning": "ESTINAD Distribution associe un poste dépôt local à une application Android camion qui fonctionne toute la journée sans internet. Chargez vos camions à partir des quantités suggérées avec bon de transfert automatique, émettez des factures et bons de livraison continus avec identifiants légaux B2B, puis rapprochez chaque carton invendu et chaque dinar en quelques minutes au retour.",
         "byline": "ESTINAD Distribution par ESTINAD",
         "problem": {
@@ -1735,11 +1790,26 @@ const frRaw = {
           "eyebrow": "Mise en place",
           "title": "Du dépôt à la tournée en production.",
           "steps": [
-            { "t": "Configuration", "d": "Clients B2B (NIF, NIS, RC, AI), camions, chauffeurs et tournées." },
-            { "t": "Appairage", "d": "Appairez chaque téléphone camion en Wi-Fi dépôt par code à 6 chiffres." },
-            { "t": "Chargement", "d": "Chargez depuis la feuille suggérée avec bon de transfert BT automatique." },
-            { "t": "Vente hors ligne", "d": "Ventes espèces, visites et numéros F/BL continus sans internet." },
-            { "t": "Rapprochement", "d": "Envoi Wi-Fi, comptage stock et caisse, puis clôture validée." }
+            {
+              "t": "Configuration",
+              "d": "Clients B2B (NIF, NIS, RC, AI), camions, chauffeurs et tournées."
+            },
+            {
+              "t": "Appairage",
+              "d": "Appairez chaque téléphone camion en Wi-Fi dépôt par code à 6 chiffres."
+            },
+            {
+              "t": "Chargement",
+              "d": "Chargez depuis la feuille suggérée avec bon de transfert BT automatique."
+            },
+            {
+              "t": "Vente hors ligne",
+              "d": "Ventes espèces, visites et numéros F/BL continus sans internet."
+            },
+            {
+              "t": "Rapprochement",
+              "d": "Envoi Wi-Fi, comptage stock et caisse, puis clôture validée."
+            }
           ]
         },
         "partnerCta": {
@@ -1773,8 +1843,18 @@ const frRaw = {
         "visualEyebrow": "Aperçu produit",
         "visualTitle": "Une console dépôt. Chaque camion maîtrisé.",
         "visualCaption": "Concept d’interface illustratif · ESTINAD Distribution",
-        "visualSidebar": ["Journées camion", "Flotte", "Séries de documents", "Clients", "Stock"],
-        "visualKpis": ["Camions en route", "Espèces attendues", "Exceptions ouvertes"],
+        "visualSidebar": [
+          "Journées camion",
+          "Flotte",
+          "Séries de documents",
+          "Clients",
+          "Stock"
+        ],
+        "visualKpis": [
+          "Camions en route",
+          "Espèces attendues",
+          "Exceptions ouvertes"
+        ],
         "visualChart": "Ventes et retours par tournée",
         "workflowsEyebrow": "Flux clés",
         "workflowsTitle": "Trois étapes qui rythment chaque journée de tournée.",
@@ -1891,21 +1971,244 @@ const frRaw = {
         ],
         "ctaTitle": "Maîtrisez chaque camion, chaque carton et chaque dinar."
       },
-      "inventory": {
-        "name": "ESTINAD Inventory",
-        "oneLiner": "Bientôt disponible — contrôle des stocks dédié pour réceptions, transferts et exactitude."
-      },
-      "invoices": {
-        "name": "ESTINAD Invoices",
-        "oneLiner": "Bientôt disponible — facturation pour les équipes qui ont besoin de documents et d'encaissements clairs."
-      },
-      "workforce": {
-        "name": "ESTINAD Workforce",
-        "oneLiner": "Bientôt disponible — planification, présence et opérations d'équipe multi-sites."
-      },
       "central": {
+        "glyph": "CN",
+        "vertical": "Central",
         "name": "ESTINAD Central",
-        "oneLiner": "Bientôt disponible — synchronisation, accès distant et gestion centrale sans remplacer les serveurs locaux."
+        "short": "Central",
+        "oneLiner": "En développement — synchronisation unidirectionnelle et tableau de bord web propriétaire sans remplacer vos serveurs locaux.",
+        "positioning": "ESTINAD Central est en développement au sein de la gamme ESTINAD. Il offre au gérant une vue web et mobile des ventes synchronisées, tandis que chaque serveur local en magasin reste l'unique source de vérité.",
+        "byline": "ESTINAD Central",
+        "problem": {
+          "eyebrow": "Le besoin",
+          "title": "Suivre son activité à distance sans dépendre du cloud au comptoir.",
+          "body": "Les solutions 100 % cloud s'arrêtent dès que la ligne coupe, tandis que les logiciels purement isolés obligent le gérant à être sur place pour voir les ventes du jour."
+        },
+        "localFirst": {
+          "eyebrow": "Enrichi par le cloud, jamais dépendant du cloud",
+          "title": "Central complète les opérations locales.",
+          "body": "Les serveurs locaux exécutent et sécurisent les ventes ; ESTINAD Central synchronise en sens unique les données de suivi pour le propriétaire.",
+          "points": [
+            "Synchronisation unidirectionnelle des événements validés",
+            "Consultation web et mobile sécurisée pour le dirigeant",
+            "Le serveur local reste toujours autoritaire"
+          ]
+        },
+        "worksWith": {
+          "eyebrow": "Produits ESTINAD connectés",
+          "title": "Membre de la gamme ESTINAD.",
+          "items": [
+            {
+              "name": "ESTINAD Retail",
+              "href": "/products/retail",
+              "role": "Disponible aujourd'hui"
+            },
+            {
+              "name": "ESTINAD Restaurant",
+              "href": "/products/restaurant",
+              "role": "En bêta"
+            },
+            {
+              "name": "ESTINAD Distribution",
+              "href": "/products/distribution",
+              "role": "En bêta"
+            }
+          ]
+        },
+        "multiLocation": {
+          "eyebrow": "Visibilité propriétaire",
+          "title": "Une interface calme pour suivre vos ventes.",
+          "body": "Chaque établissement conserve son propre serveur local et sa base de données. ESTINAD Central consolide les événements synchronisés pour offrir une lecture claire à distance."
+        },
+        "implementation": {
+          "eyebrow": "Mise en place",
+          "title": "Un raccordement progressif par établissement.",
+          "steps": [
+            {
+              "t": "Serveur local",
+              "d": "Chaque établissement tourne d'abord de façon autonome."
+            },
+            {
+              "t": "Activation",
+              "d": "Activez le relais de synchronisation avec votre licence."
+            },
+            {
+              "t": "Configuration",
+              "d": "Définissez les accès propriétaires par rôle."
+            },
+            {
+              "t": "Suivi",
+              "d": "Consultez les synthèses de ventes depuis le web."
+            },
+            {
+              "t": "Évolution",
+              "d": "Bénéficiez des nouveaux modules au fil des sorties."
+            }
+          ]
+        },
+        "partnerCta": {
+          "title": "Intéressé par ESTINAD Central ?",
+          "body": "Inscrivez-vous pour suivre l'avancement d'ESTINAD Central et de la vue ventes en bêta.",
+          "label": "Manifester mon intérêt",
+          "href": "/company/contact"
+        },
+        "proof": {
+          "eyebrow": "Stade actuel",
+          "title": "Conçu pour un suivi propriétaire fiable.",
+          "body": "La vue ventes est en bêta avec ESTINAD Retail ; les fonctions multi-sites avancées et sauvegardes cloud sont en cours de développement.",
+          "label": "En développement"
+        },
+        "icpTitle": "Pour qui",
+        "icpHeader": "Conçu pour les gérants qui veulent la fiabilité locale et la visibilité à distance.",
+        "icp": [
+          "Gérants de magasins équipés d'ESTINAD Retail souhaitant consulter leurs ventes à distance",
+          "Restaurateurs et responsables de dépôt préparant un suivi consolidé",
+          "Équipes qui refusent de bloquer leur caisse sur une connexion internet"
+        ],
+        "useCasesTitle": "Usages prévus",
+        "useCasesHeader": "Ce qu'ESTINAD Central accompagne.",
+        "useCases": [
+          "Consultation sécurisée des ventes du jour hors du réseau local",
+          "Suivi web et mobile pour les gérants autorisés",
+          "Synthèses consolidées issues d'événements locaux validés",
+          "Continuité garantie : la caisse ne dépend jamais de Central",
+          "Évolution progressive vers la sauvegarde cloud chiffrée"
+        ],
+        "visualEyebrow": "Principe d'interface",
+        "visualTitle": "Une console de suivi — vos serveurs locaux restent maîtres du quotidien.",
+        "visualCaption": "Exemple d'interface illustratif · ESTINAD Central · En développement",
+        "visualSidebar": [
+          "Tableau de bord",
+          "Ventes",
+          "Produits",
+          "Rapports",
+          "Sites",
+          "Paramètres"
+        ],
+        "visualKpis": [
+          "Aujourd'hui",
+          "Cette semaine",
+          "Ce mois"
+        ],
+        "visualChart": "Évolution des ventes",
+        "workflowsEyebrow": "Flux clés",
+        "workflowsTitle": "Trois principes simples.",
+        "workflowsIntro": "ESTINAD Central ne remplace jamais la caisse. Il reçoit les événements synchronisés et donne au dirigeant une lecture claire.",
+        "workflows": [
+          {
+            "title": "Synchroniser",
+            "steps": [
+              "Le serveur local reste l'unique source de vérité",
+              "Les événements validés partent dès que la connexion est disponible",
+              "La reprise est automatique après toute coupure",
+              "Chaque entreprise dispose d'un espace isolé"
+            ]
+          },
+          {
+            "title": "Consulter à distance",
+            "steps": [
+              "Accès web sécurisé en dehors du magasin",
+              "Consultation rapide sur mobile ou ordinateur",
+              "Accès filtré par rôle",
+              "Les ventes locales continuent même si Central est injoignable"
+            ]
+          },
+          {
+            "title": "Piloter sereinement",
+            "steps": [
+              "Suivre les tendances de ventes",
+              "Préparer les exports comptables",
+              "Conserver la traçabilité des événements",
+              "Étendre progressivement vers de nouvelles fonctions"
+            ]
+          }
+        ],
+        "featuresEyebrow": "Domaines fonctionnels",
+        "featuresTitle": "Pensé pour la visibilité, jamais au détriment du comptoir.",
+        "featureClusters": [
+          {
+            "title": "Relais de synchronisation",
+            "description": "Transmission unidirectionnelle et résiliente.",
+            "points": [
+              "Événements mis en file d'attente localement",
+              "Reprise automatique après coupure",
+              "Isolation stricte par client",
+              "Serveur local toujours autoritaire"
+            ]
+          },
+          {
+            "title": "Accès dirigeant",
+            "description": "Suivez votre activité depuis le navigateur.",
+            "points": [
+              "Accès sécurisé hors du réseau local",
+              "Interface web légère et responsive",
+              "Contrôle d'accès par rôle",
+              "Aucune incidence sur la vitesse de caisse"
+            ]
+          },
+          {
+            "title": "Continuité",
+            "description": "Une base propre pour grandir.",
+            "points": [
+              "Synthèses journalières issues du registre local",
+              "Exports structurés",
+              "Architecture prête pour la sauvegarde cloud chiffrée",
+              "Mises à jour incluses dans l'abonnement"
+            ]
+          }
+        ],
+        "deployEyebrow": "Modèle hybride",
+        "deployTitle": "Central est la couche de suivi — jamais le point de blocage.",
+        "deployment": [
+          "Un serveur local dédié reste prioritaire dans chaque magasin",
+          "Un espace cloud isolé reçoit uniquement les événements synchronisés",
+          "Accès à distance sans dépendance cloud au comptoir"
+        ],
+        "integEyebrow": "Connexions",
+        "integTitle": "Relié à la gamme ESTINAD.",
+        "integrations": [
+          "Relais d'événements depuis les serveurs locaux ESTINAD",
+          "Tableau de bord web/PWA propriétaire",
+          "Accès distant par rôle",
+          "Exports de données structurés"
+        ],
+        "faqEyebrow": "FAQ",
+        "faqTitle": "Questions sur ESTINAD Central.",
+        "faq": [
+          {
+            "q": "ESTINAD Central est-il disponible séparément aujourd'hui ?",
+            "a": "Non. La vue ventes est incluse en bêta avec ESTINAD Retail pendant le développement des modules complets d'ESTINAD Central."
+          },
+          {
+            "q": "ESTINAD Central remplace-t-il le serveur local ?",
+            "a": "Non. Le serveur local reste toujours la source de vérité pour vendre et gérer le stock."
+          },
+          {
+            "q": "Est-ce le nouveau nom d'ESTINAD Cloud ?",
+            "a": "Oui. Le produit s'appelle désormais ESTINAD Central dans la nomenclature ESTINAD."
+          },
+          {
+            "q": "Que se passe-t-il si internet coupe dans le magasin ?",
+            "a": "La caisse continue à vendre normalement. Les événements sont envoyés à Central dès le retour de la connexion."
+          },
+          {
+            "q": "Quelles données sont synchronisées ?",
+            "a": "Uniquement les événements sélectionnés (synthèses de ventes en bêta), jamais de blocage sur la base locale."
+          },
+          {
+            "q": "Quels produits se connectent à Central ?",
+            "a": "ESTINAD Retail en priorité, puis ESTINAD Restaurant et ESTINAD Distribution au fil du déploiement."
+          },
+          {
+            "q": "Y a-t-il une tarification séparée pour Central ?",
+            "a": "Pas aujourd'hui : la vue ventes bêta est incluse dans l'abonnement ESTINAD Retail."
+          },
+          {
+            "q": "Est-ce une marque distincte ?",
+            "a": "Non. ESTINAD Central fait partie de la marque unique ESTINAD."
+          }
+        ],
+        "ctaTitle": "ESTINAD Central est en développement."
       }
     }
   },
@@ -3152,7 +3455,7 @@ const frRaw = {
           }
         ],
         "techEyebrow": "Point technique",
-        "techTitle": "Des centaines de milliers de lignes par seconde.",
+        "techTitle": "Migration structurée de catalogue CSV.",
         "tech": "Mesuré à environ 390 000 lignes par seconde en mode série sur le matériel de dev pour des schémas produit à 5 champs — les migrations de gros catalogues se font en secondes, pas en heures.",
         "notIncluded": {
           "title": "Sur la feuille de route",
@@ -3203,7 +3506,7 @@ const frRaw = {
     "logicNote": "Les tarifs suivent le nombre de points de vente, pas le nombre de comptes. Chaque niveau tourne sur la même plateforme — vous ne la dépasserez jamais.",
     "includedTitle": "Inclus à tous les niveaux",
     "included": [
-      "La plateforme ESTINAD OS complète en dessous",
+      "La plateforme ESTINAD complète en dessous",
       "Synchro tolérante au hors ligne et sauvegarde continue",
       "Accès par rôles et piste d'audit",
       "Reporting par site et consolidé"
@@ -3219,67 +3522,71 @@ const frRaw = {
     "faqTitle": "Comment fonctionnent les tarifs ESTINAD.",
     "faqs": [
       {
-        "q": "Les tarifs sont-ils par site ou par organisation ?",
-        "a": "La plupart des produits ESTINAD sont facturés par point de vente (ou site/clinique), mensuellement. ESTINAD Cloud est inclus avec toute offre multi-sites et propose des niveaux par organisation pour les opérateurs plus importants."
+        "q": "Quels produits disposent d'un tarif public aujourd'hui ?",
+        "a": "Seul ESTINAD Retail dispose d'un tarif public aujourd'hui. ESTINAD Restaurant, ESTINAD Distribution + Van, ESTINAD Central et ESTINAD Menu sont en bêta ou en développement."
       },
       {
-        "q": "Que se passe-t-il quand j'ajoute un point de vente ?",
-        "a": "Vous ajoutez le site dans ESTINAD Cloud et il hérite de votre offre. La facturation s'ajuste par site au cycle suivant — sans re-platformer, sans nouveau contrat."
+        "q": "Existe-t-il un essai gratuit ?",
+        "a": "Oui. Vous disposez d'un essai complet de 14 jours sur votre propre PC Windows, sans carte bancaire. Envoyez votre demande pour recevoir le lien sur WhatsApp le jour ouvré même avec un appel d'accompagnement de 30 minutes."
       },
       {
-        "q": "Proposez-vous des contrats annuels ?",
-        "a": "Oui. Les niveaux Entreprise sont annuels et incluent résidence, SSO et onboarding dédié. Les offres multi-sites peuvent être facturées mensuellement ou annuellement."
+        "q": "Pourquoi un abonnement plutôt qu'une licence unique ?",
+        "a": "Votre propre PC fait tourner votre magasin hors ligne ; l'abonnement finance ce qu'ESTINAD continue d'assurer : les mises à jour, le support WhatsApp et téléphone, et la vue ventes cloud."
       },
       {
-        "q": "Existe-t-il une version d'essai ?",
-        "a": "Nous proposons des démos guidées et des pilotes cadrés plutôt que des inscriptions ouvertes, afin de caler la plateforme sur vos opérations avant tout engagement."
+        "q": "Que se passe-t-il si mon abonnement arrive à échéance ?",
+        "a": "Votre caisse ne s'arrête pas brutalement de vendre. Les ventes locales continuent en période de grâce puis en mode réduit, tandis que les services cloud se mettent en pause jusqu'au renouvellement."
+      },
+      {
+        "q": "Comment se passent le paiement et l'activation ?",
+        "a": "Le règlement se fait par virement bancaire, chèque ou espèces à l'activation. Votre clé de licence est émise le jour ouvré même et l'installation à distance est incluse."
       }
     ],
     "tiers": {
       "retail": [
         {
-          "name": "Boutique unique",
-          "price": "4 900 DZD",
-          "cadence": "/ mois · par boutique",
-          "positioning": "Pour un commerce qui quitte des outils dispersés.",
+          "name": "Abonnement annuel",
+          "price": "39 000 DA",
+          "cadence": "/ an HT · serveur + 1 caisse",
+          "positioning": "Un tarif clair par magasin — 34 % moins cher que le mensuel.",
           "features": [
-            "1 boutique, caisses illimitées",
-            "POS + ledger stock",
-            "Matrice de variantes (taille / couleur)",
-            "Rapports quotidiens",
-            "Support e-mail"
+            "Serveur local + 1 caisse (+12 000 DA / an par caisse supplémentaire)",
+            "Essai complet de 14 jours sur votre propre PC Windows",
+            "Mises à jour logicielles et sauvegardes locales planifiées",
+            "Support WhatsApp et téléphone (dim.–jeu., 9h–17h, FR et AR)",
+            "Installation à distance incluse · Vue ventes cloud en bêta"
+          ],
+          "cta": "Démarrer l'essai de 14 jours",
+          "emphasized": true
+        },
+        {
+          "name": "Option mensuelle",
+          "price": "4 900 DA",
+          "cadence": "/ mois HT · serveur + 1 caisse",
+          "positioning": "Formule mensuelle souple avec l'intégralité du logiciel.",
+          "features": [
+            "Serveur local + 1 caisse (+1 500 DA / mois par caisse supplémentaire)",
+            "Caisse hors ligne complète, journal de stock traçable, achats et clôture",
+            "Mises à jour logicielles et sauvegarde/restauration vérifiée",
+            "Support WhatsApp et téléphone (dim.–jeu., 9h–17h, FR et AR)",
+            "Installation à distance incluse partout en Algérie"
           ],
           "cta": "Demander un devis",
           "emphasized": false
         },
         {
-          "name": "Multi-boutiques",
-          "price": "9 900 DZD",
-          "cadence": "/ mois · par boutique",
-          "positioning": "Pour les commerçants qui grandissent.",
+          "name": "Installation sur site et pilote",
+          "price": "15 000 DA",
+          "cadence": "forfait sur site · région d'Alger",
+          "positioning": "Déploiement sur place à Alger, Blida, Boumerdès et Tipaza.",
           "features": [
-            "Tout le niveau Boutique unique",
-            "Transferts de stock entre boutiques",
-            "Catalogue et prix centraux",
-            "Reporting personnel et shifts",
-            "Support prioritaire"
+            "Installation sur site, paramétrage imprimante/scanner et prise en main",
+            "L'installation à distance reste incluse gratuitement partout ailleurs",
+            "Vérification de compatibilité matériel ou devis de kit sourcé",
+            "Offre pilote : 50 % sur la première année pour les 10 premiers magasins (avec référence écrite)",
+            "Paiement par virement bancaire, chèque ou espèces à l'activation"
           ],
-          "cta": "Demander un devis",
-          "emphasized": true
-        },
-        {
-          "name": "Entreprise",
-          "price": "Sur mesure",
-          "cadence": "contrat annuel",
-          "positioning": "Pour les groupes qui ont besoin de contrôle et de résidence.",
-          "features": [
-            "Tout le niveau Multi-boutiques",
-            "Options de contrôle organisationnel",
-            "Contrôles de résidence et rétention",
-            "SSO et exports d'audit",
-            "Onboarding dédié"
-          ],
-          "cta": "Contacter le commercial",
+          "cta": "Parler de l'installation",
           "emphasized": false
         }
       ]
@@ -3339,6 +3646,7 @@ const frRaw = {
         "relatedTitle": "Les produits ESTINAD sur lesquels cette solution s'appuie.",
         "related": [
           "restaurant",
+          "menu",
           "central"
         ]
       },
@@ -3363,7 +3671,7 @@ const frRaw = {
         "relatedEyebrow": "Produits recommandés",
         "relatedTitle": "Les produits ESTINAD sur lesquels cette solution s'appuie.",
         "related": [
-          "clinic",
+          "retail",
           "central"
         ]
       },
@@ -3389,8 +3697,7 @@ const frRaw = {
         "relatedTitle": "Les produits ESTINAD sur lesquels cette solution s'appuie.",
         "related": [
           "retail",
-          "restaurant",
-          "clinic",
+          "distribution",
           "central"
         ]
       },
@@ -3415,10 +3722,8 @@ const frRaw = {
         "relatedEyebrow": "Produits recommandés",
         "relatedTitle": "Les produits ESTINAD sur lesquels cette solution s'appuie.",
         "related": [
-          "central",
           "retail",
-          "restaurant",
-          "clinic"
+          "central"
         ]
       }
     }
@@ -3604,7 +3909,7 @@ const frRaw = {
           "Terminaux de paiement et acquéreurs locaux",
           "Logiciels de comptabilité et de facturation",
           "Agrégateurs de livraison et outils logistiques",
-          "WhatsApp, e-mail et pipelines de reporting"
+          "Imports CSV et exports comptables structurés"
         ],
         "processEyebrow": "Comment nous livrons",
         "processTitle": "Connecter, tester et maintenir.",
@@ -3690,10 +3995,10 @@ const frRaw = {
   },
   "caseStudies": {
     "index": {
-      "eyebrow": "Études de cas",
-      "title": "Produits adoptés. Systèmes bâtis. Écosystèmes livrés.",
-      "intro": "Travaux clients réels et adoption produit réelle — des applications sur mesure et des sites web aux écosystèmes numériques complets bâtis de bout en bout. ESTINAD est une entreprise logicielle avec des preuves des deux côtés.",
-      "illustrativeLabel": "Illustrative example",
+      "eyebrow": "Exemples illustratifs",
+      "title": "Scénarios opérationnels conçus pour ESTINAD.",
+      "intro": "Exemples illustratifs de scénarios opérationnels qu'ESTINAD est conçu pour accompagner. Il ne s'agit pas d'études de cas clients publiées.",
+      "illustrativeLabel": "Exemple illustratif",
       "filterAll": "Tout",
       "filterIndustry": "Par secteur",
       "filterType": "Par type de projet",
@@ -4161,7 +4466,7 @@ const frRaw = {
           "faqs": [
             {
               "q": "ESTINAD est-il juste une caisse ?",
-              "a": "Non. ESTINAD est un système d'exploitation métier partagé. La caisse est une fonctionnalité au sein de produits verticaux (Commerce, Restauration, Clinique) qui tournent tous sur la plateforme ESTINAD OS."
+              "a": "Non. ESTINAD est une gamme de produits sur une même architecture local-first : ESTINAD Retail (disponible), ESTINAD Restaurant, ESTINAD Distribution + Van, ESTINAD Central et ESTINAD Menu."
             },
             {
               "q": "Où ESTINAD est-il disponible ?",
@@ -4195,7 +4500,7 @@ const frRaw = {
             },
             {
               "q": "Quelle vitesse pour être opérationnel ?",
-              "a": "Un site standard est opérationnel en une journée. Les déploiements multi-sites se font par étapes avec accès contrôlé pour limiter le risque."
+              "a": "La durée dépend de votre catalogue et de votre matériel. L'installation à distance est incluse avec ESTINAD Retail, et l'installation sur site est proposée dans la région d'Alger."
             }
           ]
         }
@@ -4206,84 +4511,84 @@ const frRaw = {
     }
   },
   "partners": {
-    "eyebrow": "Partners",
-    "title": "Build recurring business with ESTINAD.",
-    "intro": "Join a program for companies that sell, deploy, support, or integrate business software for restaurants, retail businesses, clinics, and multi-location organizations.",
-    "earlyNote": "We are building our founding partner network. Selected partners receive early access to enablement and direct collaboration. Partner terms are agreed based on role, territory, and customer segment.",
-    "cta": "Apply to partner",
+    "eyebrow": "Partenaires",
+    "title": "Développez une activité récurrente avec ESTINAD.",
+    "intro": "Rejoignez notre programme pour les entreprises qui commercialisent, déploient, accompagnent ou intègrent des logiciels métier pour les magasins, restaurants et distributeurs.",
+    "earlyNote": "Nous construisons notre réseau de partenaires fondateurs. Les partenaires sélectionnés bénéficient d'un accompagnement direct et de conditions définies selon le rôle, le territoire et le secteur.",
+    "cta": "Devenir partenaire",
     "applyHref": "/partners/apply",
     "tracks": {
       "referral": {
-        "t": "Referral partners",
-        "d": "Introduce qualified operators to ESTINAD.",
-        "who": "Advisors and local business networks.",
-        "does": "Make introductions and support discovery.",
-        "provides": "Sales material and direct collaboration.",
-        "revenue": "Referral terms agreed per opportunity.",
-        "training": "Product overview and sales enablement.",
-        "cta": "Explore referrals"
+        "t": "Partenaires apporteurs",
+        "d": "Mettez en relation des commerçants qualifiés avec ESTINAD.",
+        "who": "Conseillers, comptables et réseaux professionnels locaux.",
+        "does": "Présenter les besoins et faciliter la prise de contact.",
+        "provides": "Supports de présentation et collaboration directe.",
+        "revenue": "Conditions de recommandation définies par opportunité.",
+        "training": "Présentation produit et accompagnement commercial.",
+        "cta": "Découvrir l'apport d'affaires"
       },
       "resellers": {
-        "t": "Resellers",
-        "d": "Sell ESTINAD in your market.",
-        "who": "Software and hardware resellers.",
-        "does": "Develop opportunities and manage customer relationships.",
-        "provides": "Enablement, materials, and implementation coordination.",
-        "revenue": "Commercial terms agreed by role and territory.",
-        "training": "Sales and product enablement.",
-        "cta": "Explore resellers"
+        "t": "Revendeurs",
+        "d": "Commercialisez ESTINAD sur votre territoire.",
+        "who": "Revendeurs informatiques et fournisseurs de matériel de caisse.",
+        "does": "Développer le portefeuille et suivre la relation client.",
+        "provides": "Formation, supports et coordination du déploiement.",
+        "revenue": "Conditions commerciales définies par rôle et territoire.",
+        "training": "Formation produit et commerciale.",
+        "cta": "Découvrir le programme revendeur"
       },
       "implementers": {
-        "t": "Founding implementer track",
-        "d": "Deploy, configure, train, and support customer teams.",
-        "who": "Implementation and IT service companies.",
-        "does": "Deliver local rollout and customer support.",
-        "provides": "Rollout guidance and technical collaboration.",
-        "revenue": "Implementation and support terms agreed by scope.",
-        "training": "Implementation partnership enablement.",
-        "cta": "Explore implementers"
+        "t": "Intégrateurs fondateurs",
+        "d": "Déployez, configurez, formez et accompagnez les équipes locales.",
+        "who": "Sociétés de services informatiques et installateurs terrain.",
+        "does": "Assurer l'installation sur site et le support de proximité.",
+        "provides": "Guides de déploiement et collaboration technique.",
+        "revenue": "Conditions d'installation et de support définies selon le périmètre.",
+        "training": "Formation technique au déploiement.",
+        "cta": "Découvrir le programme intégrateur"
       },
       "technology": {
-        "t": "Technology partners",
-        "d": "Connect complementary tools and services.",
-        "who": "Payment, accounting, delivery, and technology providers.",
-        "does": "Build and maintain useful integrations.",
-        "provides": "Integration collaboration and product context.",
-        "revenue": "Terms agreed per integration and go-to-market model.",
-        "training": "Technical and product collaboration.",
-        "cta": "Explore technology partners"
+        "t": "Partenaires technologiques",
+        "d": "Connectez des outils et équipements complémentaires.",
+        "who": "Fournisseurs de matériel, paiement, comptabilité et logistique.",
+        "does": "Tester et maintenir des intégrations utiles.",
+        "provides": "Collaboration technique et documentation produit.",
+        "revenue": "Conditions définies selon le modèle d'intégration.",
+        "training": "Échanges techniques et produit.",
+        "cta": "Découvrir le programme technologique"
       }
     },
-    "howEyebrow": "How partnerships work",
-    "howTitle": "Choose a role. Build a shared plan.",
-    "howIntro": "We define customer segment, territory, enablement, delivery responsibilities, and commercial terms together.",
-    "applyCta": "Apply to partner",
+    "howEyebrow": "Fonctionnement",
+    "howTitle": "Choisissez un rôle. Construisons un plan commun.",
+    "howIntro": "Nous définissons ensemble le secteur, le territoire, les responsabilités de déploiement et les conditions commerciales.",
+    "applyCta": "Candidater comme partenaire",
     "apply": {
-      "eyebrow": "Partner application",
-      "title": "Tell us how you work with operational businesses.",
-      "intro": "We review applications for fit, market focus, and delivery capability.",
+      "eyebrow": "Candidature partenaire",
+      "title": "Présentez-nous votre activité auprès des commerces.",
+      "intro": "Nous étudions chaque candidature selon la complémentarité métier, la couverture terrain et la capacité d'accompagnement.",
       "form": {
-        "name": "Name",
-        "company": "Company",
-        "email": "Email",
-        "phone": "Phone",
-        "typeLabel": "Partner type",
+        "name": "Nom complet",
+        "company": "Entreprise",
+        "email": "Adresse e-mail",
+        "phone": "Téléphone",
+        "typeLabel": "Type de partenariat",
         "types": [
-          "Referral partner",
-          "Reseller",
-          "Implementer",
-          "Technology partner"
+          "Apporteur d'affaires",
+          "Revendeur",
+          "Intégrateur",
+          "Partenaire technologique"
         ],
-        "territory": "Territory",
-        "segment": "Customer segment",
-        "message": "Tell us about your business",
-        "submit": "Apply to partner",
-        "sending": "Sending…",
-        "sentTitle": "Application received",
-        "sentBody": "Thank you. We will review your application and respond.",
-        "privacyNote": "By submitting, you agree to our",
-        "privacyLink": "privacy policy",
-        "consentLabel": "I agree to the privacy policy."
+        "territory": "Wilaya / Territoire",
+        "segment": "Secteur clients",
+        "message": "Parlez-nous de votre entreprise",
+        "submit": "Envoyer ma candidature →",
+        "sending": "Envoi en cours…",
+        "sentTitle": "Candidature reçue",
+        "sentBody": "Merci. Nous étudierons votre demande et reviendrons vers vous.",
+        "privacyNote": "En envoyant ce formulaire, vous acceptez notre",
+        "privacyLink": "politique de confidentialité",
+        "consentLabel": "J'accepte la politique de confidentialité."
       }
     },
     "sub": {}
@@ -4291,8 +4596,8 @@ const frRaw = {
   "company": {
     "index": {
       "eyebrow": "Société",
-      "title": "Une entreprise logicielle avec des produits et une livraison sur mesure.",
-      "intro": "ESTINAD crée des produits logiciels prêts et livre des logiciels sur mesure, des sites web et des écosystèmes complets pour les clients — en démarrant en Algérie, pensée pour le MENA et les marchés mondiaux.",
+      "title": "Logiciels hors ligne conçus pour le commerce réel.",
+      "intro": "ESTINAD développe des logiciels métier local-first pour les magasins, restaurants et distributeurs. Conçu en Algérie.",
       "nav": [
         {
           "label": "À propos",
@@ -4314,31 +4619,31 @@ const frRaw = {
     },
     "about": {
       "eyebrow": "Société / À propos",
-      "title": "Une entreprise logicielle — produits sur le marché, builds sur mesure pour les clients.",
-      "intro": "ESTINAD existe parce que les entreprises qui font tourner l'économie réelle méritent un logiciel aussi sérieux qu'elles. Nous bâtissons des produits prêts qu'elles peuvent adopter aujourd'hui, et nous bâtissons des systèmes sur mesure pour celles qui ont besoin de quelque chose qui n'existe pas encore.",
+      "title": "Des logiciels métier conçus pour tenir la cadence réelle.",
+      "intro": "ESTINAD existe parce que les magasins, cafés et dépôts méritent des logiciels fiables qui continuent à fonctionner quand internet coupe. Nous construisons des produits ciblés sur une même fondation locale.",
       "beliefsEyebrow": "Ce en quoi nous croyons",
       "beliefsTitle": "Le logiciel doit être une fondation, pas une corvée.",
       "beliefs": [
-        "La plupart des entreprises opérationnelles de notre région vivent sur un patchwork : une caisse, un tableur, une messagerie et la mémoire du dirigeant. Chaque outil va bien seul. Ensemble, ils font perdre du temps, de la marge et de la confiance.",
-        "ESTINAD est l'inverse du patchwork. Nous vendons des produits prêts bâtis sur une plateforme disciplinée — et quand un produit ne suffit pas, nous bâtissons le système sur mesure dont l'entreprise a réellement besoin. Une entreprise, les deux côtés, la même discipline d'ingénierie.",
-        "Nous la bâtissons de grade infrastructure parce que les entreprises qui en dépendent ne peuvent pas se permettre qu'elle soit brillante. Elle doit être stable, précise et durable."
+        "La plupart des exploitations fonctionnent sur un assemblage fragile : une caisse isolée, un tableur, des messages et la mémoire du gérant. Ensemble, ils font perdre temps, précision de stock et confiance.",
+        "ESTINAD remplace cet assemblage par des produits hors ligne construits sur une fondation locale commune — à commencer par ESTINAD Retail.",
+        "Nous concevons pour des équipes de terrain. Le logiciel doit rester calme, traçable et vérifiable chaque jour."
       ],
       "stats": [
         {
-          "value": "2",
-          "label": "Façons de travailler : produits & sur mesure"
+          "value": "14 jours",
+          "label": "Essai complet sur votre propre PC"
         },
         {
-          "value": "5+",
-          "label": "Produits prêts sur le marché"
+          "value": "Hors ligne",
+          "label": "La caisse vend même sans internet"
         },
         {
-          "value": "Algérie → MENA",
-          "label": "Conçu local, pensé pour passer à l'échelle"
+          "value": "FR · AR · EN",
+          "label": "Support trilingue et RTL complet"
         },
         {
-          "value": "Produits · Sur mesure · Écosystèmes",
-          "label": "Capacité logicielle complète"
+          "value": "Algérie",
+          "label": "Conçu et accompagné localement"
         }
       ],
       "principlesEyebrow": "Comment nous construisons",
@@ -4474,7 +4779,7 @@ const frRaw = {
         },
         {
           "role": "Manager partenaires, MENA",
-          "loc": "Remote · MENA",
+          "loc": "Télétravail · MENA",
           "team": "Go-to-market"
         }
       ],
@@ -4537,10 +4842,9 @@ const frRaw = {
       "phone": "Téléphone",
       "sectorLabel": "Secteur",
       "sectors": [
-        "Commerce",
-        "Restauration",
-        "Clinique",
-        "Multi-sites",
+        "Magasin de détail / Supérette",
+        "Restaurant / Café",
+        "Distribution / Dépôt de gros",
         "Autre"
       ],
       "branches": "Nombre de points de vente",
@@ -4557,21 +4861,21 @@ const frRaw = {
   },
   "hardware": {
     "meta": {
-      "title": "Matériel certifié",
-      "description": "Matériel certifié ESTINAD — kits de déploiement sélectionnés et testés, préparés pour fonctionner avec les produits ESTINAD. Demandez un devis pour votre exploitation."
+      "title": "Équipement testé et installation",
+      "description": "Équipement testé avec ESTINAD Retail — utilisez votre PC Windows et imprimante ESC/POS, vérifiez la compatibilité ou demandez un devis de kit."
     },
     "hero": {
-      "eyebrow": "ESTINAD / MATÉRIEL CERTIFIÉ",
-      "title": "Du matériel qui fonctionne avec ESTINAD.",
-      "body": "Matériel sélectionné et testé pour des déploiements ESTINAD fiables — des postes d’encaissement aux opérations retail quotidiennes.",
-      "primaryCta": "Voir le matériel",
-      "secondaryCta": "Demander un devis",
+      "eyebrow": "ESTINAD · ÉQUIPEMENT TESTÉ",
+      "title": "Matériel de caisse standard, testé avec ESTINAD.",
+      "body": "ESTINAD fonctionne sur des PC Windows 10/11 standards, imprimantes thermiques USB 80 mm ESC/POS et lecteurs code-barres USB. Utilisez votre matériel, vérifiez la compatibilité ou demandez un devis de kit — nous ne détenons aucun stock.",
+      "primaryCta": "Voir les équipements de référence",
+      "secondaryCta": "Demander un devis kit",
       "supporting": "Le logiciel d’abord. Le matériel quand il aide."
     },
     "catalog": {
       "meta": {
         "title": "Catalogue matériel",
-        "description": "Parcourez les kits et packs Matériel certifié ESTINAD — prix, compatibilité et comparaison simples."
+        "description": "Consultez les équipements de caisse de référence testés avec ESTINAD et demandez un devis."
       },
       "eyebrow": "Catalogue",
       "title": "Matériel",
@@ -4653,7 +4957,15 @@ const frRaw = {
           "body": "L’ensemble des kits standard plus ESTINAD Retail Single Branch — matériel en paiement unique, logiciel facturé chaque mois.",
           "badge": "Matériel + logiciel"
         }
-      }
+      },
+      "filtersLowStock": "Stock limité",
+      "priceMin": "Min",
+      "priceMax": "Max",
+      "brandFilterLabel": "Marque",
+      "showMore": "Afficher plus",
+      "showLess": "Afficher moins",
+      "compareCount": "Comparer ({count})",
+      "showingCount": "Affichage de {shown} sur {total}"
     },
     "shopBySetup": {
       "eyebrow": "Choisir par usage",
@@ -4699,7 +5011,7 @@ const frRaw = {
       "requestQuote": "Demander un devis",
       "buyNow": "Acheter",
       "talkToTeam": "Parler à notre équipe",
-      "backToHardware": "Retour au matériel certifié",
+      "backToHardware": "Retour à l'équipement testé",
       "includesLabel": "Ce qui est inclus",
       "includesIntro": "Un ensemble de déploiement préparé — sélectionné pour ESTINAD et confirmé lors de la configuration.",
       "useCaseLabel": "Usage principal",
@@ -4720,7 +5032,7 @@ const frRaw = {
     "kits": {
       "retail-counter-kit": {
         "name": "ESTINAD Retail Counter Kit",
-        "shortName": "Retail Counter Kit",
+        "shortName": "Kit Comptoir Retail",
         "tagline": "Un poste d’encaissement complet, préparé avant d’arriver au comptoir.",
         "useCase": "Commerces de détail et caisses fixes.",
         "detailIntro": "Une configuration de comptoir fixe pour l’encaissement commerce — sélectionnée pour réduire l’incertitude à l’installation et en exploitation quotidienne.",
@@ -4818,7 +5130,7 @@ const frRaw = {
       },
       "restaurant-counter-kit": {
         "name": "ESTINAD Restaurant Counter Kit",
-        "shortName": "Restaurant Counter Kit",
+        "shortName": "Kit Comptoir Restaurant",
         "tagline": "Un système de comptoir prêt pour le rythme de la restauration.",
         "useCase": "Restaurants, cafés et comptoirs food-service.",
         "detailIntro": "Une configuration de comptoir pour les points de service food-service — alignée sur les pratiques de déploiement ESTINAD Restauration.",
@@ -4916,7 +5228,7 @@ const frRaw = {
       },
       "inventory-kit": {
         "name": "ESTINAD Inventory Kit",
-        "shortName": "Inventory Kit",
+        "shortName": "Kit Inventaire",
         "tagline": "Scanner, étiqueter et déplacer le stock avec un kit terrain préparé.",
         "useCase": "Flux d’inventaire, opérations stock et étiquetage.",
         "detailIntro": "Un kit orienté mobilité pour inventaires, réceptions et étiquetage — associé aux flux inventaire ESTINAD.",
@@ -5005,7 +5317,7 @@ const frRaw = {
       },
       "multi-site-rollout": {
         "name": "ESTINAD Multi-site Kit",
-        "shortName": "Multi-site Kit",
+        "shortName": "Kit Multi-sites",
         "tagline": "Un standard matériel, déployé de façon cohérente sur chaque site.",
         "useCase": "Organisations standardisant le matériel sur plusieurs sites.",
         "detailIntro": "Une approche de déploiement coordonnée pour les équipes qui standardisent des configurations certifiées sur plusieurs sites.",
@@ -5094,9 +5406,9 @@ const frRaw = {
       }
     },
     "trust": {
-      "eyebrow": "Pourquoi le matériel certifié",
-      "title": "Conçu pour fonctionner ensemble.",
-      "body": "Nous sélectionnons et testons le matériel autour de vrais déploiements ESTINAD, pour que logiciel et équipements opérationnels travaillent ensemble avec moins de questions de compatibilité.",
+      "eyebrow": "Pourquoi un matériel testé",
+      "title": "Aucun verrouillage matériel. Testé avant recommandation.",
+      "body": "Achetez les modèles compatibles localement ou demandez un kit sourcé sur devis. ESTINAD ne détient aucun stock matériel.",
       "items": [
         {
           "title": "Matériel sélectionné",
@@ -5114,17 +5426,17 @@ const frRaw = {
     },
     "purchasePath": {
       "eyebrow": "Achat simple",
-      "title": "Achetez les kits standardisés lorsque le prix est confirmé.",
+      "title": "Demandez un devis kit ou vérifiez votre matériel existant.",
       "body": "Les configurations standardisées avec prix et disponibilité vérifiés peuvent être commandées en paiement à la livraison. Les déploiements complexes, multi-sites et configurations sur mesure restent sur devis.",
-      "gatedNote": "Des tarifs de démonstration sont actifs pour les kits en aperçu. Multi-site Kit et les déploiements sur mesure restent sur devis.",
+      "gatedNote": "ESTINAD ne détient pas de stock matériel et ne propose pas de panier en ligne. Demandez un devis kit ou faites vérifier votre équipement actuel.",
       "cartCta": "Voir le panier",
       "quoteCta": "Demander un devis"
     },
     "storeChrome": {
-      "eyebrow": "Matériel",
+      "eyebrow": "ESTINAD / ÉQUIPEMENT",
       "catalog": "Catalogue",
       "overview": "Aperçu",
-      "quote": "Devis",
+      "quote": "Demander un devis kit",
       "cart": "Panier",
       "cartAria": "Panier matériel, {count} articles"
     },
@@ -5167,7 +5479,7 @@ const frRaw = {
     },
     "quote": {
       "metaTitle": "Demander un devis matériel",
-      "metaDescription": "Demandez un devis pour les configurations Matériel certifié ESTINAD pour vos sites.",
+      "metaDescription": "Demandez un devis pour un équipement testé adapté à votre magasin ou dépôt.",
       "eyebrow": "Demander un devis",
       "title": "Parlez-nous de votre exploitation.",
       "intro": "Indiquez vos sites, postes et configuration préférée. Notre équipe examinera vos besoins et reviendra avec une recommandation.",
@@ -5181,7 +5493,7 @@ const frRaw = {
     },
     "cart": {
       "metaTitle": "Panier matériel",
-      "metaDescription": "Vérifiez le matériel ESTINAD sélectionné avant le paiement.",
+      "metaDescription": "Demandez un devis matériel pour ESTINAD.",
       "eyebrow": "Panier",
       "title": "Votre sélection matériel.",
       "emptyTitle": "Votre panier est vide.",
@@ -5198,7 +5510,7 @@ const frRaw = {
     },
     "checkout": {
       "metaTitle": "Paiement matériel",
-      "metaDescription": "Finalisez une commande simple en paiement à la livraison pour le matériel ESTINAD certifié.",
+      "metaDescription": "Demandez un devis matériel pour ESTINAD.",
       "eyebrow": "Paiement",
       "title": "Coordonnées client et livraison.",
       "intro": "Paiement à la livraison. Nous confirmons la commande, puis organisons la livraison ou le retrait.",
@@ -5246,7 +5558,7 @@ const frRaw = {
     },
     "confirmation": {
       "metaTitle": "Confirmation de commande",
-      "metaDescription": "Votre commande matériel ESTINAD en paiement à la livraison a été enregistrée.",
+      "metaDescription": "Votre demande de devis matériel a été enregistrée.",
       "eyebrow": "Confirmation",
       "title": "Commande enregistrée.",
       "body": "Merci. Votre commande en paiement à la livraison a été enregistrée. Notre équipe vous recontactera pour confirmer la remise.",
@@ -5284,10 +5596,11 @@ const frRaw = {
       ],
       "productInterest": "Produit ESTINAD concerné",
       "products": [
-        "Commerce",
-        "Restauration",
-        "Clinique",
-        "Cloud",
+        "ESTINAD Retail (Disponible)",
+        "ESTINAD Restaurant (En bêta)",
+        "ESTINAD Distribution + Van (En bêta)",
+        "ESTINAD Central (En développement)",
+        "ESTINAD Menu (En bêta)",
         "Pas encore décidé"
       ],
       "locations": "Nombre de sites",
@@ -5350,7 +5663,7 @@ const frRaw = {
       "blocks": [
         {
           "title": "1. Champ d'application",
-          "body": "Cette politique couvre ESTINAD OS et ses produits — Commerce, Restauration, Clinique et Cloud — y compris les sites web, tableaux de bord et déploiements on-premise exploités par ESTINAD."
+          "body": "Cette politique couvre ESTINAD et ses produits — Commerce, Restauration, Clinique et Cloud — y compris les sites web, tableaux de bord et déploiements on-premise exploités par ESTINAD."
         },
         {
           "title": "2. Données traitées",
@@ -5385,7 +5698,7 @@ const frRaw = {
     "terms": {
       "eyebrow": "Légal / Conditions",
       "title": "Conditions d'utilisation",
-      "intro": "Les conditions selon lesquelles les entreprises utilisent ESTINAD OS et ses produits.",
+      "intro": "Les conditions selon lesquelles les entreprises utilisent ESTINAD et ses produits.",
       "blocks": [
         {
           "title": "1. Acceptation",
@@ -5432,14 +5745,14 @@ const frRaw = {
   },
   "quote": {
     "metaTitle": "Demander un devis",
-    "metaDescription": "Demandez un devis pour ESTINAD Retail et le matériel certifié. Les autres produits ESTINAD arrivent bientôt.",
+    "metaDescription": "Demandez un devis ou un essai de 14 jours pour ESTINAD Retail et l'équipement de caisse testé.",
     "eyebrow": "Demander un devis",
     "title": "Obtenez un devis pour ESTINAD Retail et le matériel.",
-    "intro": "Dites-nous ce dont vous avez besoin. Les devis couvrent aujourd'hui ESTINAD Retail et le matériel certifié. Les autres produits ESTINAD arrivent bientôt.",
+    "intro": "Présentez-nous votre magasin ou votre dépôt. Les devis et essais couvrent aujourd'hui ESTINAD Retail et l'équipement testé ; vous pouvez aussi manifester votre intérêt pour nos produits en bêta.",
     "asideTitle": "Ce que nous pouvons chiffrer aujourd'hui",
     "aside": [
       "Logiciel ESTINAD Retail pour une ou plusieurs boutiques",
-      "Kits matériels certifiés préparés pour ESTINAD",
+      "Recommandations matériel testé ou devis de kit sourcé",
       "Cadrage d'implémentation et de déploiement",
       "Intérêt pour les produits ESTINAD à venir"
     ],
@@ -5455,21 +5768,19 @@ const frRaw = {
       "phone": "Téléphone",
       "scopeLabel": "De quoi avez-vous besoin ?",
       "scopes": [
-        "ESTINAD Retail",
-        "Matériel certifié",
-        "Retail et matériel",
-        "Intérêt pour un produit à venir"
+        "ESTINAD Retail (essai 14 jours / abonnement)",
+        "Devis kit matériel testé",
+        "Logiciel Retail + installation matériel",
+        "Accès anticipé à un produit en bêta"
       ],
       "productLabel": "Produit concerné",
       "products": [
         "ESTINAD Retail (Disponible)",
-        "ESTINAD Restaurant (Bientôt)",
-        "ESTINAD Inventory (Bientôt)",
-        "ESTINAD Invoices (Bientôt)",
-        "ESTINAD Workforce (Bientôt)",
-        "ESTINAD Clinic (Bientôt)",
-        "ESTINAD Central (Bientôt)",
-        "Pas encore sûr"
+        "ESTINAD Restaurant (En bêta)",
+        "ESTINAD Distribution + Van (En bêta)",
+        "ESTINAD Central (En développement)",
+        "ESTINAD Menu (En bêta)",
+        "Pas encore décidé"
       ],
       "branches": "Nombre de sites / boutiques",
       "messageLabel": "Dites-nous en plus",
@@ -5481,6 +5792,14 @@ const frRaw = {
       "privacyNote": "En envoyant, vous acceptez notre",
       "privacyLink": "politique de confidentialité"
     }
+  },
+  "mobileNav": {
+    "productsDesc": "Découvrir notre gamme de produits",
+    "solutionsDesc": "Par secteur d'activité",
+    "hardwareDesc": "Équipement testé et installation",
+    "resourcesDesc": "Guides, documentation et FAQ",
+    "companyDesc": "À propos d'ESTINAD",
+    "trustLine": "Hors ligne d'abord · Serveur local · Conçu en Algérie"
   }
 };
 

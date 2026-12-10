@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AddStoreToCartButton } from "@/components/hardware/AddStoreToCartButton";
 import { Button, Section } from "@/components/ui";
 import {
   getHardwareStoreCatalog,
   getHardwareStoreProduct,
-  isStoreProductPurchasable,
 } from "@/lib/hardware-store-catalog";
 import { formatMoneyMinor } from "@/lib/hardware-commerce";
 import { getDict } from "@/lib/i18n";
@@ -26,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description:
       product.shortDescription ||
       product.longDescription ||
-      `${product.name} — ESTINAD Certified Hardware`,
+      `${product.name} — ESTINAD`,
   });
 }
 
@@ -50,7 +48,6 @@ export default async function HardwareStoreProductPage({ params }: Props) {
     )
     .slice(0, 3);
 
-  const purchasable = isStoreProductPurchasable(product);
   const imageSrc = product.images[0] ?? null;
 
   return (
@@ -91,7 +88,7 @@ export default async function HardwareStoreProductPage({ params }: Props) {
                   {product.categoryName || d.hardware.catalog.uncategorized}
                 </span>
                 <span className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted border border-line rounded-full px-2.5 py-1">
-                  {purchasable ? c.available : c.quoteOnly}
+                  {c.quoteOnly}
                 </span>
               </div>
 
@@ -136,31 +133,20 @@ export default async function HardwareStoreProductPage({ params }: Props) {
                 )}
                 <div className="flex justify-between gap-4 py-2">
                   <dt>{c.availabilityLabel}</dt>
-                  <dd className="text-ink">
-                    {purchasable ? c.available : c.quoteOnly}
-                  </dd>
+                  <dd className="text-ink">{c.quoteOnly}</dd>
                 </div>
               </dl>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                {purchasable ? (
-                  <AddStoreToCartButton
-                    product={product}
-                    label={c.addToCart}
-                    addedLabel={c.addedToCart}
-                    className="inline-flex items-center justify-center min-h-11 h-11 px-6 rounded-full text-sm font-medium bg-ink text-bg hover:bg-ink/85 transition-colors"
-                  />
-                ) : (
-                  <Button
-                    href={L(
-                      `/hardware/quote?product=${encodeURIComponent(product.id)}`,
-                    )}
-                  >
-                    {c.requestQuote}
-                  </Button>
-                )}
-                <Button href={L("/hardware/cart")} variant="secondary">
-                  {d.hardware.purchasePath.cartCta}
+                <Button
+                  href={L(
+                    `/hardware/quote?product=${encodeURIComponent(product.id)}`,
+                  )}
+                >
+                  {c.requestQuote}
+                </Button>
+                <Button href={L("/hardware/compatibility")} variant="secondary">
+                  {d.hardware.compatibility.cta}
                 </Button>
               </div>
             </div>

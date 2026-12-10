@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
-import { AddStoreToCartButton } from "@/components/hardware/AddStoreToCartButton";
 import type { Dictionary } from "@/lib/dictionaries/types";
 import { formatMoneyMinor } from "@/lib/hardware-commerce";
 import type {
@@ -11,7 +10,6 @@ import type {
   HardwareStoreCategory,
   HardwareStoreProduct,
 } from "@/lib/hardware-store-catalog";
-import { isStoreProductPurchasable } from "@/lib/hardware-store-catalog";
 import type { Locale } from "@/lib/i18n-config";
 import { lp } from "@/lib/i18n-config";
 
@@ -439,7 +437,6 @@ export function HardwareCatalogClient({
             <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               {filteredProducts.map((product) => {
                 const imageSrc = product.images[0] ?? null;
-                const purchasable = isStoreProductPurchasable(product);
                 const spec = [product.brand, product.sku].filter(Boolean).join(" · ");
                 return (
                   <article
@@ -462,12 +459,6 @@ export function HardwareCatalogClient({
                       ) : (
                         <div className="absolute inset-0 grid-backdrop opacity-40" aria-hidden />
                       )}
-                      {purchasable && (
-                        <span className="absolute start-3 top-3 inline-flex items-center gap-1 rounded-full bg-bg/95 border border-line px-2 py-1 text-[0.65rem] font-mono uppercase tracking-[0.12em] text-ink">
-                          <span className="inline-block size-1.5 rounded-full bg-ink" aria-hidden />
-                          {c.readyBadge}
-                        </span>
-                      )}
                     </Link>
 
                     <div className="flex flex-1 flex-col p-4 md:p-5">
@@ -484,17 +475,15 @@ export function HardwareCatalogClient({
                           {product.shortDescription || spec}
                         </p>
                       )}
-                      <p className="mt-3 text-base font-semibold text-ink">
+                      <p className="mt-3 text-base font-semibold text-ink tabular-nums">
                         {formatMoneyMinor(product.price, currency, locale)}
                       </p>
                       <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-ink-secondary">
                         <span
-                          className={`size-1.5 rounded-full ${
-                            purchasable ? "bg-ink" : "bg-muted"
-                          }`}
+                          className="size-1.5 rounded-full bg-muted"
                           aria-hidden
                         />
-                        {purchasable ? c.inStock : c.quoteOnlyStatus}
+                        {c.quoteOnlyStatus}
                       </p>
 
                       <div className="mt-auto pt-4 flex gap-2">
@@ -504,28 +493,18 @@ export function HardwareCatalogClient({
                         >
                           {c.viewDetails}
                         </Link>
-                        {purchasable ? (
-                          <AddStoreToCartButton
-                            product={product}
-                            label={c.addToCart}
-                            addedLabel={c.addedToCart}
-                            className="inline-flex items-center justify-center min-h-11 h-11 w-11 rounded-full text-sm font-medium bg-ink text-bg hover:bg-ink/85 transition-colors"
-                            iconOnly
-                          />
-                        ) : (
-                          <Link
-                            href={L(
-                              `/hardware/quote?product=${encodeURIComponent(product.id)}`,
-                            )}
-                            className="inline-flex items-center justify-center min-h-11 h-11 w-11 rounded-full text-sm font-medium bg-ink text-bg hover:bg-ink/85 transition-colors"
-                            aria-label={c.quoteProduct}
-                            title={c.quoteProduct}
-                          >
-                            <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-                              <path d="M4 5.5h12v7H9l-3 2.5V12.5H4z" strokeLinejoin="round" />
-                            </svg>
-                          </Link>
-                        )}
+                        <Link
+                          href={L(
+                            `/hardware/quote?product=${encodeURIComponent(product.id)}`,
+                          )}
+                          className="inline-flex items-center justify-center min-h-11 h-11 w-11 rounded-full text-sm font-medium bg-ink text-bg hover:bg-ink/85 transition-colors"
+                          aria-label={c.quoteProduct}
+                          title={c.quoteProduct}
+                        >
+                          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+                            <path d="M4 5.5h12v7H9l-3 2.5V12.5H4z" strokeLinejoin="round" />
+                          </svg>
+                        </Link>
                       </div>
                     </div>
                   </article>

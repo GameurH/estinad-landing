@@ -62,6 +62,9 @@ export function LeadForm({
     new FormData(form).forEach((v, k) => {
       data[k] = typeof v === "string" ? v : "";
     });
+    if (!data.locale && typeof document !== "undefined" && document.documentElement.lang) {
+      data.locale = document.documentElement.lang;
+    }
 
     // Honeypot — bots fill this; humans leave it empty
     if (data.website) {

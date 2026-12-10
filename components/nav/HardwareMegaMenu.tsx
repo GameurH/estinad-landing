@@ -84,7 +84,7 @@ function CategoryRow({
           {category.count}
         </span>
       </span>
-      <span className="text-muted-2 text-sm transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+      <span className="text-muted-2 text-sm transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5">
         →
       </span>
     </Link>
@@ -244,7 +244,7 @@ export function HardwareMegaMenu({
                           )}
                         </span>
                       </span>
-                      <span className="text-muted-2 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">
+                      <span className="text-muted-2 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5">
                         →
                       </span>
                     </Link>

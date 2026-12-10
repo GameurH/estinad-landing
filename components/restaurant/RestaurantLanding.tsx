@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
+import { ProductMarkTile } from "@/components/Monogram";
 import { restaurantIcon } from "@/components/restaurant/RestaurantIcons";
 import { lp, type Locale } from "@/lib/i18n-config";
 
@@ -55,7 +56,11 @@ export function RestaurantLanding({
             <div className="max-w-xl">
               <Reveal>
                 <span className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5 text-[0.7rem] font-mono uppercase tracking-[0.14em] text-muted">
-                  <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: "var(--color-product-restaurant)" }}
+                    aria-hidden
+                  />
                   {landing.badge}
                 </span>
               </Reveal>
@@ -154,9 +159,7 @@ export function RestaurantLanding({
         <Reveal>
           <div className="rounded-[24px] bg-surface border border-line px-5 py-6 md:px-8 md:py-8">
             <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1.2fr)_minmax(0,0.9fr)] lg:items-center lg:gap-10">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-[14px] bg-ink text-bg">
-                {restaurantIcon("utensils", "h-6 w-6")}
-              </span>
+              <ProductMarkTile slug="restaurant" size="lg" />
               <div>
                 <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-ink">
                   {landing.builtTitle}

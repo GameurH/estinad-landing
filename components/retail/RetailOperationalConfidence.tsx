@@ -1,16 +1,21 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import { Eyebrow } from "@/components/ui";
+import { RetailLedgerPreview } from "@/components/retail/RetailAppPreview";
+import type { Locale } from "@/lib/i18n-config";
+import { productMedia, productVisualSrc } from "@/lib/product-media";
 import type { Dictionary } from "@/lib/dictionaries/types";
 
 export type RetailOperationalConfidenceCopy =
   Dictionary["products"]["items"]["retail"]["landing"]["operationalConfidence"];
 
 type Props = {
+  locale: Locale;
   copy: RetailOperationalConfidenceCopy;
 };
 
-export function RetailOperationalConfidence({ copy }: Props) {
+export function RetailOperationalConfidence({ locale, copy }: Props) {
+  const operationalAsset = productMedia.retail?.operational;
   return (
     <section className="hairline-b bg-bg" aria-labelledby="retail-confidence-title">
       <div className="shell py-16 md:py-24">
@@ -35,21 +40,33 @@ export function RetailOperationalConfidence({ copy }: Props) {
               className="pointer-events-none absolute -inset-x-4 -inset-y-6 rounded-[32px] bg-[radial-gradient(ellipse_70%_80%_at_50%_40%,var(--color-surface)_0%,transparent_72%)] sm:-inset-x-8"
               aria-hidden
             />
-            <div className="relative overflow-hidden rounded-[12px] border border-line bg-surface shadow-sm sm:rounded-2xl">
-              <div
-                className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] ring-1 ring-inset ring-black/[0.035] dark:ring-white/[0.05]"
-                aria-hidden
-              />
-              <Image
-                src="/images/retail/RETAIL-OPERATIONAL.png"
-                alt={copy.imageAlt}
-                width={1672}
-                height={941}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 1024px"
-                className="relative h-auto w-full select-none"
-                loading="lazy"
-                priority={false}
-              />
+            <div
+              className={
+                operationalAsset
+                  ? "relative"
+                  : "relative overflow-hidden rounded-[12px] border border-line bg-surface shadow-sm sm:rounded-2xl"
+              }
+            >
+              {operationalAsset ? null : (
+                <div
+                  className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] ring-1 ring-inset ring-black/[0.035] dark:ring-white/[0.05]"
+                  aria-hidden
+                />
+              )}
+              {operationalAsset ? (
+                <Image
+                  src={productVisualSrc(operationalAsset, locale)}
+                  alt={copy.imageAlt}
+                  width={operationalAsset.width}
+                  height={operationalAsset.height}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 1024px"
+                  className="relative h-auto w-full select-none"
+                  loading="lazy"
+                  priority={false}
+                />
+              ) : (
+                <RetailLedgerPreview locale={locale} />
+              )}
             </div>
           </figure>
         </Reveal>

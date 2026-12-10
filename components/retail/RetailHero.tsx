@@ -1,7 +1,9 @@
 import Image from "next/image";
 import { Button } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
+import { RetailPosPreview } from "@/components/retail/RetailAppPreview";
 import { lp, type Locale } from "@/lib/i18n-config";
+import { productMedia, productVisualSrc } from "@/lib/product-media";
 import type { Dictionary } from "@/lib/dictionaries/types";
 
 export type RetailLandingCopy = Dictionary["products"]["items"]["retail"]["landing"];
@@ -25,6 +27,7 @@ export function RetailHero({
 }: Props) {
   const L = (href: string) => lp(locale, href);
   const quietPoints = landing.benefits.slice(0, 2);
+  const heroAsset = productMedia.retail?.hero;
 
   return (
     <section className="relative overflow-hidden">
@@ -84,23 +87,33 @@ export function RetailHero({
                 aria-hidden
               />
 
-              <div className="relative overflow-hidden rounded-none border-y border-line md:rounded-[8px] md:border bg-card md:shadow-float">
+              <div
+                className={
+                  heroAsset
+                    ? "relative overflow-hidden"
+                    : "relative overflow-hidden rounded-none border-y border-line md:rounded-[12px] md:border bg-card md:shadow-float"
+                }
+              >
                 <div
                   className="pointer-events-none absolute inset-0 z-[1] rounded-[inherit] ring-1 ring-inset ring-black/[0.035] dark:ring-white/[0.05]"
                   aria-hidden
                 />
 
-                <div className="relative max-h-[min(52vh,420px)] overflow-hidden sm:max-h-[min(60vh,640px)] lg:max-h-[min(70vh,820px)]">
-                  <Image
-                    src="/images/retail/hero.png"
-                    alt={landing.heroImageAlt}
-                    width={1536}
-                    height={864}
-                    priority
-                    sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1360px"
-                    className="relative h-full w-full select-none object-cover object-[center_18%] md:object-top md:h-auto"
-                  />
-                </div>
+                {heroAsset ? (
+                  <div className="relative max-h-[min(52vh,420px)] overflow-hidden sm:max-h-[min(60vh,640px)] lg:max-h-[min(70vh,820px)]">
+                    <Image
+                      src={productVisualSrc(heroAsset, locale)}
+                      alt={landing.heroImageAlt}
+                      width={heroAsset.width}
+                      height={heroAsset.height}
+                      priority
+                      sizes="(max-width: 768px) 100vw, (max-width: 1400px) 92vw, 1360px"
+                      className="relative h-full w-full select-none object-cover object-[center_18%] md:object-top md:h-auto"
+                    />
+                  </div>
+                ) : (
+                  <RetailPosPreview locale={locale} />
+                )}
               </div>
 
               <div

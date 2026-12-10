@@ -29,17 +29,17 @@ export function ProductStatusBadge({
   const toneClass =
     tone === "inverse"
       ? status === "available"
-        ? "border-emerald-400/35 bg-emerald-400/10 text-emerald-300"
-        : "border-bg/30 text-bg bg-bg/10"
+        ? "border-emerald-400/35 bg-emerald-400/12 text-emerald-300"
+        : "border-white/25 text-[#FAFAFA] bg-white/10"
       : tone === "spectrum"
         ? statusSpectrumBadgeClass(status)
         : statusBadgeClass(status);
 
   const dotClass =
     tone === "inverse" && status === "available"
-      ? "bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.65)]"
+      ? "bg-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.65)]"
       : tone === "inverse"
-        ? "bg-bg shadow-[0_0_8px_rgba(255,255,255,0.35)]"
+        ? "bg-[#FAFAFA] shadow-[0_0_8px_rgba(255,255,255,0.35)]"
         : tone === "spectrum"
           ? statusSpectrumDotClass(status)
           : statusDotClass(status);

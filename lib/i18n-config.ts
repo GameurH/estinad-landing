@@ -43,14 +43,10 @@ export function isNavActive(pathname: string, locale: Locale, href: string): boo
 
 export const productSlugs = [
   "retail",
-  "distribution",
   "restaurant",
-  "menu",
-  "inventory",
-  "invoices",
-  "workforce",
-  "clinic",
+  "distribution",
   "central",
+  "menu",
 ] as const;
 export type ProductSlug = (typeof productSlugs)[number];
 
@@ -65,24 +61,20 @@ export const productStatuses = [
 export type ProductStatus = (typeof productStatuses)[number];
 
 /** Single source of truth — change status here to update the whole site. */
-export const productStatus = {
+export const productStatus: Record<ProductSlug, ProductStatus> = {
   retail: "available",
-  distribution: "beta",
   restaurant: "beta",
-  menu: "beta",
-  inventory: "development",
-  invoices: "coming_soon",
-  workforce: "planned",
-  clinic: "planned",
+  distribution: "beta",
   central: "development",
-} as const satisfies Record<ProductSlug, ProductStatus>;
+  menu: "beta",
+};
 
 /** Temporarily omitted from portfolio, nav, and listing surfaces. */
-export const hiddenProductSlugs = ["workforce", "clinic"] as const;
-export type HiddenProductSlug = (typeof hiddenProductSlugs)[number];
+export const hiddenProductSlugs: readonly ProductSlug[] = [];
+export type HiddenProductSlug = never;
 
 export function isProductListed(slug: ProductSlug): boolean {
-  return !(hiddenProductSlugs as readonly string[]).includes(slug);
+  return !hiddenProductSlugs.includes(slug);
 }
 
 /** Only Retail has public pricing today. */

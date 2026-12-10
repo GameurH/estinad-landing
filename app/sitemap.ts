@@ -2,15 +2,14 @@ import type { MetadataRoute } from "next";
 import {
   locales,
   defaultLocale,
-  productSlugs,
   pricingProductSlugs,
   platformSlugs,
   solutionSlugs,
-  serviceSlugs,
   caseStudySlugs,
   partnerSlugs,
   hardwareKitSlugs,
 } from "@/lib/i18n-config";
+import { listedProductSlugs } from "@/lib/products";
 
 const base = "https://estinad.com";
 
@@ -19,7 +18,6 @@ const staticRoutes = [
   "/platform",
   "/products",
   "/solutions",
-  "/services",
   "/case-studies",
   "/partners",
   "/partners/apply",
@@ -31,8 +29,6 @@ const staticRoutes = [
   "/hardware/catalog",
   "/hardware/quote",
   "/hardware/compatibility",
-  "/hardware/cart",
-  "/hardware/checkout",
 ];
 
 const resourceRoutes = [
@@ -89,17 +85,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(p, priority, "weekly");
   });
 
-  productSlugs.forEach((s) => {
+  listedProductSlugs().forEach((s) => {
     const priority = s === "retail" ? 0.9 : 0.7;
     add(`/products/${s}`, priority, "weekly");
   });
 
   pricingProductSlugs.forEach((s) => add(`/products/${s}/pricing`, 0.8, "monthly"));
 
-  // Legacy component pages remain accessible but are excluded from the public sitemap.
   platformSlugs.forEach((s) => add(`/platform/${s}`, 0.5, "monthly"));
   solutionSlugs.forEach((s) => add(`/solutions/${s}`, 0.8, "monthly"));
-  serviceSlugs.forEach((s) => add(`/services/${s}`, 0.5, "monthly"));
   caseStudySlugs.forEach((s) => add(`/case-studies/${s}`, 0.4, "monthly"));
   partnerSlugs.forEach((s) => add(`/partners/${s}`, 0.5, "monthly"));
   hardwareKitSlugs.forEach((s) => add(`/hardware/${s}`, 0.6, "monthly"));

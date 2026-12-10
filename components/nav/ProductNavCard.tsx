@@ -2,16 +2,17 @@
 
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { Monogram } from "@/components/Monogram";
+import { ProductMarkTile } from "@/components/Monogram";
 import { ProductStatusBadge } from "@/components/products/ProductStatusBadge";
-import { productIcon } from "@/components/nav/ProductIcons";
 import {
   lp,
   productHref,
   productPricingHref,
   type Locale,
+  type ProductSlug,
   type ProductStatus,
 } from "@/lib/i18n-config";
+import { productAppUrl } from "@/lib/product-links";
 import type { ProductCard } from "@/lib/nav";
 
 type Labels = {
@@ -87,18 +88,16 @@ export function ProductNavCard({
 }: Props) {
   const L = (href: string) => lp(locale, href);
   const isAvailable = product.status === "available";
-  /** Only commercially available products navigate from the mega menu. */
-  const canNavigate = isAvailable && !current;
+  const appHref = productAppUrl(product.slug as ProductSlug);
+  const canNavigate = !current;
 
   if (variant === "featured") {
     const titleBlock = (
       <>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-bg/10">
-              <Monogram className="h-5 w-5" />
-            </span>
-            <span className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-bg/55">
+            <ProductMarkTile slug={product.slug} size="sm" />
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/60">
               {product.vertical}
             </span>
           </div>
@@ -109,10 +108,10 @@ export function ProductNavCard({
             tone="inverse"
           />
         </div>
-        <h3 className="mt-5 text-xl font-semibold tracking-tight text-bg">
+        <h3 className="mt-5 text-xl font-semibold tracking-tight text-[#FAFAFA]">
           {product.name}
         </h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-bg/70">
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-white/75">
           {product.oneLiner}
         </p>
       </>
@@ -120,7 +119,7 @@ export function ProductNavCard({
 
     return (
       <div
-        className="relative flex h-full flex-col overflow-hidden rounded-[16px] bg-ink text-bg p-5 sm:p-6"
+        className="relative flex h-full flex-col overflow-hidden rounded-[16px] border border-white/10 bg-[#0F0F10] text-[#FAFAFA] p-5 sm:p-6 dark:border-line dark:bg-[#1D1D1F]"
         style={style}
         aria-current={current ? "page" : undefined}
       >
@@ -128,7 +127,7 @@ export function ProductNavCard({
           <Link
             href={L(productHref(product.slug))}
             onClick={onNavigate}
-            className="relative block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg"
+            className="relative block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             {titleBlock}
           </Link>
@@ -141,14 +140,14 @@ export function ProductNavCard({
             <Link
               href={L(`/quote?product=${product.slug}`)}
               onClick={onNavigate}
-              className="inline-flex min-h-10 items-center rounded-full bg-bg px-4 text-sm font-medium text-ink transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg"
+              className="inline-flex min-h-10 items-center rounded-full bg-[#FAFAFA] px-4 text-sm font-medium text-[#08090A] transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {labels.requestQuote}
             </Link>
             <Link
               href={L(productPricingHref(product.slug))}
               onClick={onNavigate}
-              className="inline-flex min-h-10 items-center rounded-full border border-bg/30 px-4 text-sm font-medium text-bg transition-colors hover:border-bg/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bg"
+              className="inline-flex min-h-10 items-center rounded-full border border-white/30 px-4 text-sm font-medium text-[#FAFAFA] transition-colors hover:border-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {labels.viewPricing}
             </Link>
@@ -161,9 +160,9 @@ export function ProductNavCard({
   const compactBody = (
     <>
       <div className="flex items-start justify-between gap-3">
-        <span className="text-ink">{productIcon(product.slug, "h-5 w-5")}</span>
+        <ProductMarkTile slug={product.slug} size="xs" />
         {canNavigate ? (
-          <span className="text-muted-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5">
+          <span className="text-muted-2 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5">
             <svg
               viewBox="0 0 16 16"
               className="h-3.5 w-3.5"
@@ -216,7 +215,7 @@ export function ProductNavCard({
   if (canNavigate) {
     return (
       <Link
-        href={L(productHref(product.slug))}
+        href={appHref ?? L(productHref(product.slug))}
         onClick={onNavigate}
         style={style}
         className={compactClass}

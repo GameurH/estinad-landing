@@ -142,11 +142,7 @@ export const hardwareKits: readonly HardwareKitDefinition[] = [
       { id: "printer", x: 74, y: 44 },
       { id: "setup", x: 90, y: 62 },
     ],
-    commerce: demoBuyNowCommerce({
-      sku: "EST-HW-COUNTER",
-      priceDzd: 189_000,
-      deliveryDzd: 3_500,
-    }),
+    commerce: quoteOnlyCommerce(),
   },
   {
     slug: "restaurant-counter-kit",
@@ -166,17 +162,13 @@ export const hardwareKits: readonly HardwareKitDefinition[] = [
       { id: "accessories", x: 72, y: 44 },
       { id: "setup", x: 88, y: 58 },
     ],
-    commerce: demoBuyNowCommerce({
-      sku: "EST-HW-SERVICE",
-      priceDzd: 175_000,
-      deliveryDzd: 3_500,
-    }),
+    commerce: quoteOnlyCommerce(),
   },
   {
     slug: "inventory-kit",
     demoConfiguration: true,
     glyph: "03",
-    relatedProducts: ["inventory", "retail"],
+    relatedProducts: ["retail", "distribution"],
     media: {
       hero: hero("inventory-kit"),
       detail: detail("inventory-kit"),
@@ -189,11 +181,7 @@ export const hardwareKits: readonly HardwareKitDefinition[] = [
       { id: "labelPrinter", x: 68, y: 46 },
       { id: "setup", x: 88, y: 58 },
     ],
-    commerce: demoBuyNowCommerce({
-      sku: "EST-HW-INVENTORY",
-      priceDzd: 98_000,
-      deliveryDzd: 2_500,
-    }),
+    commerce: quoteOnlyCommerce(),
   },
   {
     slug: "multi-site-rollout",
