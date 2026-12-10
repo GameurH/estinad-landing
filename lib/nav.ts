@@ -38,6 +38,7 @@ export type NavItem = { label: string; href: string; desc?: string };
 
 export type PrimaryNavKind =
   | "products"
+  | "pricing"
   | "solutions"
   | "hardware"
   | "resources"
@@ -54,6 +55,7 @@ export function primaryNavItems(d: Dictionary): PrimaryNavItem[] {
   // Temporarily omit it from the visible primary navigation.
   return [
     { label: d.nav.products, href: PRODUCTS_HUB_HREF, kind: "products" },
+    { label: d.nav.pricing, href: "/products/retail/pricing", kind: "pricing" },
     { label: d.nav.hardware, href: "/hardware/catalog", kind: "hardware" },
     { label: d.nav.resources, href: "/resources", kind: "resources" },
     { label: d.nav.company, href: "/company", kind: "company" },

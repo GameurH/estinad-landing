@@ -14,6 +14,7 @@ import type { HardwareMegaNav } from "@/lib/hardware-mega-nav";
 import { lp, isNavActive, productSlugs, type Locale } from "@/lib/i18n-config";
 import type { Dictionary } from "@/lib/dictionaries/types";
 import type { PrimaryNavItem, ProductCard, SolutionCard } from "@/lib/nav";
+import { RETAIL_TRIAL_HREF } from "@/lib/product-links";
 
 export type HeaderData = {
   locale: Locale;
@@ -94,8 +95,10 @@ export function Header({ data }: { data: HeaderData }) {
     );
   }, [availableProducts, comingSoonProducts, currentSlug]);
 
-  const quoteHref =
-    currentSlug === "retail" ? "/quote?product=retail" : "/quote";
+  // Retail pages lead with the trial in the Retail accent; other pages ask for a quote.
+  const onRetail = currentSlug === "retail";
+  const ctaHref = onRetail ? RETAIL_TRIAL_HREF : "/quote";
+  const ctaLabel = onRetail ? nav.startTrial : nav.requestQuote;
 
   const cancelClose = () => {
     if (closeTimer.current) {
@@ -228,6 +231,14 @@ export function Header({ data }: { data: HeaderData }) {
   };
 
   const mobileSections = primaryNav.map((item) => {
+    if (item.kind === "pricing") {
+      return {
+        kind: "link" as const,
+        label: item.label,
+        href: item.href,
+        desc: mobileNav.pricingDesc,
+      };
+    }
     if (item.kind === "products") {
       return {
         kind: "products" as const,
@@ -315,6 +326,22 @@ export function Header({ data }: { data: HeaderData }) {
           <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
             {primaryNav.map((item) => {
               const menuOpen = open === item.label;
+              if (item.kind === "pricing") {
+                const active = isPrimaryActive(item);
+                return (
+                  <Link
+                    key={item.label}
+                    href={lp(locale, item.href)}
+                    onClick={closeAll}
+                    aria-current={active ? "page" : undefined}
+                    className={`px-2.5 xl:px-3.5 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink rounded-full ${
+                      active ? "text-ink" : "text-ink-secondary hover:text-ink"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
               return (
                 <div
                   key={item.label}
@@ -412,11 +439,15 @@ export function Header({ data }: { data: HeaderData }) {
             </div>
 
             <Link
-              href={lp(locale, quoteHref)}
+              href={lp(locale, ctaHref)}
               onClick={() => setOpen(null)}
-              className="inline-flex items-center h-9 px-4 ms-1 rounded-full text-sm font-medium bg-ink text-bg hover:bg-ink/85 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className={`inline-flex items-center h-9 px-4 ms-1 rounded-full text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                onRetail
+                  ? "brand-retail bg-brand text-on-brand hover:bg-brand/90 focus-visible:outline-brand"
+                  : "bg-ink text-bg hover:bg-ink/85 focus-visible:outline-ink"
+              }`}
             >
-              {nav.requestQuote}
+              {ctaLabel}
             </Link>
           </div>
 
@@ -519,8 +550,9 @@ export function Header({ data }: { data: HeaderData }) {
           productsMega={productsMega}
           solutionsMega={solutionsMega}
           hardwareMega={hardwareMega}
-          requestQuoteLabel={nav.requestQuote}
-          quoteHref={quoteHref}
+          requestQuoteLabel={ctaLabel}
+          quoteHref={ctaHref}
+          ctaBrand={onRetail}
           trustLine={mobileNav.trustLine}
           themeSectionLabel={themeLabels.sectionLabel}
           cardLabels={cardLabels}

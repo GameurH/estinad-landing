@@ -11,3 +11,6 @@ export const productAppUrls: Partial<Record<ProductSlug, string>> = {
 export function productAppUrl(slug: ProductSlug): string | undefined {
   return productAppUrls[slug];
 }
+
+/** Where every Retail trial button leads until a dedicated trial page exists. */
+export const RETAIL_TRIAL_HREF = "/demo?product=retail";

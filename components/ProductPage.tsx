@@ -19,10 +19,8 @@ import {
 } from "@/components/restaurant/RestaurantLanding";
 import { lp, type Locale, type ProductSlug, type ProductStatus } from "@/lib/i18n-config";
 import { productMedia, productVisualSrc } from "@/lib/product-media";
+import { RETAIL_TRIAL_HREF } from "@/lib/product-links";
 import type { Dictionary } from "@/lib/dictionaries/types";
-
-/** Where every Retail trial button leads until a dedicated trial page exists. */
-const TRIAL_HREF = "/demo?product=retail";
 
 export type ProductPageData = {
   locale: Locale;
@@ -68,7 +66,7 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
             name={p.name}
             copy={retailLanding.hero}
             facts={retailLanding.facts}
-            trialHref={L(TRIAL_HREF)}
+            trialHref={L(RETAIL_TRIAL_HREF)}
             pricingHref={L("/products/retail/pricing")}
           />
           <RetailOffline locale={locale} copy={retailLanding.offline} />
@@ -79,13 +77,13 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
           <RetailPricing
             copy={retailLanding.pricing}
             ctaLabel={retailLanding.hero.primaryCta}
-            trialHref={L(TRIAL_HREF)}
+            trialHref={L(RETAIL_TRIAL_HREF)}
             pricingHref={L("/products/retail/pricing")}
           />
           <RetailFaq copy={retailLanding.faq} />
           <RetailFinalCta
             copy={retailLanding.final}
-            trialHref={L(TRIAL_HREF)}
+            trialHref={L(RETAIL_TRIAL_HREF)}
             contactHref={L("/company/contact")}
             compatibilityHref={L("/hardware/compatibility")}
             kitHref={L("/hardware/quote")}

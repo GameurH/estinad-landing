@@ -20,7 +20,7 @@ function IconFrame({ className, children }: IconProps & { children: ReactNode })
 }
 
 export function navSectionIcon(
-  kind: "products" | "solutions" | "hardware" | "resources" | "company" | "quote" | "shield" | "sun",
+  kind: "products" | "solutions" | "hardware" | "resources" | "company" | "pricing" | "quote" | "shield" | "sun",
   className?: string,
 ) {
   switch (kind) {
@@ -62,6 +62,13 @@ export function navSectionIcon(
           <path d="M5 21V8l5-3v16" />
           <path d="M14 21V4h5v17" />
           <path d="M7.5 11h.01M7.5 14h.01M16.5 8h.01M16.5 11h.01M16.5 14h.01" />
+        </IconFrame>
+      );
+    case "pricing":
+      return (
+        <IconFrame className={className}>
+          <path d="M3 12.5V4h8.5L21 13.5 13.5 21 3 12.5Z" />
+          <circle cx="7.5" cy="8.5" r="1.25" />
         </IconFrame>
       );
     case "quote":

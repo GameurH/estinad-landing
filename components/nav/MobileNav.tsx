@@ -19,9 +19,10 @@ import type { SolutionsMegaLabels } from "@/components/nav/SolutionsMegaMenu";
 import type { HardwareMegaLabels } from "@/components/nav/HardwareMegaMenu";
 import type { MegaNavLink } from "@/components/nav/LinksMegaMenu";
 
-type SectionKind = "products" | "solutions" | "hardware" | "resources" | "company";
+type SectionKind = "products" | "pricing" | "solutions" | "hardware" | "resources" | "company";
 
 type Section =
+  | { kind: "link"; label: string; href: string; desc: string }
   | { kind: "products"; label: string; href: string; desc: string }
   | { kind: "solutions"; label: string; href: string; desc: string }
   | { kind: "hardware"; label: string; href: string; desc: string }
@@ -48,6 +49,8 @@ type Props = {
   hardwareMega: HardwareMegaLabels;
   requestQuoteLabel: string;
   quoteHref?: string;
+  /** Shows the bottom button in the product accent. */
+  ctaBrand?: boolean;
   trustLine: string;
   themeSectionLabel: string;
   cardLabels: {
@@ -65,6 +68,7 @@ type Props = {
 
 function iconForSection(section: Section) {
   if (section.kind === "links") return section.sectionKind;
+  if (section.kind === "link") return "pricing";
   return section.kind as SectionKind;
 }
 
@@ -145,6 +149,7 @@ export function MobileNav({
   hardwareMega,
   requestQuoteLabel,
   quoteHref = "/quote",
+  ctaBrand = false,
   trustLine,
   themeSectionLabel,
   cardLabels,
@@ -200,6 +205,30 @@ export function MobileNav({
             {sections.map((section) => {
               const isOpen = expanded === section.label;
               const panelId = `${baseId}-${section.label}`;
+
+              if (section.kind === "link") {
+                return (
+                  <Link
+                    key={section.label}
+                    href={L(section.href)}
+                    onClick={onClose}
+                    className="flex items-center gap-3.5 rounded-[18px] border border-line bg-card px-4 py-3.5 active:bg-surface-2/60 transition-colors"
+                  >
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-line bg-surface text-ink">
+                      {navSectionIcon("pricing", "h-5 w-5")}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[1.05rem] font-semibold tracking-tight text-ink leading-tight">
+                        {section.label}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-muted leading-snug">{section.desc}</span>
+                    </span>
+                    <span className="inline-block rtl:-scale-x-100 text-muted" aria-hidden>
+                      →
+                    </span>
+                  </Link>
+                );
+              }
 
               return (
                 <AccordionCard
@@ -593,7 +622,9 @@ export function MobileNav({
             <Link
               href={L(quoteHref)}
               onClick={onClose}
-              className="flex h-[3.25rem] min-h-[3.25rem] items-center justify-between gap-3 rounded-full bg-ink px-5 text-[0.9375rem] font-medium text-bg shadow-float active:scale-[0.98] transition-transform"
+              className={`flex h-[3.25rem] min-h-[3.25rem] items-center justify-between gap-3 rounded-full px-5 text-[0.9375rem] font-medium shadow-float active:scale-[0.98] transition-transform ${
+                ctaBrand ? "brand-retail bg-brand text-on-brand" : "bg-ink text-bg"
+              }`}
             >
               <span className="inline-flex items-center gap-2.5 min-w-0">
                 <span className="opacity-80">{navSectionIcon("quote", "h-5 w-5")}</span>

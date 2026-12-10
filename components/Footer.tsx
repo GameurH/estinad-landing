@@ -286,8 +286,11 @@ export function Footer({ data }: { data: FooterData }) {
   const pathname = usePathname();
   const year = new Date().getFullYear();
   const homeHref = lp(locale, "/");
-  const isHome = pathname === homeHref || pathname === `${homeHref}/`;
   const L = (href: string) => lp(locale, href);
+  const isHome = pathname === homeHref || pathname === `${homeHref}/`;
+  // The home and Retail pages end on their own call to action.
+  const retailHref = L("/products/retail");
+  const ownsClosingCta = isHome || pathname === retailHref || pathname === `${retailHref}/`;
   const active = (href: string) => isNavActive(pathname, locale, href);
 
   const socials = [
@@ -338,7 +341,7 @@ export function Footer({ data }: { data: FooterData }) {
     <footer className="relative overflow-hidden bg-inv-bg text-inv-fg">
       <div className="footer-noise absolute inset-0" aria-hidden />
 
-      {!isHome ? (
+      {!ownsClosingCta ? (
         <div className="relative border-b border-inv-line/80">
           <div className="shell py-20 md:py-28">
             <div className="max-w-3xl">
@@ -373,7 +376,7 @@ export function Footer({ data }: { data: FooterData }) {
 
       <div
         className={`relative shell ${
-          isHome ? "pb-10 pt-20 md:pb-12 md:pt-24" : "py-14 md:py-16 lg:py-[4.5rem]"
+          ownsClosingCta ? "pb-10 pt-20 md:pb-12 md:pt-24" : "py-14 md:py-16 lg:py-[4.5rem]"
         }`}
       >
         {/* Main 5-column grid */}
