@@ -32,8 +32,8 @@ export const productMedia: Partial<
     icon: "/images/products/retail-image.png",
     hero: {
       src: "/images/retail/ui-en.png",
-      width: 1514,
-      height: 995,
+      width: 1497,
+      height: 988,
       byLocale: {
         en: "/images/retail/ui-en.png",
         fr: "/images/retail/ui-fr.png",
