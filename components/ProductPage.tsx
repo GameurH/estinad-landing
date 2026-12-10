@@ -70,7 +70,7 @@ export function ProductPageView({ data }: { data: ProductPageData }) {
             viewPricingLabel={c.viewPricing}
           />
           <RetailTrust label={retailLanding.trustLabel} marks={retailLanding.trustMarks} />
-          <RetailFeatures copy={retailLanding.features} />
+          <RetailFeatures locale={locale} copy={retailLanding.features} />
           <RetailOperationalConfidence locale={locale} copy={retailLanding.operationalConfidence} />
           <RetailBuiltForStore copy={retailLanding.builtForStore} />
           <Suspense

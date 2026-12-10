@@ -23,6 +23,7 @@ export const productMedia: Partial<
       featured?: string;
       hero?: ProductVisualAsset;
       operational?: ProductVisualAsset;
+      workflow?: Partial<Record<string, ProductVisualAsset>>;
     }
   >
 > = {
@@ -49,6 +50,21 @@ export const productMedia: Partial<
         ar: "/images/retail/stock-ar.png",
       },
     },
+    workflow: Object.fromEntries(
+      ["purchase", "receive", "stock", "sell", "understand"].map((stage) => [
+        stage,
+        {
+          src: `/images/retail/steps/${stage}-en.png`,
+          width: 1497,
+          height: 988,
+          byLocale: {
+            en: `/images/retail/steps/${stage}-en.png`,
+            fr: `/images/retail/steps/${stage}-fr.png`,
+            ar: `/images/retail/steps/${stage}-ar.png`,
+          },
+        },
+      ]),
+    ),
   },
   restaurant: {
     icon: "/images/products/restaurant-icon.png",

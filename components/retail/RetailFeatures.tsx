@@ -16,7 +16,10 @@ import {
   RetailWorkflowVisual,
   type RetailWorkflowStageId,
 } from "@/components/retail/RetailFeatureVisuals";
+import { RetailWorkflowCapture } from "@/components/retail/RetailWorkflowCapture";
 import type { Dictionary } from "@/lib/dictionaries/types";
+import type { Locale } from "@/lib/i18n-config";
+import { productMedia } from "@/lib/product-media";
 
 export type RetailFeaturesCopy =
   Dictionary["products"]["items"]["retail"]["landing"]["features"];
@@ -24,6 +27,7 @@ export type RetailFeaturesCopy =
 type RetailWorkflowStage = RetailFeaturesCopy["stages"][number];
 
 type Props = {
+  locale: Locale;
   copy: RetailFeaturesCopy;
 };
 
@@ -173,7 +177,7 @@ function StageNav({
   );
 }
 
-export function RetailFeatures({ copy }: Props) {
+export function RetailFeatures({ locale, copy }: Props) {
   const baseId = useId();
   const reduce = useReducedMotion();
   const stages = copy.stages;
@@ -254,6 +258,23 @@ export function RetailFeatures({ copy }: Props) {
 
   if (!activeStage) return null;
 
+  const workflowAssets = productMedia.retail?.workflow;
+  const stageVisual = (compact: boolean) =>
+    workflowAssets?.[activeStage.id] ? (
+      <RetailWorkflowCapture
+        locale={locale}
+        stages={stages}
+        assets={workflowAssets}
+        activeId={activeStage.id}
+      />
+    ) : (
+      <RetailWorkflowVisual
+        stage={isStageId(activeStage.id) ? activeStage.id : "purchase"}
+        ui={copy.ui}
+        compact={compact}
+      />
+    );
+
   return (
     <section className="bg-surface hairline-b" aria-labelledby={`${baseId}-title`}>
       <div className="shell py-16 md:py-24">
@@ -296,10 +317,7 @@ export function RetailFeatures({ copy }: Props) {
               className="sticky"
               style={{ top: "calc(var(--primary-chrome-h) + 1rem)" }}
             >
-              <RetailWorkflowVisual
-                stage={isStageId(activeStage.id) ? activeStage.id : "purchase"}
-                ui={copy.ui}
-              />
+              {stageVisual(false)}
             </div>
 
             <div className="relative">
@@ -368,13 +386,7 @@ export function RetailFeatures({ copy }: Props) {
                 role="tabpanel"
                 aria-labelledby={`${baseId}-tab-${activeStage.id}`}
               >
-                <RetailWorkflowVisual
-                  stage={
-                    isStageId(activeStage.id) ? activeStage.id : "purchase"
-                  }
-                  ui={copy.ui}
-                  compact
-                />
+                {stageVisual(true)}
               </div>
             </article>
           </div>
