@@ -1,11 +1,13 @@
+import { uiEn } from "./ui/en";
 import { retailLandingEn } from "./retail-landing/en";
 export const en = {
+  "ui": uiEn,
   "meta": {
-    "title": "ESTINAD — Offline-first business software built in Algeria",
+    "title": "ESTINAD — Reliable business software built with precision",
     "titleTemplate": "%s · ESTINAD",
-    "description": "Focused, offline-first business software starting with ESTINAD Retail — plus ESTINAD Restaurant, ESTINAD Distribution + Van, ESTINAD Central, and ESTINAD Menu.",
-    "ogTitle": "ESTINAD — Offline-first business software",
-    "ogDescription": "Start with ESTINAD Retail today. Explore ESTINAD Restaurant, ESTINAD Distribution + Van, ESTINAD Central, and ESTINAD Menu."
+    "description": "ESTINAD is a software product company built in Algeria — engineering reliable, scalable business software on one connected foundation, starting with ESTINAD Retail.",
+    "ogTitle": "ESTINAD — Reliable business software",
+    "ogDescription": "Software built with precision. Trusted with confidence. Launching with ESTINAD Retail across one connected business software foundation."
   },
   "lang": {
     "switchLabel": "Language",
@@ -520,19 +522,19 @@ export const en = {
   },
   "homeV2": {
     "hero": {
-      "eyebrow": "ESTINAD · OFFLINE-FIRST BUSINESS SOFTWARE",
-      "title": "Keep selling when the internet doesn't.",
-      "titleLine1": "Keep selling when",
-      "titleLine2": "the internet",
-      "titleTail": "doesn't.",
-      "sub": "Focused, offline-first software for shops, cafés, and wholesale depots. Your own PC settles every sale, traces every stock movement, and closes every shift cleanly — starting with ESTINAD Retail.",
-      "cta1": "Start the 14-day trial",
+      "eyebrow": "ESTINAD / RELIABLE BUSINESS SOFTWARE",
+      "title": "Software built with precision. Trusted with confidence.",
+      "titleLine1": "Software built with",
+      "titleLine2": "precision.",
+      "titleTail": "Trusted with confidence.",
+      "sub": "Ready-made business software designed to meet the demands of your operations — with custom solutions when your needs go beyond what is ready-made.",
+      "cta1": "Request a demo",
       "cta2": "Explore products",
-      "supporting": "Sells without the internet · Stock you can explain · Cash counted at close"
+      "supporting": "Products built with precision · Engineering built for continuity · From Algeria"
     },
     "whoWeAre": {
-      "title": "Focused software built around real counters.",
-      "body": "ESTINAD builds calm, local-first software for commerce in Algeria. Each product runs on your own hardware first, keeps working during outages, and reports its real development stage honestly."
+      "title": "Software is part of your business.",
+      "body": "That is why we design it by this principle: performance you can rely on, a clear experience, and engineering built for continuity."
     },
     "products": {
       "title": "ESTINAD Products",
@@ -740,7 +742,7 @@ export const en = {
         "planned": "Planned"
       },
       "cardDescriptions": {
-        "retail": "Shop POS, traceable stock movements, purchasing, and shift close on your own PC — even when the internet drops.",
+        "retail": "Shop POS on several tills, traceable stock movements, purchasing, and shift close on one server in your shop.",
         "restaurant": "Counter-service POS, kitchen tickets, and daily shift control for restaurants, cafés, and bakeries.",
         "distribution": "Depot back office paired with the ESTINAD Van Android app — offline van loading, B2B invoicing, and end-of-day reconciliation.",
         "central": "Owner web dashboard for synced sales visibility while your local shop servers remain authoritative.",
@@ -764,7 +766,7 @@ export const en = {
         "vertical": "Retail",
         "name": "ESTINAD Retail",
         "short": "Retail",
-        "oneLiner": "Your counter keeps selling when the internet drops, and every stock number can be traced to a recorded movement.",
+        "oneLiner": "Every till in your shop works from one store server, and every stock number can be traced to a recorded movement.",
         "positioning": "ESTINAD Retail runs on a local Windows PC in your shop as the primary system. Scan barcodes, settle sales offline, receive supplier orders, trace every stock adjustment, and count cash at shift close — backed by a 14-day full-feature trial.",
         "byline": "ESTINAD Retail by ESTINAD",
         "problem": {
@@ -1567,7 +1569,7 @@ export const en = {
             {
               "name": "ESTINAD Central",
               "href": "/products/central",
-              "role": "Multi-depot visibility and cloud analytics"
+              "role": "Multi-depot visibility (in development)"
             }
           ]
         },
@@ -1717,12 +1719,12 @@ export const en = {
         "deployment": [
           "Desktop depot host (Windows / macOS) running locally on port 8094",
           "Android van app (Android 10+) docking over local Wi-Fi with zero cloud dependency on the road",
-          "Optional cloud relay to ESTINAD Central for owner visibility"
+          "Owner visibility through ESTINAD Central (in development)"
         ],
         "integEyebrow": "Integrations",
         "integTitle": "Built for real depot hardware and upcoming modules.",
         "integrations": [
-          "ESTINAD Central & Control licensing",
+          "Licence activation through ESTINAD Control",
           "Local Wi-Fi auto-discovery (mDNS / IPv4)",
           "Bluetooth ESC/POS thermal receipt & invoice printers (next phase)",
           "Customer credit accounts & QR payment rails (next phase)"
@@ -2002,1311 +2004,21 @@ export const en = {
       }
     }
   },
-  "apps": {
-    "index": {
-      "eyebrow": "Ecosystem",
-      "title": "Connected components of ESTINAD products.",
-      "intro": "These are connected components used within ESTINAD products: the shared engine, companion applications that extend restaurant workflows, and the packages that provide common foundations.",
-      "groupProducts": "Customer-facing products",
-      "groupRestaurant": "",
-      "groupPlatform": "Connected components",
-      "groupPackages": "Platform foundation",
-      "groupRoadmap": "Roadmap & internal",
-      "tagCategory": "Category",
-      "tagStatus": "Status",
-      "statusShipped": "Shipped",
-      "statusBeta": "Beta",
-      "statusFrozen": "Frozen",
-      "statusArchived": "Archived",
-      "statusPlanned": "Planned",
-      "statusRoadmap": "On the roadmap",
-      "viewApp": "Explore",
-      "explorePlatform": "Explore the platform",
-      "backToProducts": "Back to products",
-      "pricingNote": "Restaurant product lines share ESTINAD Restaurant pricing."
-    },
-    "items": {
-      "restaurant-ecosystem": {
-        "glyph": "RE",
-        "name": "ESTINAD Restaurant — Full Ecosystem",
-        "short": "Restaurant Ecosystem",
-        "category": "Restaurant product line",
-        "status": "shipped",
-        "oneLiner": "The complete end-to-end restaurant stack — cashier POS, waiter tablets, and kitchen display, synced in real time on your local network.",
-        "positioning": "ESTINAD Restaurant Full Ecosystem connects the counter, the floor, and the kitchen as one flow. Cashier POS, tableside waiter tablets, and a live kitchen board share one local database — so orders travel from table to kitchen without a single paper chit. Built for full-service restaurants, cafés, and fast food that want digital tickets from order to plate.",
-        "bundle": {
-          "title": "What's in the bundle",
-          "appHeader": "App",
-          "roleHeader": "Role",
-          "platformHeader": "Platform",
-          "rows": [
-            {
-              "app": "ESTINAD POS",
-              "role": "Cashier, back office, print routing hub",
-              "platform": "Windows / Linux"
-            },
-            {
-              "app": "ESTINAD Waiter",
-              "role": "Tableside ordering on tablets",
-              "platform": "Android"
-            },
-            {
-              "app": "ESTINAD KDS",
-              "role": "Kitchen ticket board",
-              "platform": "Android / Web"
-            }
-          ]
-        },
-        "capabilitiesEyebrow": "Capabilities",
-        "capabilitiesTitle": "Three apps, one connected service.",
-        "capabilitiesIntro": "Every piece is purpose-built for its station — and all three talk to the same local server on the POS machine. No cloud required during service.",
-        "capabilities": [
-          {
-            "title": "Table management",
-            "description": "Visual floor plan with table status — link orders to tables and track dine-in service across the room."
-          },
-          {
-            "title": "Full-service checkout",
-            "description": "Modifiers, split payments, tips, and hold/recall orders — built for complex restaurant tickets, not retail barcode flows."
-          },
-          {
-            "title": "Multi-destination print routing",
-            "description": "Route items to kitchen, bar, or cashier printers by product — the hub that feeds both paper tickets and the kitchen display."
-          },
-          {
-            "title": "Tableside ordering",
-            "description": "Waitstaff take orders at the table on Android tablets — items sync instantly to POS and kitchen."
-          },
-          {
-            "title": "Visual table map",
-            "description": "Color-coded table statuses — free, occupied, bill requested — so the floor team knows where to go next."
-          },
-          {
-            "title": "Auto POS discovery",
-            "description": "Tablets find the cashier terminal on the network via mDNS — connect in seconds, no manual IP setup."
-          },
-          {
-            "title": "Live kitchen tickets",
-            "description": "Orders appear on the kitchen screen in real time — replace paper chits with a digital board."
-          },
-          {
-            "title": "Bump, recall & urgency timers",
-            "description": "Mark tickets done, recall mistakes, and see green → yellow → red wait timers so nothing sits too long."
-          },
-          {
-            "title": "Station filtering & audio alerts",
-            "description": "Show only grill, bar, or cold-prep items and play a sound on every new order."
-          }
-        ],
-        "workflows": {
-          "eyebrow": "Service flow",
-          "title": "From table to kitchen, fully connected.",
-          "intro": "The order travels one way — table to kitchen to counter — without anyone walking back and forth.",
-          "groups": [
-            {
-              "title": "Order",
-              "steps": [
-                "Waiter opens the table on the tablet",
-                "Builds the order with modifiers and notes",
-                "One tap sends it to POS and kitchen",
-                "Tickets appear on KDS and configured printers"
-              ]
-            },
-            {
-              "title": "Serve",
-              "steps": [
-                "Kitchen sees tickets with urgency timers",
-                "Bump items as they leave the line",
-                "Floor sees status without leaving the table",
-                "Add or merge items mid-service"
-              ]
-            },
-            {
-              "title": "Close",
-              "steps": [
-                "Settle the bill by table or counter",
-                "Split payments across methods",
-                "Reconcile cash and card at shift end",
-                "Owner sees margin, not just revenue"
-              ]
-            }
-          ]
-        },
-        "integrationsEyebrow": "Integrations",
-        "integrationsTitle": "Works with the hardware already in your kitchen.",
-        "integrations": [
-          "ESC/POS thermal receipt printers",
-          "Kitchen ticket printers (multi-station)",
-          "Android tablets (waiter & KDS)",
-          "Cash drawers and order displays",
-          "Local PocketBase server on the POS machine"
-        ],
-        "ecosystemEyebrow": "Ecosystem fit",
-        "ecosystemTitle": "Where it fits in ESTINAD.",
-        "ecosystem": [
-          {
-            "t": "Built on ESTINAD POS",
-            "d": "The cashier and back-office hub is the same POS engine that powers retail and the printer-only restaurant line — configured for full-service."
-          },
-          {
-            "t": "Extended by companion apps",
-            "d": "ESTINAD Waiter and ESTINAD KDS join only this bundle. They share one menu, one ledger, and one local database with the POS."
-          },
-          {
-            "t": "Offline by design",
-            "d": "All three apps talk to local PocketBase on the POS machine. Internet loss does not stop service — sync resumes when connectivity returns."
-          }
-        ],
-        "techEyebrow": "Tech highlight",
-        "techTitle": "Real-time, even with no internet.",
-        "tech": "Orders flow over local PocketBase SSE on your network, so ticket updates are sub-second and service never depends on the cloud.",
-        "notIncluded": {
-          "title": "Not the right fit?",
-          "intro": "If you only need a cashier terminal with kitchen printers — no tablets, no kitchen screen — there is a leaner bundle.",
-          "items": [],
-          "ctaLabel": "See ESTINAD Restaurant — POS with Printers",
-          "ctaHref": "/products/restaurant-pos"
-        },
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Questions operators ask first.",
-        "faq": [
-          {
-            "q": "Do we need internet during service?",
-            "a": "No. All three apps connect to a local PocketBase instance on the POS machine. Service runs fully offline and syncs to the cloud when connectivity returns."
-          },
-          {
-            "q": "How do waiter tablets find the POS?",
-            "a": "The POS advertises itself on the local network via mDNS, so tablets discover it automatically — no manual IP entry on most networks."
-          },
-          {
-            "q": "Is the kitchen display production-ready?",
-            "a": "ESTINAD KDS is in beta. It ships in the bundle today and is already running live tickets; we continue to harden it alongside restaurant partners."
-          }
-        ],
-        "ctaTitle": "Run your restaurant on the full ecosystem.",
-        "ctaPrimary": "Request a demo →",
-        "ctaSecondary": "See restaurant pricing",
-        "secondaryHref": "/products/restaurant/pricing"
-      },
-      "restaurant-pos": {
-        "glyph": "RP",
-        "name": "ESTINAD Restaurant — POS with Printers",
-        "short": "Restaurant POS",
-        "category": "Restaurant product line",
-        "status": "shipped",
-        "oneLiner": "One cashier terminal routing orders to thermal printers — no waiter tablets, no kitchen screen. Lower hardware cost, same offline-first engine.",
-        "positioning": "A streamlined restaurant setup for cafés, quick-service spots, and kitchens that want a single cashier terminal routing orders to thermal printers. Built for counter service and small restaurants that rely on paper tickets — without the hardware footprint of tablets and kitchen screens.",
-        "bundle": {
-          "title": "What's in the bundle",
-          "appHeader": "App",
-          "roleHeader": "Role",
-          "platformHeader": "Platform",
-          "rows": [
-            {
-              "app": "ESTINAD POS",
-              "role": "Cashier, back office, kitchen print routing",
-              "platform": "Windows / Linux"
-            }
-          ]
-        },
-        "capabilitiesEyebrow": "Capabilities",
-        "capabilitiesTitle": "One terminal, tickets to every station.",
-        "capabilitiesIntro": "Everything you need to run a counter-service restaurant from a single PC — with the option to upgrade to the full ecosystem later.",
-        "capabilities": [
-          {
-            "title": "Fast restaurant checkout",
-            "description": "Full-screen POS with category navigation, modifiers, hold/recall, and split payments — tuned for counter and table service."
-          },
-          {
-            "title": "Kitchen & bar print routing",
-            "description": "Send each item to the right printer — grill, bar, cold prep, cashier — so the line gets paper tickets automatically."
-          },
-          {
-            "title": "Thermal receipt printing",
-            "description": "Print customer receipts and open the cash drawer on payment, with ESC/POS compatible hardware."
-          },
-          {
-            "title": "Table management (optional)",
-            "description": "Track dine-in tables and link orders when you need basic floor control without waiter tablets."
-          },
-          {
-            "title": "Menu with modifiers",
-            "description": "Build categories, products, and add-on modifiers — sizes, extras, and customizations per item."
-          },
-          {
-            "title": "Hold & recall orders",
-            "description": "Park a ticket during the rush and bring it back to the cart later — no re-entry."
-          },
-          {
-            "title": "Multi-method payments",
-            "description": "Cash, CIB, Edahabia, and split payments across methods with automatic change calculation."
-          },
-          {
-            "title": "Shift & cash control",
-            "description": "Open and close shifts with blind cash counts, X-reports, and Z-reports for daily reconciliation."
-          },
-          {
-            "title": "Inventory & low-stock alerts",
-            "description": "Track ingredient and product stock with adjustments and notifications when levels run low."
-          },
-          {
-            "title": "Customer loyalty",
-            "description": "Points program with earn and redeem at checkout — repeat business without a separate portal."
-          },
-          {
-            "title": "PIN login, roles & manager override",
-            "description": "Secure staff access with granular permissions and approval for voids and sensitive actions."
-          },
-          {
-            "title": "Offline-first with cloud sync",
-            "description": "The local database keeps the register running without internet; sync and backup when connectivity returns."
-          }
-        ],
-        "workflows": {
-          "eyebrow": "Service flow",
-          "title": "Ring, route, reconcile — from one terminal.",
-          "intro": "The cashier is the hub. Every order is routed to the right printer the moment it's rung.",
-          "groups": [
-            {
-              "title": "Ring",
-              "steps": [
-                "Open the POS terminal and build the order",
-                "Apply modifiers, combos, and notes",
-                "Hold or recall tickets during the rush",
-                "Send items to the right kitchen printer"
-              ]
-            },
-            {
-              "title": "Pay",
-              "steps": [
-                "Take cash, CIB, Edahabia, or split tender",
-                "Print the receipt and open the drawer",
-                "Apply loyalty points at checkout",
-                "Close the ticket to the ledger"
-              ]
-            },
-            {
-              "title": "Reconcile",
-              "steps": [
-                "Close the shift and count the drawer",
-                "Run X and Z reports for the day",
-                "Variance flagged for review",
-                "Sales and payment breakdowns ready"
-              ]
-            }
-          ]
-        },
-        "integrationsEyebrow": "Integrations",
-        "integrationsTitle": "Connects to the hardware you already use.",
-        "integrations": [
-          "ESC/POS thermal receipt printers",
-          "Multi-station kitchen ticket printers",
-          "Barcode scanners and cash drawers",
-          "Card terminals (CIB, Edahabia, local acquirers)"
-        ],
-        "ecosystemEyebrow": "Ecosystem fit",
-        "ecosystemTitle": "Where it fits in ESTINAD.",
-        "ecosystem": [
-          {
-            "t": "Same POS engine",
-            "d": "Runs on the same ESTINAD POS app as the full ecosystem — just without the waiter and KDS devices on the network."
-          },
-          {
-            "t": "Upgrade-ready",
-            "d": "Add Waiter tablets and a KDS screen later by switching to the Full Ecosystem bundle. Same POS app, additional devices — no re-platforming."
-          },
-          {
-            "t": "Offline by design",
-            "d": "Print routing runs from a single Windows or Linux terminal, so the kitchen keeps getting tickets even when the internet drops."
-          }
-        ],
-        "techEyebrow": "Tech highlight",
-        "techTitle": "One terminal, every station.",
-        "tech": "Print routing sends orders to multiple ESC/POS printers from a single Windows or Linux terminal — no separate kitchen software required.",
-        "notIncluded": {
-          "title": "Want the full floor-to-kitchen flow?",
-          "intro": "Upgrade to the Full Ecosystem bundle to add tableside waiter tablets and a live kitchen display.",
-          "items": [],
-          "ctaLabel": "See ESTINAD Restaurant — Full Ecosystem",
-          "ctaHref": "/products/restaurant"
-        },
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Questions operators ask first.",
-        "faq": [
-          {
-            "q": "Can I upgrade to the full ecosystem later?",
-            "a": "Yes. Waiter and KDS are feature-flagged per business type, not separate codebases. Add tablets and a kitchen screen and switch to the Full Ecosystem bundle — same POS app."
-          },
-          {
-            "q": "Do I need a separate kitchen computer?",
-            "a": "No. Print routing drives all kitchen and bar printers from the single cashier terminal on Windows or Linux."
-          },
-          {
-            "q": "Does checkout keep working offline?",
-            "a": "Yes. The local database keeps the register live during outages, and sync plus backup resume when connectivity returns."
-          }
-        ],
-        "ctaTitle": "Run your counter service on ESTINAD.",
-        "ctaPrimary": "Request a demo →",
-        "ctaSecondary": "See restaurant pricing",
-        "secondaryHref": "/products/restaurant/pricing"
-      },
-      "pos": {
-        "glyph": "PS",
-        "name": "ESTINAD POS",
-        "short": "POS",
-        "category": "Platform app",
-        "status": "shipped",
-        "oneLiner": "The shared cashier and back-office engine behind every ESTINAD checkout — one codebase that powers retail and restaurant.",
-        "positioning": "ESTINAD POS is the technical engine of the ecosystem: a single Flutter codebase that powers multiple product lines, configured at setup time via business type. Retail hides tables, KDS, and waiter modules; restaurant enables kitchen routing and optionally the ecosystem apps. One app, many verticals — no forking.",
-        "bundle": {
-          "title": "What's in the bundle",
-          "appHeader": "App",
-          "roleHeader": "Role",
-          "platformHeader": "Platform",
-          "rows": []
-        },
-        "capabilitiesEyebrow": "Platform capabilities",
-        "capabilitiesTitle": "Everything every product line inherits.",
-        "capabilitiesIntro": "These capabilities ship in the app for every product line — some gated by business type so each vertical sees only what it needs.",
-        "capabilities": [
-          {
-            "title": "Business dashboard",
-            "description": "Today's sales, order counts, and shift status at a glance — the first screen on every terminal."
-          },
-          {
-            "title": "Alerts inbox",
-            "description": "A dedicated inbox surfaces low-stock, sync, and operational alerts so nothing slips past the team."
-          },
-          {
-            "title": "Sales reports & analytics",
-            "description": "Sales, top products, and payment breakdowns by branch and period — the back-office reporting backbone."
-          },
-          {
-            "title": "Catalog management",
-            "description": "Categories, products, and variants with photos, SKUs, barcodes, and pricing across one consistent model."
-          },
-          {
-            "title": "Bulk product import",
-            "description": "Load entire product catalogs from CSV in one streaming job — ideal for new store openings and seasonal drops."
-          },
-          {
-            "title": "Inventory tracking",
-            "description": "Stock levels, adjustments, and low-stock alerts across products and variants, synchronized when connectivity is available."
-          },
-          {
-            "title": "Customer profiles & loyalty",
-            "description": "A shopper database with contact details, purchase history, and a points program to drive repeat visits."
-          },
-          {
-            "title": "Checkout terminal",
-            "description": "A fast, keyboard-friendly counter built for high-volume barcode and table service alike."
-          },
-          {
-            "title": "Shift & cash control",
-            "description": "Open and close shifts with cash counts, X-reports, and Z-reports for end-of-day reconciliation."
-          },
-          {
-            "title": "PIN login, roles & permissions",
-            "description": "Staff sign in with PIN; granular permissions control who can void, discount, or adjust stock."
-          },
-          {
-            "title": "Cloud sync & backup",
-            "description": "Offline-first local database with cloud sync and scheduled backups — the register keeps selling when internet drops."
-          },
-          {
-            "title": "Command palette (Ctrl+K)",
-            "description": "Find products, customers, orders, and settings in milliseconds — built for fast counter work."
-          },
-          {
-            "title": "AI assistant (Planned)",
-            "description": "An in-app assistant for operational questions is planned."
-          }
-        ],
-        "workflows": {
-          "eyebrow": "",
-          "title": "",
-          "intro": "",
-          "groups": []
-        },
-        "integrationsEyebrow": "Integrations",
-        "integrationsTitle": "Hardware and channels it connects to.",
-        "integrations": [
-          "ESC/POS thermal and label printers",
-          "Barcode scanners and cash drawers",
-          "Card terminals (CIB, Edahabia, local acquirers)",
-          "PocketBase (local) and Supabase (cloud)",
-          "Local receipt and kitchen printers"
-        ],
-        "ecosystemEyebrow": "Ecosystem fit",
-        "ecosystemTitle": "The engine every product runs on.",
-        "ecosystem": [
-          {
-            "t": "Powers the product lines",
-            "d": "ESTINAD Retail and both Restaurant lines are this same app, configured by business type at provisioning time."
-          },
-          {
-            "t": "Hosts the companion apps",
-            "d": "On restaurant networks, the POS is the hub that Waiter tablets and KDS screens discover and sync against."
-          },
-          {
-            "t": "Builds on shared packages",
-            "d": "ESTINAD Core, UI, Native, and Importer all live inside this app — so every vertical inherits the same foundation."
-          }
-        ],
-        "techEyebrow": "Tech highlight",
-        "techTitle": "One codebase, many verticals.",
-        "tech": "BusinessTypeFeatures toggles 40+ feature flags so one app serves retail counters and full-service restaurants without forking the repository.",
-        "notIncluded": {
-          "title": "",
-          "intro": "",
-          "items": [],
-          "ctaLabel": "",
-          "ctaHref": ""
-        },
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Questions technical buyers ask first.",
-        "faq": [
-          {
-            "q": "Is ESTINAD POS a separate product from Retail and Restaurant?",
-            "a": "It is the shared app underneath them. You do not buy 'POS' separately — you buy a product line, and this engine powers it."
-          },
-          {
-            "q": "Can one installation switch verticals?",
-            "a": "Features are selected by business type at provisioning. Changing verticals is a configuration decision, not a reinstallation."
-          },
-          {
-            "q": "Does it work offline?",
-            "a": "Yes. The local PocketBase database is the source of truth during service; cloud sync is the backup and multi-site bridge, not a hard dependency."
-          }
-        ],
-        "ctaTitle": "See what the engine can do for your operation.",
-        "ctaPrimary": "Request a demo →",
-        "ctaSecondary": "Explore the platform",
-        "secondaryHref": "/platform"
-      },
-      "waiter": {
-        "glyph": "WT",
-        "name": "ESTINAD Waiter",
-        "short": "Waiter",
-        "category": "Companion app",
-        "status": "shipped",
-        "oneLiner": "The tableside ordering app for Android tablets — part of the ESTINAD Restaurant Full Ecosystem only.",
-        "positioning": "ESTINAD Waiter puts the menu in the waiter's hands. Built for Android tablets and built for the floor, it lets staff browse the menu, build orders at the table, and send them straight to the kitchen and POS — with zero manual server setup on most networks. Available only inside the Full Ecosystem bundle.",
-        "bundle": {
-          "title": "What's in the bundle",
-          "appHeader": "App",
-          "roleHeader": "Role",
-          "platformHeader": "Platform",
-          "rows": []
-        },
-        "capabilitiesEyebrow": "Capabilities",
-        "capabilitiesTitle": "Built for the floor, not the counter.",
-        "capabilitiesIntro": "Every feature is tuned for tableside work during a busy shift — fast, touch-first, and always in sync with the POS.",
-        "capabilities": [
-          {
-            "title": "Automatic POS discovery",
-            "description": "The app finds your ESTINAD POS on the local network via mDNS — connect in seconds without typing IP addresses."
-          },
-          {
-            "title": "Manual server connection",
-            "description": "If auto-discovery doesn't find a match, staff can enter the POS server address manually as a fallback."
-          },
-          {
-            "title": "PIN staff login",
-            "description": "Waiters sign in with the same PIN credentials as the POS for quick, secure handoffs between shifts."
-          },
-          {
-            "title": "Session auto-lock",
-            "description": "After inactivity, the tablet locks and requires PIN re-entry — protecting open tables when a waiter steps away."
-          },
-          {
-            "title": "Visual table map",
-            "description": "See every table on a color-coded floor plan — free, occupied, or bill requested — so staff know where to go next."
-          },
-          {
-            "title": "Zone filtering",
-            "description": "Filter the table view by dining zone — terrace, main hall, VIP — to focus on one section during busy periods."
-          },
-          {
-            "title": "Open & manage tables",
-            "description": "Tap a free table to open it, or tap an occupied table to view the current check and add items."
-          },
-          {
-            "title": "Menu browsing & ordering",
-            "description": "Browse categories and products with variant and modifier selection — the same menu as the POS, optimized for touch."
-          },
-          {
-            "title": "Tableside cart",
-            "description": "Build orders locally on the tablet with quantity controls, notes, and a running total before sending to the kitchen."
-          },
-          {
-            "title": "Send to kitchen",
-            "description": "One tap fires the order to the POS and kitchen — items appear on KDS and print routes without walking back."
-          },
-          {
-            "title": "Connection status banner",
-            "description": "A clear indicator shows when the tablet has lost contact with the POS, and sending is blocked until reconnected."
-          }
-        ],
-        "workflows": {
-          "eyebrow": "Floor flow",
-          "title": "From table to kitchen in one tap.",
-          "intro": "The waiter never leaves the table — the order travels to the kitchen and counter on its own.",
-          "groups": [
-            {
-              "title": "Connect",
-              "steps": [
-                "Tablet discovers the POS over mDNS",
-                "Waiter signs in with PIN",
-                "Floor plan loads with live table status",
-                "Pick a zone or table to start"
-              ]
-            },
-            {
-              "title": "Order",
-              "steps": [
-                "Open the table and browse the menu",
-                "Add items with variants and modifiers",
-                "Review the cart and running total",
-                "Add notes for the kitchen"
-              ]
-            },
-            {
-              "title": "Send",
-              "steps": [
-                "One tap sends the order to POS and KDS",
-                "Tickets print to the right stations",
-                "Table status updates to occupied",
-                "Add more items mid-service anytime"
-              ]
-            }
-          ]
-        },
-        "integrationsEyebrow": "Integrations",
-        "integrationsTitle": "Plays with the rest of the ecosystem.",
-        "integrations": [
-          "ESTINAD POS (local server)",
-          "ESTINAD KDS (kitchen tickets)",
-          "Android tablets",
-          "Local PocketBase on the POS machine"
-        ],
-        "ecosystemEyebrow": "Ecosystem fit",
-        "ecosystemTitle": "Part of the Full Ecosystem only.",
-        "ecosystem": [
-          {
-            "t": "Restaurant ecosystem only",
-            "d": "ESTINAD Waiter is not included in ESTINAD Retail or the Restaurant POS-with-Printers bundle. It joins only the Full Ecosystem."
-          },
-          {
-            "t": "Shares the POS menu",
-            "d": "The waiter sees the same menu, modifiers, and pricing as the cashier — one catalog, maintained once."
-          },
-          {
-            "t": "Real-time with the floor",
-            "d": "Table status updates via PocketBase subscriptions keep the floor map in sync with the POS as orders change."
-          }
-        ],
-        "techEyebrow": "Tech highlight",
-        "techTitle": "Real-time floor, no server config.",
-        "tech": "Real-time table status updates via PocketBase subscriptions keep the floor map in sync with the POS as orders change.",
-        "notIncluded": {
-          "title": "",
-          "intro": "",
-          "items": [],
-          "ctaLabel": "",
-          "ctaHref": ""
-        },
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Questions operators ask first.",
-        "faq": [
-          {
-            "q": "Can I use ESTINAD Waiter with ESTINAD Retail?",
-            "a": "No. Waiter is part of the Restaurant Full Ecosystem only — retail business types disable the waiter module entirely."
-          },
-          {
-            "q": "What if auto-discovery doesn't find the POS?",
-            "a": "Staff can fall back to entering the POS server address manually from the discovery screen."
-          },
-          {
-            "q": "What happens when the tablet loses the connection?",
-            "a": "A banner shows the disconnected state and sending is blocked until the link to the POS returns, so no order is silently lost."
-          }
-        ],
-        "ctaTitle": "Put tableside ordering on your floor.",
-        "ctaPrimary": "Request a demo →",
-        "ctaSecondary": "Explore the platform",
-        "secondaryHref": "/platform"
-      },
-      "kds": {
-        "glyph": "KD",
-        "name": "ESTINAD KDS",
-        "short": "KDS",
-        "category": "Companion app",
-        "status": "beta",
-        "oneLiner": "The kitchen display system — a live digital board that replaces paper tickets. Part of the Full Ecosystem only.",
-        "positioning": "ESTINAD KDS turns the kitchen line into a live board. New orders appear the moment waiters and cashiers submit them, with urgency timers, station filtering, and audio alerts so nothing sits too long. Runs on Android tablets, TVs, or wall-mounted screens — part of the ESTINAD Restaurant Full Ecosystem, and currently in beta.",
-        "bundle": {
-          "title": "What's in the bundle",
-          "appHeader": "App",
-          "roleHeader": "Role",
-          "platformHeader": "Platform",
-          "rows": []
-        },
-        "capabilitiesEyebrow": "Capabilities",
-        "capabilitiesTitle": "Every order visible, nothing forgotten.",
-        "capabilitiesIntro": "The kitchen sees a clean, prioritized board instead of a pile of paper chits — and stays in sync with the POS in real time.",
-        "capabilities": [
-          {
-            "title": "Live order tickets",
-            "description": "New order lines appear on screen in real time as waiters and cashiers submit them — no printer delay or lost chits."
-          },
-          {
-            "title": "Bump to complete",
-            "description": "Tap to mark a ticket done and clear it from the active queue — a clean view of what's still cooking."
-          },
-          {
-            "title": "Recall bumped orders",
-            "description": "Bumped too soon? Open recall mode to bring recently completed tickets back onto the board."
-          },
-          {
-            "title": "Color-coded urgency timers",
-            "description": "Each ticket shows elapsed time with green → yellow → red indicators so the line knows what's been waiting longest."
-          },
-          {
-            "title": "Audio alerts",
-            "description": "Play a sound when a new order arrives so staff hear incoming tickets even when not looking at the screen."
-          },
-          {
-            "title": "Station filtering",
-            "description": "Show only tickets for your station — grill, bar, cold prep — based on print routing destinations from the POS."
-          },
-          {
-            "title": "Always-on display",
-            "description": "The screen stays awake in immersive mode during service so tickets are always visible on the line."
-          },
-          {
-            "title": "Auto-reconnect",
-            "description": "If the link to the POS server drops, the KDS reconnects automatically with visible status — no manual restart."
-          },
-          {
-            "title": "Server & display settings",
-            "description": "Configure the PocketBase server URL, station filters, audio, and language from an in-app settings screen."
-          }
-        ],
-        "workflows": {
-          "eyebrow": "Kitchen flow",
-          "title": "See it, cook it, bump it.",
-          "intro": "The board does the remembering — the line just cooks in order and bumps when a ticket is done.",
-          "groups": [
-            {
-              "title": "Receive",
-              "steps": [
-                "New ticket appears on the board instantly",
-                "Audio alert sounds for incoming orders",
-                "Urgency timer starts counting",
-                "Station filter shows only your items"
-              ]
-            },
-            {
-              "title": "Cook",
-              "steps": [
-                "Tickets ordered by wait time and status",
-                "Color shifts green → yellow → red",
-                "Recall a ticket if bumped by mistake",
-                "Stay focused on your station"
-              ]
-            },
-            {
-              "title": "Bump",
-              "steps": [
-                "Tap to mark a ticket complete",
-                "Ticket clears from the active queue",
-                "Floor and POS see the update",
-                "Clean view of what's still cooking"
-              ]
-            }
-          ]
-        },
-        "integrationsEyebrow": "Integrations",
-        "integrationsTitle": "Plays with the rest of the ecosystem.",
-        "integrations": [
-          "ESTINAD POS (print routing destinations)",
-          "ESTINAD Waiter (order source)",
-          "Android tablets, TVs, and wall screens",
-          "Local PocketBase on the POS machine"
-        ],
-        "ecosystemEyebrow": "Ecosystem fit",
-        "ecosystemTitle": "Part of the Full Ecosystem only.",
-        "ecosystem": [
-          {
-            "t": "Restaurant ecosystem only",
-            "d": "KDS is not included in ESTINAD Retail or the Restaurant POS-with-Printers bundle — those use thermal printers instead."
-          },
-          {
-            "t": "Reads POS print routing",
-            "d": "Station filters follow the print routing destinations configured on the POS, so grill, bar, and cold prep each see their items."
-          },
-          {
-            "t": "Currently in beta",
-            "d": "ESTINAD KDS is in beta and already running live tickets. It ships in the Full Ecosystem bundle today and is being hardened with restaurant partners."
-          }
-        ],
-        "techEyebrow": "Tech highlight",
-        "techTitle": "Sub-second tickets on the local network.",
-        "tech": "Dual SSE subscriptions to orders and order lines with local order caching deliver sub-second ticket updates on the local network.",
-        "notIncluded": {
-          "title": "",
-          "intro": "",
-          "items": [],
-          "ctaLabel": "",
-          "ctaHref": ""
-        },
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Questions operators ask first.",
-        "faq": [
-          {
-            "q": "Is ESTINAD KDS production-ready?",
-            "a": "It is in beta. Live ticket display, bump/recall, urgency timers, and station filtering are implemented and running; we continue to harden it with restaurant partners."
-          },
-          {
-            "q": "Can I use paper tickets and KDS together?",
-            "a": "Yes. The POS routes items to both printers and the KDS, so kitchens can run a digital board alongside existing paper chits during the transition."
-          },
-          {
-            "q": "What hardware does KDS run on?",
-            "a": "Any Android tablet, TV-backed screen, or wall-mounted display that can reach the POS server on the local network."
-          }
-        ],
-        "ctaTitle": "Bring a live board to your kitchen.",
-        "ctaPrimary": "Request a demo →",
-        "ctaSecondary": "Explore the platform",
-        "secondaryHref": "/platform"
-      },
-      "core": {
-        "glyph": "CR",
-        "name": "ESTINAD Core",
-        "short": "Core",
-        "category": "Shared package",
-        "status": "shipped",
-        "oneLiner": "The shared foundation library for the ecosystem — one brain powering every ESTINAD app.",
-        "positioning": "ESTINAD Core is the shared foundation every POS, waiter, and kitchen app runs on: the same business models, data access, and sync engine. Orders, inventory, and customers stay consistent across devices because they all speak the same language underneath.",
-        "bundle": {
-          "title": "What's in the bundle",
-          "appHeader": "App",
-          "roleHeader": "Role",
-          "platformHeader": "Platform",
-          "rows": []
-        },
-        "capabilitiesEyebrow": "Capabilities",
-        "capabilitiesTitle": "The shared brain of the ecosystem.",
-        "capabilitiesIntro": "Core is where the platform's promises — one ledger, one identity, one sync engine — actually live as code.",
-        "capabilities": [
-          {
-            "title": "Unified business models",
-            "description": "Orders, products, customers, payments, shifts, tables, and loyalty share one schema — data means the same thing everywhere."
-          },
-          {
-            "title": "Repository layer",
-            "description": "Ready-made data access for orders, inventory, customers, payments, shifts, and tables — apps focus on UI, not database plumbing."
-          },
-          {
-            "title": "Offline-first sync engine",
-            "description": "Bidirectional sync between local PocketBase and Supabase with queue processing, conflict handling, and checkpoint recovery."
-          },
-          {
-            "title": "Network auto-discovery",
-            "description": "mDNS/Bonjour service discovery lets companion devices find the POS on the LAN without manual configuration."
-          },
-          {
-            "title": "Multi-tenant provisioning",
-            "description": "License-based device onboarding, hardware fingerprinting, and per-tenant configuration for isolated hybrid deployments — dedicated local servers and cloud workspaces, not a shared operational database."
-          },
-          {
-            "title": "Auto-update delivery",
-            "description": "Check for, download, and apply app updates with version management — keeping terminals on the latest release safely."
-          },
-          {
-            "title": "Print routing engine",
-            "description": "Route receipts and kitchen tickets to the right printer or station by product configuration — shared by POS and KDS."
-          },
-          {
-            "title": "Role-based permissions",
-            "description": "Granular permission definitions power consistent access control across cashier, manager, and admin workflows."
-          },
-          {
-            "title": "AI business context (Planned)",
-            "description": "Structured context for a planned in-app AI capability."
-          },
-          {
-            "title": "Product import schemas",
-            "description": "Declarative CSV import schemas and PocketBase/Supabase sinks wire bulk catalog loading into POS workflows."
-          },
-          {
-            "title": "Operational error logging",
-            "description": "Capture and persist application errors to the local database for support and diagnostics without losing crash context."
-          }
-        ],
-        "workflows": {
-          "eyebrow": "",
-          "title": "",
-          "intro": "",
-          "groups": []
-        },
-        "integrationsEyebrow": "Integrations",
-        "integrationsTitle": "The data layer it connects.",
-        "integrations": [
-          "PocketBase (local source of truth)",
-          "Supabase (cloud sync & multi-site)",
-          "mDNS / Bonjour (LAN discovery)",
-          "ESC/POS print routing"
-        ],
-        "ecosystemEyebrow": "Ecosystem fit",
-        "ecosystemTitle": "The foundation every app inherits.",
-        "ecosystem": [
-          {
-            "t": "Inside every app",
-            "d": "ESTINAD POS, Waiter, KDS, and Clinic all link Core — so they share models, sync, and permissions by construction, not by convention."
-          },
-          {
-            "t": "Keeps data consistent",
-            "d": "Because one schema spans the ecosystem, a customer or payment means the same thing on the counter, the floor, and the kitchen screen."
-          },
-          {
-            "t": "Designed offline-first",
-            "d": "Local PocketBase is the source of truth during service; cloud sync is the backup and multi-site bridge, not a hard dependency."
-          }
-        ],
-        "techEyebrow": "Tech highlight",
-        "techTitle": "One ledger, by construction.",
-        "tech": "Designed offline-first: local PocketBase is the source of truth during service; cloud sync is the backup and multi-site bridge, not a hard dependency.",
-        "notIncluded": {
-          "title": "",
-          "intro": "",
-          "items": [],
-          "ctaLabel": "",
-          "ctaHref": ""
-        },
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Questions technical buyers ask first.",
-        "faq": [
-          {
-            "q": "Is ESTINAD Core a product I buy?",
-            "a": "No. Core is a shared package inside the platform. You buy a product line, and every product inherits Core's models, sync, and permissions."
-          },
-          {
-            "q": "How does sync handle unreliable internet?",
-            "a": "The sync engine queues changes locally, handles conflicts, and uses checkpoint recovery so outages never become lost transactions."
-          },
-          {
-            "q": "Does Core enforce access control?",
-            "a": "Yes. Permission and role definitions in Core power consistent access control across every app that links it."
-          }
-        ],
-        "ctaTitle": "See the foundation under every product.",
-        "ctaPrimary": "Request a demo →",
-        "ctaSecondary": "Explore the platform",
-        "secondaryHref": "/platform"
-      },
-      "ui": {
-        "glyph": "UI",
-        "name": "ESTINAD UI",
-        "short": "UI",
-        "category": "Shared package",
-        "status": "shipped",
-        "oneLiner": "The ESTINAD design system — a Linear-style component library that gives every app a consistent, dense, keyboard-friendly feel.",
-        "positioning": "ESTINAD UI is the design system behind every app in the ecosystem: a Linear-style component library built for long shifts at the register and the back office. Dark and light themes, an application shell, and information-dense components keep interfaces fast and consistent across POS, waiter, and clinic apps.",
-        "bundle": {
-          "title": "What's in the bundle",
-          "appHeader": "App",
-          "roleHeader": "Role",
-          "platformHeader": "Platform",
-          "rows": []
-        },
-        "capabilitiesEyebrow": "Capabilities",
-        "capabilitiesTitle": "Professional interfaces that stay out of the way.",
-        "capabilitiesIntro": "Opinionated components for the screens that matter during a shift — dashboards, lists, forms, and high-volume back-office tables.",
-        "capabilities": [
-          {
-            "title": "Dark & light themes",
-            "description": "Production-ready light and dark themes with a zinc palette, Inter typography, and consistent spacing — switch modes without redesigning screens."
-          },
-          {
-            "title": "Application shell",
-            "description": "Sidebar navigation, top bar, tabbed content area, and collapsible layout — the standard frame for desktop ESTINAD apps."
-          },
-          {
-            "title": "Buttons & inputs",
-            "description": "Touch- and keyboard-optimized buttons, icon buttons, text fields, and search inputs styled for fast data entry during service."
-          },
-          {
-            "title": "Cards & surfaces",
-            "description": "Compact cards and surface containers for dashboards, settings panels, and detail views without heavy Material elevation."
-          },
-          {
-            "title": "Data tables & grids",
-            "description": "Sortable tables and data grids for product lists, customer records, shift history, and other high-volume back-office screens."
-          },
-          {
-            "title": "Filter bar",
-            "description": "Composable filter chips, dropdowns, and search for list pages — the pattern used across inventory, customers, and reports."
-          },
-          {
-            "title": "Modal & sheet patterns",
-            "description": "Dialogs and bottom sheets for confirmations, quick edits, and mobile-friendly actions without breaking layout flow."
-          },
-          {
-            "title": "List page states",
-            "description": "Built-in empty, loading, and error states so every list screen handles edge cases consistently."
-          },
-          {
-            "title": "Unsaved-changes save bar",
-            "description": "A sticky save/cancel bar for edit forms — staff always know when changes haven't been committed."
-          },
-          {
-            "title": "Command palette building blocks",
-            "description": "Searchable command items and palette infrastructure powering Ctrl+K navigation in ESTINAD POS."
-          },
-          {
-            "title": "Multi-step wizards",
-            "description": "Wizard module scaffolding for guided setup flows like product import."
-          }
-        ],
-        "workflows": {
-          "eyebrow": "",
-          "title": "",
-          "intro": "",
-          "groups": []
-        },
-        "integrationsEyebrow": "Integrations",
-        "integrationsTitle": "Where it ships.",
-        "integrations": [
-          "ESTINAD POS (full shell & components)",
-          "ESTINAD Waiter (touch-first screens)",
-          "ESTINAD KDS (immersive board)",
-          "Flutter (the platform it is built on)"
-        ],
-        "ecosystemEyebrow": "Ecosystem fit",
-        "ecosystemTitle": "One look and feel across every app.",
-        "ecosystem": [
-          {
-            "t": "Shared by every app",
-            "d": "POS, Waiter, KDS, and Clinic all build on ESTINAD UI — so staff moving between devices recognize the same patterns everywhere."
-          },
-          {
-            "t": "Tuned for shifts",
-            "d": "Density, keyboard shortcuts, and restrained motion are designed for hours of fast data entry, not occasional browsing."
-          },
-          {
-            "t": "Anti-pattern by policy",
-            "d": "No hamburger menus and no heavy shadows keep interfaces fast and information-dense — closer to Linear or Raycast than typical Material apps."
-          }
-        ],
-        "techEyebrow": "Tech highlight",
-        "techTitle": "Dense by design, fast by default.",
-        "tech": "Opinionated anti-patterns — no hamburger menus, no heavy shadows — keep interfaces fast and information-dense, closer to Linear or Raycast than typical Material apps.",
-        "notIncluded": {
-          "title": "",
-          "intro": "",
-          "items": [],
-          "ctaLabel": "",
-          "ctaHref": ""
-        },
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Questions technical buyers ask first.",
-        "faq": [
-          {
-            "q": "Is ESTINAD UI a separate purchase?",
-            "a": "No. It is the shared design system inside the platform. Every product inherits its components and themes."
-          },
-          {
-            "q": "Does it support light and dark mode?",
-            "a": "Yes — both ship production-ready with a consistent zinc palette and Inter typography, and screens switch modes without redesign."
-          },
-          {
-            "q": "Is it optimized for touch or keyboard?",
-            "a": "Both. Components are tuned for touch at the counter and keyboard work in the back office, with Ctrl+K command palette infrastructure built in."
-          }
-        ],
-        "ctaTitle": "See the interface language of the platform.",
-        "ctaPrimary": "Request a demo →",
-        "ctaSecondary": "Explore the platform",
-        "secondaryHref": "/platform"
-      },
-      "native": {
-        "glyph": "NV",
-        "name": "ESTINAD Native",
-        "short": "Native",
-        "category": "Shared package",
-        "status": "shipped",
-        "oneLiner": "A native FFI layer that accelerates critical Windows operations for ESTINAD POS — faster logins, tighter security.",
-        "positioning": "ESTINAD Native is a native FFI library that accelerates the operations that matter most on a Windows terminal: device identity, local database lifecycle, and secure file handling. End users experience faster logins and more reliable local operation; developers get a drop-in performance layer.",
-        "bundle": {
-          "title": "What's in the bundle",
-          "appHeader": "App",
-          "roleHeader": "Role",
-          "platformHeader": "Platform",
-          "rows": []
-        },
-        "capabilitiesEyebrow": "Capabilities",
-        "capabilitiesTitle": "The performance layer under the POS.",
-        "capabilitiesIntro": "Native code handles the few operations where the speed and security gap with shell-based approaches really matters.",
-        "capabilities": [
-          {
-            "title": "Instant device fingerprinting",
-            "description": "Identify and bind each terminal to its license in milliseconds instead of seconds — speeding up provisioning and preventing unauthorized copies."
-          },
-          {
-            "title": "Reliable local database startup",
-            "description": "Start and stop the embedded PocketBase server with Windows Job Objects so the database never orphan-runs after the POS closes."
-          },
-          {
-            "title": "Secure data directories",
-            "description": "Create local data folders with user-only access so sensitive business data isn't exposed to other accounts on the machine."
-          },
-          {
-            "title": "Verified binary copies",
-            "description": "Copy executables with Authenticode signature verification before launch — reducing risk from tampered local files."
-          },
-          {
-            "title": "Atomic configuration writes",
-            "description": "Save config and state files atomically so a crash mid-write never corrupts your database or settings."
-          },
-          {
-            "title": "High-speed CSV parsing",
-            "description": "Native CSV tokenization and row fingerprinting accelerate bulk product imports on large catalogs."
-          }
-        ],
-        "workflows": {
-          "eyebrow": "",
-          "title": "",
-          "intro": "",
-          "groups": []
-        },
-        "integrationsEyebrow": "Integrations",
-        "integrationsTitle": "Where it plugs in.",
-        "integrations": [
-          "ESTINAD POS (Windows terminals)",
-          "PocketBase (local database lifecycle)",
-          "ESTINAD Importer (native CSV parsing)",
-          "Windows FFI / native DLL"
-        ],
-        "ecosystemEyebrow": "Ecosystem fit",
-        "ecosystemTitle": "The speed and security layer for Windows.",
-        "ecosystem": [
-          {
-            "t": "Inside ESTINAD POS",
-            "d": "Native accelerates fingerprinting, database lifecycle, and file handling on Windows terminals — the hardware most Algerian counters run on."
-          },
-          {
-            "t": "Feeds the importer",
-            "d": "When the native DLL is present, ESTINAD Importer switches to the fast native CSV path; a pure-Dart fallback keeps imports working everywhere else."
-          },
-          {
-            "t": "Pure Dart fallback",
-            "d": "On platforms without the native DLL, the ecosystem falls back to pure Dart — features still work, just without the acceleration."
-          }
-        ],
-        "techEyebrow": "Tech highlight",
-        "techTitle": "License checks you don't feel.",
-        "tech": "Hardware fingerprinting runs about 100× faster than legacy shell-based approaches — roughly 5 ms versus 500 ms — making license checks imperceptible at login.",
-        "notIncluded": {
-          "title": "",
-          "intro": "",
-          "items": [],
-          "ctaLabel": "",
-          "ctaHref": ""
-        },
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Questions technical buyers ask first.",
-        "faq": [
-          {
-            "q": "Is ESTINAD Native required to run the POS?",
-            "a": "No. When the native DLL is unavailable, the platform falls back to pure Dart — features still work, without the acceleration."
-          },
-          {
-            "q": "Which platforms benefit most?",
-            "a": "Windows terminals see the biggest gains: faster fingerprinting at login, reliable PocketBase lifecycle, and secure local data directories."
-          },
-          {
-            "q": "Does it improve imports too?",
-            "a": "Yes. Native CSV tokenization accelerates bulk product imports on large catalogs when the DLL is present."
-          }
-        ],
-        "ctaTitle": "See the platform's performance layer.",
-        "ctaPrimary": "Request a demo →",
-        "ctaSecondary": "Explore the platform",
-        "secondaryHref": "/platform"
-      },
-      "importer": {
-        "glyph": "IM",
-        "name": "ESTINAD Importer",
-        "short": "Importer",
-        "category": "Shared package",
-        "status": "shipped",
-        "oneLiner": "A high-performance CSV import engine — load an entire product catalog in one streaming job, without freezing the register.",
-        "positioning": "ESTINAD Importer is the CSV import engine for the ecosystem. Restaurants and retailers migrating from spreadsheets or another POS can load entire product catalogs in one streaming job — with validation, deduplication, and live progress — while the register keeps running.",
-        "bundle": {
-          "title": "What's in the bundle",
-          "appHeader": "App",
-          "roleHeader": "Role",
-          "platformHeader": "Platform",
-          "rows": []
-        },
-        "capabilitiesEyebrow": "Capabilities",
-        "capabilitiesTitle": "Big catalogs, imported cleanly.",
-        "capabilitiesIntro": "Built for the real migration moment — thousands of SKUs from a spreadsheet or a legacy POS, loaded without bringing the counter to a halt.",
-        "capabilities": [
-          {
-            "title": "Streaming large files",
-            "description": "Read CSV files of any size in chunked passes so memory stays bounded even on million-row catalogs."
-          },
-          {
-            "title": "Schema-driven validation",
-            "description": "Declarative import schemas coerce types, validate fields, and deduplicate rows before anything hits your database."
-          },
-          {
-            "title": "Live import progress",
-            "description": "Every job exposes a progress stream with rows read, throughput, and completion status — visible in the POS import screen."
-          },
-          {
-            "title": "Cancellable imports",
-            "description": "Long-running jobs can be cancelled mid-stream without leaving the database in an inconsistent state."
-          },
-          {
-            "title": "PocketBase product sink",
-            "description": "Validated rows write directly into the local product catalog — already wired into ESTINAD POS product import."
-          },
-          {
-            "title": "Native-accelerated parsing",
-            "description": "When the native DLL is available, CSV parsing and hashing run on a fast native path; pure-Dart fallback keeps imports working everywhere."
-          },
-          {
-            "title": "Parallel validation (optional)",
-            "description": "Multi-isolate validation can be enabled for heavy schemas — off by default for typical POS imports where serial mode is faster."
-          }
-        ],
-        "workflows": {
-          "eyebrow": "Import flow",
-          "title": "From spreadsheet to live catalog in minutes.",
-          "intro": "A guided, streaming job — validate, deduplicate, write — with progress visible the whole way.",
-          "groups": [
-            {
-              "title": "Prepare",
-              "steps": [
-                "Export your catalog to CSV from a spreadsheet or legacy POS",
-                "Map columns to the ESTINAD product schema",
-                "Declarative schema coerces types and validates fields",
-                "Duplicate rows are flagged before import"
-              ]
-            },
-            {
-              "title": "Import",
-              "steps": [
-                "Streaming pass keeps memory bounded on large files",
-                "Progress stream shows rows read and throughput",
-                "Native parsing accelerates the job when available",
-                "Cancel mid-stream without corrupting data"
-              ]
-            },
-            {
-              "title": "Go live",
-              "steps": [
-                "Validated rows write to the local PocketBase catalog",
-                "Products appear immediately in the POS",
-                "Register keeps running throughout",
-                "Review any rejected rows after the job"
-              ]
-            }
-          ]
-        },
-        "integrationsEyebrow": "Integrations",
-        "integrationsTitle": "Where it plugs in.",
-        "integrations": [
-          "ESTINAD POS (product import screen)",
-          "PocketBase (local product catalog)",
-          "ESTINAD Native (fast CSV parsing)",
-          "CSV / spreadsheet sources"
-        ],
-        "ecosystemEyebrow": "Ecosystem fit",
-        "ecosystemTitle": "The migration engine for the platform.",
-        "ecosystem": [
-          {
-            "t": "Wired into the POS",
-            "d": "The product import screen in ESTINAD POS uses Importer directly — new stores and seasonal catalog drops are one job away."
-          },
-          {
-            "t": "Accelerated by Native",
-            "d": "When the native DLL is present, parsing and hashing take the fast native path; otherwise a pure-Dart fallback keeps imports working."
-          },
-          {
-            "t": "Built on Core schemas",
-            "d": "Declarative CSV import schemas and PocketBase/Supabase sinks come from ESTINAD Core, so import rules stay consistent across the ecosystem."
-          }
-        ],
-        "techEyebrow": "Tech highlight",
-        "techTitle": "Structured CSV catalog migration.",
-        "tech": "Benchmarked at roughly 390,000 rows per second in serial mode on dev hardware for typical 5-field product schemas — large catalog migrations complete in seconds, not hours.",
-        "notIncluded": {
-          "title": "On the roadmap",
-          "intro": "Two Importer capabilities are planned but not yet shipped.",
-          "items": [
-            "Supabase bulk sink (SupabaseBulkSink, Phase 4)",
-            "Guided ESTINAD Import Wizard UI in ESTINAD UI (Phase 3)"
-          ],
-          "ctaLabel": "",
-          "ctaHref": ""
-        },
-        "faqEyebrow": "FAQ",
-        "faqTitle": "Questions operators ask first.",
-        "faq": [
-          {
-            "q": "Will importing freeze my register?",
-            "a": "No. Importer streams in chunked passes with bounded memory, so the POS keeps serving while a large catalog loads."
-          },
-          {
-            "q": "Can I cancel a job partway through?",
-            "a": "Yes. Long-running jobs can be cancelled mid-stream without leaving the database in an inconsistent state."
-          },
-          {
-            "q": "How does it handle bad rows?",
-            "a": "A declarative schema validates types and deduplicates rows before anything is written, so fewer bad records need cleaning up later."
-          }
-        ],
-        "ctaTitle": "Move your catalog in one job.",
-        "ctaPrimary": "Request a demo →",
-        "ctaSecondary": "Explore the platform",
-        "secondaryHref": "/platform"
-      }
-    },
-    "roadmap": {
-      "ecosystem-admin": {
-        "name": "ESTINAD Ecosystem Admin",
-        "status": "archived",
-        "summary": "A Next.js web console for internal tenant operations on the ESTINAD hybrid platform — onboarding, license control, and audit visibility. Currently archived and treated as internal tooling, not a customer-facing product."
-      },
-      "loyalty-portal": {
-        "name": "ESTINAD Loyalty Portal",
-        "status": "planned",
-        "summary": "A planned mobile-first web portal where customers check loyalty points and transaction history from a QR code on their receipt. Specified in a PRD only — no application code exists yet. Loyalty earn and redeem already work inside ESTINAD POS."
-      }
-    }
-  },
   "pricing": {
-    "logicNote": "Pricing scales with branches, not seat counts. Every tier runs on the same platform — you never outgrow the foundation.",
-    "includedTitle": "What's included at every tier",
+    "logicNote": "One price per shop. Add counters as the shop grows; every option runs the same software.",
+    "includedTitle": "Included with every option",
     "included": [
       "The full ESTINAD platform underneath",
-      "Offline-tolerant sync and continuous backup",
+      "Scheduled local backups, checked before restore",
       "Role-based access and audit trail",
-      "Branch-level and consolidated reporting"
+      "Reports in the app, exported to CSV or PDF"
     ],
     "payingTitle": "What you're paying for",
     "paying": [
-      "A platform that stays up when it matters",
-      "Numbers that match across branches and products",
-      "A clear path to add branches and products",
-      "Enterprise control when growth demands it"
+      "Updates for your server and counters",
+      "Support by WhatsApp and phone, in French and Arabic",
+      "The cloud sales view while ESTINAD Central is in beta",
+      "Remote setup, or on-site in the Algiers area"
     ],
     "faqEyebrow": "Pricing FAQ",
     "faqTitle": "How ESTINAD pricing works.",
@@ -4769,7 +3481,7 @@ export const en = {
       "quoteCta": "Request a quote",
       "compareCta": "Compare",
       "compareCount": "Compare ({count})",
-      "kitsHeading": "Certified kits",
+      "kitsHeading": "Tested kits",
       "kitsIntro": "Curated ESTINAD configurations you can buy or quote.",
       "bundlesHeading": "Bundles",
       "bundlesIntro": "Packaged setups for a clearer path from hardware to software.",
@@ -4795,7 +3507,7 @@ export const en = {
       "bundles": {
         "all-kits": {
           "name": "All Kits",
-          "tagline": "Every standard certified kit in one package.",
+          "tagline": "Every standard tested kit in one package.",
           "body": "Retail Counter, Restaurant Counter, and Inventory kits — purchased together for a complete hardware baseline.",
           "badge": "Hardware package"
         },
@@ -5160,7 +3872,7 @@ export const en = {
         "shortName": "Multi-site Kit",
         "tagline": "One hardware standard, deployed consistently across every site.",
         "useCase": "Organizations standardizing hardware across several locations.",
-        "detailIntro": "A coordinated rollout approach for teams standardizing certified configurations across multiple sites.",
+        "detailIntro": "A coordinated rollout approach for teams standardizing tested configurations across multiple sites.",
         "operationalFit": "For multi-site operators who need one prepared hardware standard and coordinated installation.",
         "includes": [
           {
@@ -5207,7 +3919,7 @@ export const en = {
               },
               {
                 "label": "Prepared kits",
-                "value": "Certified configurations repeated across locations"
+                "value": "Tested configurations repeated across locations"
               }
             ]
           },
@@ -5230,7 +3942,7 @@ export const en = {
             "alt": "ESTINAD Multi-site Kit standardized counter configurations in studio"
           },
           "detail": {
-            "alt": "Pre-deployment preparation of identical certified configurations",
+            "alt": "Pre-deployment preparation of identical tested configurations",
             "caption": "Identical prepared sets before site-by-site rollout."
           },
           "deployment": {
@@ -5308,7 +4020,7 @@ export const en = {
       "outcomes": [
         "Whether your equipment is supported with ESTINAD",
         "Whether support is conditional on configuration or accessories",
-        "Whether a certified kit is a clearer path for your sites"
+        "Whether a tested kit is a clearer path for your sites"
       ]
     },
     "finalCta": {
@@ -5326,7 +4038,7 @@ export const en = {
       "asideTitle": "What happens next",
       "aside": [
         "We review your business type and site count",
-        "We recommend a certified configuration or compatibility path",
+        "We recommend a tested configuration or compatibility path",
         "We confirm scope for installation and training if needed"
       ],
       "note": "Hardware is optional. Customers may use existing equipment that passes compatibility verification."
@@ -5502,7 +4214,7 @@ export const en = {
       "blocks": [
         {
           "title": "1. Scope",
-          "body": "This policy covers ESTINAD and its products — Retail, Restaurant, Clinic, and Cloud — including the websites, dashboards, and on-premise deployments operated by ESTINAD."
+          "body": "This policy covers ESTINAD and its products — ESTINAD Retail, Restaurant, Distribution, Central and Menu — including the websites, dashboards, and on-premise deployments operated by ESTINAD."
         },
         {
           "title": "2. Data we process",

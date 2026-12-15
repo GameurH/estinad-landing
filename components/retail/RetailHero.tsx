@@ -1,146 +1,99 @@
-import Image from "next/image";
-import { Button } from "@/components/ui";
-import { Monogram } from "@/components/Monogram";
+import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
-import { KuficPattern } from "@/components/retail/KuficPattern";
-import { Cell } from "@/components/retail/RetailKit";
-import type { Locale } from "@/lib/i18n-config";
-import { productMedia, productVisualSrc } from "@/lib/product-media";
+import { ProductBlueprintMark } from "@/components/products/ProductBlueprintMark";
+import { StatusPill } from "@/components/ui/StatusPill";
 import type { RetailLandingCopy } from "@/lib/dictionaries/retail-landing/en";
+import { SectionCrosshairs, StageCrosshairs } from "./DatumCrosshairs";
+import { RetailBlueprintBg } from "./RetailBlueprintBg";
 
-type Props = {
-  locale: Locale;
-  name: string;
+/** Retail opening: the promise and trial actions, the real till running off the edge, and four plain facts. */
+export function RetailHero({
+  copy,
+  facts,
+  stage,
+  overlay,
+  trial,
+  trialHref,
+  pricingHref,
+}: {
   copy: RetailLandingCopy["hero"];
   facts: RetailLandingCopy["facts"];
+  stage: React.ReactNode;
+  overlay?: React.ReactNode;
+  trial: { tag: string; label: string };
   trialHref: string;
   pricingHref: string;
-};
-
-/** Where each numbered note points on the till capture, measured from the reading start. */
-const NOTE_POINTS = [
-  { start: "87%", top: "81%" },
-  { start: "51%", top: "40%" },
-];
-
-/** Opening of the Retail page: the promise, one action and the real till in front of the dashboard. */
-export function RetailHero({ locale, name, copy, facts, trialHref, pricingHref }: Props) {
-  const dashboard = productMedia.retail?.hero;
-  const till = productMedia.retail?.workflow?.sell;
-
+}) {
   return (
-    <section className="relative overflow-hidden" aria-labelledby="retail-hero-title">
-      <KuficPattern id="kufic-hero" tile={176} className="kufic-fade-end text-ink/[0.07] dark:text-ink/[0.045]" />
+    <section className="relative overflow-clip">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] lg:h-[640px]">
+        <RetailBlueprintBg variant="hero" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 start-0 w-[62%] bg-gradient-to-r from-canvas via-canvas/90 to-transparent rtl:bg-gradient-to-l"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[18%] bg-gradient-to-b from-canvas/85 to-transparent"
+        />
+      </div>
 
-      <div className="relative shell-wide pt-28 md:pt-36 lg:pt-40">
-        <div className="max-w-[54rem]">
-          <Reveal>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-ink-secondary">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] bg-brand text-white">
-                <Monogram className="h-4 w-4" />
-              </span>
-              <span className="font-medium text-ink">{name}</span>
-              <span aria-hidden className="h-4 w-px bg-line-strong" />
-              <span className="inline-flex items-center gap-2">
-                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                {copy.status}
-              </span>
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.06}>
-            <h1
-              id="retail-hero-title"
-              className="mt-7 text-[clamp(2.6rem,6.4vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-ink [text-wrap:balance]"
-            >
-              {copy.title}
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <p className="mt-7 max-w-[38rem] text-[1.0625rem] leading-relaxed text-ink-secondary md:text-[1.1875rem] [text-wrap:pretty]">
-              {copy.body}
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.18}>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center [&_a]:w-full sm:[&_a]:w-auto">
-              <Button href={trialHref} variant="brand">
-                {copy.primaryCta}
-              </Button>
-              <Button href={pricingHref} variant="secondary">
-                {copy.secondaryCta}
-              </Button>
+      <div className="container-wide relative z-10 pt-12 sm:pt-16 lg:pt-24">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <Reveal className="max-w-3xl">
+            <div className="flex items-center gap-3">
+              <ProductBlueprintMark slug="retail" size={32} />
+              <StatusPill status="available" label={copy.status} />
             </div>
-            <p className="mt-5 text-sm text-muted">{copy.requirements}</p>
+            <h1 className="t-hero mt-6">{copy.title}</h1>
+            <p className="t-lead mt-6 max-w-xl">{copy.body}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row" data-hero-cta>
+              <Link href={trialHref} className="btn btn-primary btn-lg rounded-full">{copy.primaryCta}</Link>
+              <Link href={pricingHref} className="btn btn-secondary btn-lg rounded-full">{copy.secondaryCta}</Link>
+            </div>
+            <p className="mt-4 text-sm text-ink-3">{copy.requirements}</p>
           </Reveal>
+          <Link
+            href={trialHref}
+            className="group inline-flex items-center gap-2 self-start rounded-full border border-line bg-card/80 px-3.5 py-1.5 text-sm text-ink-2 backdrop-blur-xs transition-colors hover:border-line-strong hover:text-ink lg:mb-12 lg:self-end"
+          >
+            <span className="rounded-full border border-line bg-panel px-2 py-0.5 text-xs font-medium text-ink">{trial.tag}</span>
+            {trial.label}
+            <span aria-hidden className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100">→</span>
+          </Link>
         </div>
+      </div>
 
-        {dashboard && till ? (
-          <Reveal delay={0.24}>
-            <figure className="relative mt-14 md:mt-20">
-              <div className="relative max-md:hidden ms-auto w-[80%]">
-                <Image
-                  src={productVisualSrc(dashboard, locale)}
-                  alt={copy.dashboardAlt}
-                  width={dashboard.width}
-                  height={dashboard.height}
-                  priority
-                  sizes="(max-width: 1400px) 75vw, 1080px"
-                  className="h-auto w-full select-none"
-                />
-              </div>
+      <div className="container-wide relative z-10 mt-14 lg:mt-20">
+        {/* The full desktop till at every size: on narrow screens it keeps its width and runs off the far edge. */}
+        <Reveal delay={0.08} className="relative -me-[40vw] sm:-me-[30vw] lg:-me-[10vw]">
+          <div className="hero-stage-fade">
+            <div className="stage relative w-[760px] max-w-none rounded-[22px] border border-line p-2 sm:w-[960px] sm:p-4 lg:w-auto lg:p-6">
+              <StageCrosshairs />
+              {stage}
+            </div>
+          </div>
+          {overlay ? (
+            <div className="absolute bottom-6 start-3 w-[230px] rounded-2xl border border-line bg-card/95 p-1.5 shadow-[var(--shadow-media)] backdrop-blur-xs sm:start-6 sm:w-[280px] lg:-bottom-12 lg:start-8 lg:w-[300px] xl:w-[340px]">
+              {overlay}
+            </div>
+          ) : null}
+        </Reveal>
+      </div>
 
-              <div className="relative md:absolute md:start-0 md:top-[30%] md:w-[60%]">
-                <Image
-                  src={productVisualSrc(till, locale)}
-                  alt={copy.tillAlt}
-                  width={till.width}
-                  height={till.height}
-                  priority
-                  sizes="(max-width: 768px) 100vw, (max-width: 1400px) 58vw, 820px"
-                  className="h-auto w-full select-none drop-shadow-[0_24px_48px_rgb(0_0_0/0.18)]"
-                />
-                {NOTE_POINTS.map((point, i) => (
-                  <span
-                    key={i}
-                    aria-hidden
-                    style={{ insetInlineStart: point.start, top: point.top }}
-                    className="absolute flex h-6 w-6 -translate-y-1/2 items-center justify-center bg-brand font-mono text-[0.7rem] font-medium text-on-brand ring-4 ring-brand-soft ltr:-translate-x-1/2 rtl:translate-x-1/2"
-                  >
-                    {i + 1}
-                  </span>
-                ))}
-              </div>
-
-              <figcaption className="relative mt-6 flex flex-col gap-3 text-sm text-ink-secondary sm:flex-row sm:gap-8 md:mt-0 md:pt-[12%]">
-                {copy.notes.map((note, i) => (
-                  <span key={note} className="inline-flex items-center gap-3">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center bg-brand font-mono text-[0.65rem] text-on-brand">
-                      {i + 1}
-                    </span>
-                    {note}
-                  </span>
-                ))}
-              </figcaption>
-            </figure>
-          </Reveal>
-        ) : null}
-
-        <ul className="mt-16 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4 md:mt-20">
-          {facts.map((fact) => (
-            <li
-              key={fact.title}
-              className="border-b border-line py-7 sm:px-6 sm:first:ps-0 sm:[&:nth-child(2n)]:border-s lg:border-b-0 lg:[&:not(:first-child)]:border-s"
-            >
-              <p className="flex items-center gap-3 font-medium tracking-tight text-ink">
-                <Cell />
-                {fact.title}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{fact.body}</p>
-            </li>
-          ))}
-        </ul>
+      <div className="container-wide relative z-10">
+        <div className="relative mt-20 lg:mt-28">
+          <SectionCrosshairs edge />
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-10 lg:grid-cols-4">
+            {facts.map((f, i) => (
+              <li key={f.title}>
+                <span className="num text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <p className="mt-2 font-medium text-ink">{f.title}</p>
+                <p className="mt-1 text-sm text-ink-3">{f.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

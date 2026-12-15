@@ -12,5 +12,5 @@ export function productAppUrl(slug: ProductSlug): string | undefined {
   return productAppUrls[slug];
 }
 
-/** Where every Retail trial button leads until a dedicated trial page exists. */
-export const RETAIL_TRIAL_HREF = "/demo?product=retail";
+/** Dedicated 14-day Retail trial funnel. */
+export const RETAIL_TRIAL_HREF = "/products/retail/trial";

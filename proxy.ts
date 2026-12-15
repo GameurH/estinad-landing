@@ -1,34 +1,59 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { locales, defaultLocale } from "@/lib/i18n";
+import { locales, defaultLocale, isLocale, type Locale } from "@/lib/i18n-config";
 
 const localePattern = (locales as readonly string[]).join("|");
+const LOCALE_COOKIE = "estinad_locale";
 
 /** public/* files — must never be locale-redirected */
 const PUBLIC_FILE = /\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|ttf|txt|xml|json|mp4|webm)$/i;
 
+/** Pick locale from explicit cookie first, then Accept-Language, else defaultLocale (fr). */
+function detectLocale(request: NextRequest): Locale {
+  const cookieLocale = request.cookies.get(LOCALE_COOKIE)?.value;
+  if (cookieLocale && isLocale(cookieLocale)) {
+    return cookieLocale;
+  }
+
+  const header = request.headers.get("accept-language");
+  if (header) {
+    const candidates = header
+      .split(",")
+      .map((part) => {
+        const [rawTag, ...params] = part.trim().split(";");
+        const qParam = params.find((p) => p.trim().startsWith("q="));
+        const q = qParam ? Number.parseFloat(qParam.trim().slice(2)) : 1;
+        return { tag: rawTag.trim().toLowerCase(), q: Number.isNaN(q) ? 0 : q };
+      })
+      .sort((a, b) => b.q - a.q);
+
+    for (const { tag } of candidates) {
+      const base = tag.split("-")[0];
+      if (isLocale(base)) return base;
+    }
+  }
+
+  return defaultLocale;
+}
+
 /**
  * Next.js 16 proxy (formerly middleware).
  *
- * 1. Passes through root-level public files (/logo.jpg, /estinad-hero.png, …)
+ * 1. Passes through root-level public files
  * 2. Rewrites locale-prefixed static assets back to the site root
- *    (/en/_next/…, /en/logo.jpg, …)
- * 3. Redirects page routes without a locale prefix to /en/…
+ * 3. Redirects unprefixed page routes using cookie / Accept-Language / defaultLocale
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Next internals & API — never locale-redirect
   if (pathname.startsWith("/_next") || pathname.startsWith("/api")) {
     return NextResponse.next();
   }
 
-  // Root public assets — serve as-is (matcher may still invoke proxy on these)
   if (PUBLIC_FILE.test(pathname)) {
     return NextResponse.next();
   }
 
-  // /{locale}/_next/… | /{locale}/favicon.ico | /{locale}/public-file.ext
   const localePrefixed = pathname.match(
     new RegExp(`^\\/(${localePattern})\\/(.+)$`),
   );
@@ -46,12 +71,13 @@ export function proxy(request: NextRequest) {
   }
 
   const firstSegment = pathname.split("/")[1] ?? "";
-  if ((locales as readonly string[]).includes(firstSegment)) {
+  if (isLocale(firstSegment)) {
     return NextResponse.next();
   }
 
+  const target = detectLocale(request);
   const url = request.nextUrl.clone();
-  url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
+  url.pathname = `/${target}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);
 }
 

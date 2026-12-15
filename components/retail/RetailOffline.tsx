@@ -1,247 +1,248 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
-import { KuficPattern } from "@/components/retail/KuficPattern";
-import { RetailTitle } from "@/components/retail/RetailKit";
-import type { Locale } from "@/lib/i18n-config";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { RetailLandingCopy } from "@/lib/dictionaries/retail-landing/en";
+import { SectionCrosshairs } from "./DatumCrosshairs";
+import { ShopFloorPlan, type FloorLayout, type Pulse } from "./ShopFloorPlan";
+import { Presence, ServerTag, type ChipKey, type Who } from "./ShopFloorPeople";
+import { TwoTone } from "./TwoTone";
 
-type Props = {
-  locale: Locale;
-  copy: RetailLandingCopy["offline"];
+type Copy = RetailLandingCopy["offline"];
+
+type Beat = {
+  ms: number;
+  pulses?: Pulse[];
+  active?: Who[];
+  chips?: Partial<Record<Who | "server", ChipKey>>;
+  steps?: number[];
 };
 
-type Sale = { id: number; item: string; price: number };
-
-/** Unit prices of the items shown on the real till capture. */
-const PRICES = [130, 640, 450, 45, 40, 110, 180, 85];
-const LEDGER_SIZE = 48;
-
-/** One scripted run: three sales online, the line drops, four sales wait, the line comes back. */
-const SCRIPT: Array<"sale" | "cut" | "restore"> = [
-  "sale", "sale", "sale", "cut", "sale", "sale", "sale", "sale", "restore",
+/** Two tills selling at once, then a delivery at the stockroom, each reaching the store server and the people who need it. */
+const BEATS: Beat[] = [
+  { ms: 1400 },
+  { ms: 1500, pulses: [{ link: "till1" }, { link: "till2" }], active: ["cashier", "cashier2"], chips: { cashier: "salePaid", cashier2: "salePaid" }, steps: [0] },
+  { ms: 1400, pulses: [{ link: "stock", out: true }, { link: "phone", out: true }], chips: { cashier: "salePaid", cashier2: "salePaid", server: "saleRecorded" }, steps: [3] },
+  { ms: 2800, active: ["stock", "manager"], chips: { server: "saleRecorded", stock: "stockDown", manager: "revenue" }, steps: [1, 2] },
+  { ms: 900 },
+  { ms: 1500, pulses: [{ link: "stock" }], active: ["stock"], chips: { stock: "received" }, steps: [1] },
+  { ms: 1400, pulses: [{ link: "till1", out: true }, { link: "till2", out: true }], chips: { stock: "received", server: "stockRecorded" }, steps: [3] },
+  { ms: 2800, active: ["cashier", "cashier2"], chips: { server: "stockRecorded", cashier: "readyToSell", cashier2: "readyToSell" }, steps: [0] },
 ];
 
-function formatDa(locale: Locale, value: number) {
-  const n = value.toLocaleString(locale === "fr" ? "fr-FR" : "en-US");
-  return locale === "ar" ? `${n} د.ج` : `${n} DA`;
+/** The frame shown when motion is reduced: the sale has reached everyone. */
+const STILL = 3;
+
+const MOTION = "(prefers-reduced-motion: reduce)";
+function subscribeMotion(cb: () => void) {
+  const mq = window.matchMedia(MOTION);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+function prefersReduced() {
+  return window.matchMedia(MOTION).matches;
 }
 
-/** Interactive diagram showing the till keep selling through the shop's own server while the internet is cut. */
-export function RetailOffline({ locale, copy }: Props) {
-  const reduce = useReducedMotion();
-  const rootRef = useRef<HTMLElement>(null);
-  const inView = useInView(rootRef, { amount: 0.45 });
-
-  const [sales, setSales] = useState<Sale[]>([]);
-  const [online, setOnline] = useState(true);
-  const [pending, setPending] = useState(0);
-  const [pulse, setPulse] = useState(0);
-  const [scripted, setScripted] = useState(true);
-  const counter = useRef(0);
-  const step = useRef(0);
-
-  const ringUp = useCallback(
-    (isOnline: boolean) => {
-      const n = counter.current++;
-      const idx = n % copy.items.length;
-      setSales((prev) => [...prev, { id: n, item: copy.items[idx], price: PRICES[idx] }].slice(-LEDGER_SIZE));
-      setPulse(n + 1);
-      if (!isOnline) setPending((p) => p + 1);
-    },
-    [copy.items],
-  );
-
-  const setConnection = useCallback((next: boolean) => {
-    setOnline(next);
-    if (next) setPending(0);
-  }, []);
+/** Plays the loop while the section is on screen, or holds one frame when motion is reduced. */
+function useBeat(ref: React.RefObject<HTMLElement | null>) {
+  const [beat, setBeat] = useState(0);
+  const [running, setRunning] = useState(false);
+  const reduced = useSyncExternalStore(subscribeMotion, prefersReduced, () => false);
 
   useEffect(() => {
-    if (!scripted || reduce || !inView || step.current >= SCRIPT.length) return;
-    const timer = window.setTimeout(() => {
-      const action = SCRIPT[step.current++];
-      if (action === "sale") ringUp(online);
-      else setConnection(action === "restore");
-      if (step.current >= SCRIPT.length) setScripted(false);
-    }, step.current === 0 ? 600 : 1300);
-    return () => window.clearTimeout(timer);
-  }, [scripted, reduce, inView, online, sales.length, ringUp, setConnection]);
+    const el = ref.current;
+    if (!el || reduced) return;
+    const io = new IntersectionObserver(([e]) => setRunning(e.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, reduced]);
 
-  const onToggle = () => {
-    setScripted(false);
-    setConnection(!online);
-  };
+  useEffect(() => {
+    if (!running || reduced) return;
+    const t = window.setTimeout(() => setBeat((b) => (b + 1) % BEATS.length), BEATS[beat].ms);
+    return () => window.clearTimeout(t);
+  }, [running, reduced, beat]);
 
-  const onRingUp = () => {
-    setScripted(false);
-    ringUp(online);
-  };
+  return reduced ? STILL : beat;
+}
 
-  const recorded = sales.length ? sales[sales.length - 1].id + 1 : 0;
-  const total = sales.reduce((sum, s) => sum + s.price, 0);
-  const recent = sales.slice(-4).reverse();
+type Spots = Record<Who | "server", { start: string; top: string }>;
 
+/** Where each person and the store server stand on each plan, as a share of its width and height. */
+const SPOTS: Record<FloorLayout, Spots> = {
+  wide: {
+    stock: { start: "17%", top: "30%" },
+    cashier: { start: "10.5%", top: "71%" },
+    cashier2: { start: "27.5%", top: "71%" },
+    manager: { start: "80%", top: "78.5%" },
+    server: { start: "77%", top: "31.5%" },
+  },
+  tall: {
+    stock: { start: "4%", top: "19%" },
+    server: { start: "57%", top: "19.5%" },
+    manager: { start: "47%", top: "61.5%" },
+    cashier: { start: "3%", top: "86%" },
+    cashier2: { start: "41%", top: "86%" },
+  },
+};
+
+const PEOPLE: Who[] = ["cashier", "cashier2", "stock", "manager"];
+
+/** The store plan with each person and the store server placed over it. */
+function Stage({ copy, b, layout }: { copy: Copy; b: Beat; layout: FloorLayout }) {
+  const spots = SPOTS[layout];
+  const narrow = layout === "tall";
   return (
-    <section
-      ref={rootRef}
-      aria-labelledby="retail-offline-title"
-      className="relative overflow-hidden bg-inv-bg text-inv-fg"
-    >
-      <KuficPattern id="kufic-offline" tile={96} className="kufic-fade-center text-white/[0.06]" />
-
-      <div className="relative shell-wide py-20 md:py-28">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <RetailTitle id="retail-offline-title" title={copy.title} intro={copy.body} tone="inverse" />
-
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              role="switch"
-              aria-checked={online}
-              onClick={onToggle}
-              className="inline-flex h-11 items-center gap-3 rounded-full border border-inv-line-strong px-2 pe-4 text-sm text-inv-fg transition-colors hover:border-inv-fg-dim focus-visible:outline-white"
-            >
-              <span
-                aria-hidden
-                className={`relative h-6 w-11 rounded-full transition-colors ${online ? "bg-emerald-500" : "bg-white/15"}`}
-              >
-                <span
-                  className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-[inset-inline-start] duration-200 ${
-                    online ? "start-6" : "start-1"
-                  }`}
-                />
-              </span>
-              <span>
-                {copy.switchLabel}:{" "}
-                <span className={online ? "text-inv-fg" : "text-amber-400"}>{online ? copy.online : copy.offline}</span>
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onRingUp}
-              className="inline-flex h-11 items-center rounded-full bg-brand-on-dark px-5 text-sm font-medium text-[#0a0a0b] transition-opacity hover:opacity-90 focus-visible:outline-white"
-            >
-              {copy.ringUp}
-            </button>
+    <>
+      <ShopFloorPlan pulses={b.pulses ?? []} layout={layout} />
+      <div className={`absolute inset-0 leading-[1.3] ${narrow ? "text-[clamp(10px,2.9cqw,12px)]" : "text-[clamp(10px,1.25cqw,15px)]"}`}>
+        {PEOPLE.map((w) => (
+          <div key={w} className="absolute" style={{ insetInlineStart: spots[w].start, top: spots[w].top }}>
+            <Presence copy={copy} who={w} active={b.active?.includes(w) ?? false} chip={b.chips?.[w]} narrow={narrow} />
           </div>
+        ))}
+        <div className="absolute" style={{ insetInlineStart: spots.server.start, top: spots.server.top }}>
+          <ServerTag copy={copy} chip={b.chips?.server} narrow={narrow} />
         </div>
-
-        <div className="mt-14 grid items-stretch gap-0 lg:grid-cols-[minmax(0,0.9fr)_5rem_minmax(0,1.25fr)_5rem_minmax(0,0.9fr)]">
-          {/* Till */}
-          <Node title={copy.counter} note={copy.counterNote}>
-            <p className="text-xs text-inv-muted">{copy.lastSale}</p>
-            <ul className="mt-3 flex min-h-[9.5rem] flex-col gap-2" aria-live="polite">
-              {recent.map((sale, i) => (
-                <li
-                  key={sale.id}
-                  className={`flex items-baseline justify-between gap-3 text-sm ${i === 0 ? "text-inv-fg" : "text-inv-fg-dim"}`}
-                >
-                  <span className="truncate">{sale.item}</span>
-                  <span className="font-mono">{formatDa(locale, sale.price)}</span>
-                </li>
-              ))}
-            </ul>
-          </Node>
-
-          <Wire label={copy.linkLan} live pulse={pulse} reduce={!!reduce} />
-
-          {/* Shop server */}
-          <Node title={copy.server} note={copy.serverNote} emphasis>
-            <div className="flex items-baseline justify-between gap-4">
-              <p className="text-xs text-inv-muted">{copy.recorded}</p>
-              <p className="font-mono text-sm text-inv-fg-dim">{formatDa(locale, total)}</p>
-            </div>
-            <p className="mt-1 font-mono text-4xl font-medium tracking-tight text-inv-fg">{recorded}</p>
-            <div className="mt-4 grid grid-cols-12 gap-1" aria-hidden>
-              {Array.from({ length: LEDGER_SIZE }, (_, i) => {
-                const sale = sales[i];
-                const waiting = sale && i >= sales.length - pending;
-                return (
-                  <span
-                    key={sale ? `s${sale.id}` : `e${i}`}
-                    className={`aspect-square ${
-                      sale
-                        ? `${waiting ? "bg-amber-500/85" : "bg-brand-on-dark"} ${reduce ? "" : "ledger-cell-in"}`
-                        : "border border-white/10"
-                    }`}
-                  />
-                );
-              })}
-            </div>
-          </Node>
-
-          <Wire label={copy.linkInternet} live={online} pulse={online ? pulse : 0} reduce={!!reduce} />
-
-          {/* Cloud copy */}
-          <Node title={copy.cloud} note={copy.cloudNote} dimmed={!online}>
-            <p className="text-xs text-inv-muted">{pending > 0 ? copy.waiting : copy.synced}</p>
-            <p
-              className={`mt-1 font-mono text-4xl font-medium tracking-tight ${
-                pending > 0 ? "text-amber-400" : "text-inv-fg"
-              }`}
-            >
-              {pending > 0 ? pending : "✓"}
-            </p>
-          </Node>
-        </div>
-
-        <p className="mt-8 text-sm text-inv-muted">{copy.caption}</p>
       </div>
-    </section>
+    </>
   );
 }
 
-function Node({
-  title,
-  note,
-  emphasis,
-  dimmed,
-  children,
-}: {
-  title: string;
-  note: string;
-  emphasis?: boolean;
-  dimmed?: boolean;
-  children: ReactNode;
-}) {
+/** The two stories of the loop as a compact switch, each part filling as it plays. */
+function Chapters({ copy, beat, stretch = false }: { copy: Copy; beat: number; stretch?: boolean }) {
+  const per = BEATS.length / copy.chapters.length;
+  return (
+    <div className={`gap-1 rounded-full border border-line bg-white p-1 ${stretch ? "flex" : "inline-flex"}`} aria-hidden="true">
+      {copy.chapters.map((label, i) => {
+        const done = Math.min(Math.max((beat - i * per + 1) / per, 0), 1);
+        const current = beat >= i * per && beat < (i + 1) * per;
+        return (
+          <div key={label} className={`relative overflow-hidden rounded-full px-3.5 py-1.5 ${stretch ? "min-w-0 flex-1 text-center" : ""}`}>
+            <span
+              className="absolute inset-y-0 start-0 rounded-full bg-[#4353b8]/10 transition-[width] duration-700 ease-out"
+              style={{ width: `${(current ? done : 0) * 100}%` }}
+            />
+            <span className={`relative flex items-center justify-center gap-2 text-xs font-medium transition-colors duration-300 ${current ? "text-[#4353b8]" : "text-ink-3"}`}>
+              <span className="tabular-nums opacity-70">{String(i + 1).padStart(2, "0")}</span>
+              <span className="truncate">{label}</span>
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Who each step is about, matching the people on the floor. */
+const STEP_WHO: (Who[] | "server")[] = [["cashier", "cashier2"], ["stock"], ["manager"], "server"];
+
+/** The initial badges for a step, ringed in cobalt while that step plays. */
+function StepBadges({ copy, i, on }: { copy: Copy; i: number; on: boolean }) {
+  const ring = on ? "border-[#4353b8] text-[#4353b8] shadow-[0_0_0_3px_rgb(67_83_184/0.14)]" : "border-[#d4d4d8] text-[#3f3f46]";
+  const base = `grid size-8 place-items-center rounded-full border bg-white text-xs font-semibold transition-all duration-300 ${ring}`;
+  const who = STEP_WHO[i];
+  if (who === "server") {
+    return (
+      <span className={base}>
+        <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <rect x="3" y="2" width="10" height="12" rx="1.5" />
+          <path d="M5.5 5.5h5M5.5 8h5" />
+          <circle cx="8" cy="11.2" r="0.6" fill="#10b981" stroke="none" />
+        </svg>
+      </span>
+    );
+  }
+  return (
+    <span className="flex -space-x-2 rtl:space-x-reverse">
+      {who.map((w) => (
+        <span key={w} className={base}>
+          {copy.people[w].initial}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** One role under the plan: who it is, what they do, and whether it is playing now. */
+function StepCard({ copy, i, on }: { copy: Copy; i: number; on: boolean }) {
+  const st = copy.steps[i];
   return (
     <div
-      className={`relative border p-5 transition-opacity duration-300 md:p-6 ${
-        emphasis ? "border-brand-on-dark/60 bg-white/[0.05]" : "border-inv-line bg-white/[0.02]"
-      } ${dimmed ? "opacity-60" : "opacity-100"}`}
+      className={`h-full rounded-2xl border p-4 transition-all duration-500 lg:p-5 ${
+        on ? "border-[#4353b8]/30 bg-white shadow-[0_8px_24px_-12px_rgb(67_83_184/0.35)]" : "border-transparent bg-transparent"
+      }`}
     >
-      <p className="font-medium tracking-tight text-inv-fg">{title}</p>
-      <p className="mt-1 text-sm text-inv-muted">{note}</p>
-      <div className="mt-6">{children}</div>
+      <StepBadges copy={copy} i={i} on={on} />
+      <p className={`mt-3 text-sm font-semibold transition-colors duration-300 ${on ? "text-ink" : "text-ink-2"}`}>{st.who}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-ink-3">{st.body}</p>
     </div>
   );
 }
 
-/** Connection between two nodes: solid when live, broken when cut, with a square travelling on each sale. */
-function Wire({ label, live, pulse, reduce }: { label: string; live: boolean; pulse: number; reduce: boolean }) {
+/** Several tills, the stock tablet and the manager's phone working through one store server. */
+export function RetailOffline({ copy }: { copy: Copy }) {
+  const ref = useRef<HTMLElement>(null);
+  const beat = useBeat(ref);
+  const b = BEATS[beat];
+
   return (
-    <div className="relative flex min-h-16 items-center justify-center lg:min-h-0" aria-hidden>
-      {/* Vertical on phones, horizontal on wide screens */}
-      <span
-        className={`absolute inset-y-0 start-1/2 w-px lg:inset-x-0 lg:inset-y-auto lg:top-1/2 lg:h-px lg:w-auto ${
-          live ? "bg-white/35" : "bg-transparent border-s border-dashed border-amber-500/70 lg:border-s-0 lg:border-t"
-        }`}
-      />
-      {!live ? (
-        <span className="relative bg-inv-bg px-1.5 font-mono text-sm text-amber-400">×</span>
-      ) : null}
-      {live && pulse > 0 && !reduce ? (
-        <span key={pulse} className="absolute inset-0">
-          <span className="absolute start-1/2 h-1.5 w-1.5 -translate-x-1/2 rtl:translate-x-1/2 bg-brand-on-dark [animation:ledger-pulse-down_700ms_ease-out_both] lg:hidden" />
-          <span className="absolute top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 bg-brand-on-dark [animation:ledger-pulse_700ms_ease-out_both] lg:block" />
-        </span>
-      ) : null}
-      <span className="relative mt-auto mb-1 text-[0.7rem] text-inv-muted lg:absolute lg:top-[calc(50%+0.5rem)] lg:mb-0 lg:mt-0 text-center">
-        {label}
-      </span>
-    </div>
+    <section ref={ref} className="home-gap relative border-t border-line" aria-labelledby="offline-title">
+      <SectionCrosshairs />
+      <div className="container-wide">
+        <div className="max-w-3xl">
+          <TwoTone id="offline-title" strong={copy.title} rest={copy.titleRest} />
+          <p className="t-lead mt-5">{copy.body}</p>
+        </div>
+
+        <figure className="mt-8 md:mt-10">
+          <div className="overflow-hidden rounded-[20px] border border-line bg-card shadow-[var(--shadow-card)]" aria-hidden="true">
+            {/* Wide screens: the landscape store. */}
+            <div className="relative hidden aspect-[16/9] [container-type:inline-size] md:block">
+              <Stage copy={copy} b={b} layout="wide" />
+            </div>
+
+            {/* Phones: a portrait store sized for one hand, then the same four roles as on wide screens. */}
+            <div className="md:hidden">
+              <div className="relative mx-auto aspect-[400/540] w-full max-w-[460px] [container-type:inline-size]">
+                <Stage copy={copy} b={b} layout="tall" />
+              </div>
+              <div className="border-t border-line bg-canvas/60 px-3 pb-3 pt-3">
+                <Chapters copy={copy} beat={beat} stretch />
+                <div className="mt-3 grid gap-2">
+                  {copy.steps.map((st, i) => (
+                    <StepCard key={st.who} copy={copy} i={i} on={b.steps?.includes(i) ?? false} />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Wide screens: the story switch and the four roles, lit in step with the plan. */}
+            <div className="hidden border-t border-line bg-canvas/60 px-5 pb-5 pt-4 md:block lg:px-6">
+              <Chapters copy={copy} beat={beat} />
+              <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
+                {copy.steps.map((st, i) => (
+                  <StepCard key={st.who} copy={copy} i={i} on={b.steps?.includes(i) ?? false} />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <ol className="sr-only">
+            {copy.steps.map((st) => (
+              <li key={st.who}>
+                {st.who}: {st.body}
+              </li>
+            ))}
+          </ol>
+          <figcaption className="mt-4 flex max-w-4xl gap-2 text-xs leading-relaxed text-ink-3">
+            <svg viewBox="0 0 16 16" className="mt-px size-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.3" />
+              <path d="M8 7.2v3.6M8 5.1v.1" strokeLinecap="round" />
+            </svg>
+            <span>{copy.caption}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   );
 }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>ESTINAD Menu</title>
+  <rect width="1024" height="1024" fill="#0A0A0B"/>
+  <g fill="#FFFFFF" transform="translate(207.73 207.73) scale(9.51)">
+    <path d="M12 11H18V29H43V35H18V53H12Z"/>
+    <path d="M21 4H52V21H30V15H46V10H27V26H21Z"/>
+    <path d="M21 38H27V54H46V49H30V43H52V60H21Z"/>
+  </g>
+</svg>

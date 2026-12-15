@@ -1,51 +1,24 @@
 import type { MetadataRoute } from "next";
-import {
-  locales,
-  defaultLocale,
-  pricingProductSlugs,
-  platformSlugs,
-  solutionSlugs,
-  caseStudySlugs,
-  partnerSlugs,
-  hardwareKitSlugs,
-} from "@/lib/i18n-config";
+import { locales, defaultLocale, pricingProductSlugs } from "@/lib/i18n-config";
 import { listedProductSlugs } from "@/lib/products";
 
 const base = "https://estinad.com";
 
-const staticRoutes = [
-  "",
-  "/platform",
-  "/products",
-  "/solutions",
-  "/case-studies",
-  "/partners",
-  "/partners/apply",
-  "/resources",
-  "/company",
-  "/demo",
-  "/quote",
-  "/hardware",
-  "/hardware/catalog",
-  "/hardware/quote",
-  "/hardware/compatibility",
+const staticRoutes: { path: string; priority: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+  { path: "", priority: 1.0, freq: "weekly" },
+  { path: "/products", priority: 0.9, freq: "weekly" },
+  { path: "/products/retail/trial", priority: 0.95, freq: "weekly" },
+  { path: "/architecture", priority: 0.85, freq: "monthly" },
+  { path: "/hardware", priority: 0.75, freq: "monthly" },
+  { path: "/hardware/quote", priority: 0.65, freq: "monthly" },
+  { path: "/hardware/compatibility", priority: 0.65, freq: "monthly" },
+  { path: "/partners", priority: 0.8, freq: "monthly" },
+  { path: "/enterprise", priority: 0.75, freq: "monthly" },
+  { path: "/demo", priority: 0.8, freq: "monthly" },
+  { path: "/company", priority: 0.65, freq: "monthly" },
+  { path: "/legal/privacy", priority: 0.3, freq: "yearly" },
+  { path: "/legal/terms", priority: 0.3, freq: "yearly" },
 ];
-
-const resourceRoutes = [
-  "/resources/blog",
-  "/resources/guides",
-  "/resources/documentation",
-  "/resources/faq",
-];
-
-const companyRoutes = [
-  "/company/about",
-  "/company/vision",
-  "/company/careers",
-  "/company/contact",
-];
-
-const legalRoutes = ["/legal/privacy", "/legal/terms"];
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -71,35 +44,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   };
 
-  staticRoutes.forEach((p) => {
-    const priority =
-      p === "/hardware" ||
-      p === "/hardware/catalog" ||
-      p === "/hardware/quote" ||
-      p === "/hardware/compatibility" ||
-      p === "/hardware/cart" ||
-      p === "/hardware/checkout" ||
-      p === "/quote"
-        ? 0.65
-        : 0.8;
-    add(p, priority, "weekly");
-  });
+  for (const r of staticRoutes) {
+    add(r.path, r.priority, r.freq);
+  }
 
   listedProductSlugs().forEach((s) => {
-    const priority = s === "retail" ? 0.9 : 0.7;
+    const priority = s === "retail" ? 0.95 : 0.75;
     add(`/products/${s}`, priority, "weekly");
   });
 
-  pricingProductSlugs.forEach((s) => add(`/products/${s}/pricing`, 0.8, "monthly"));
-
-  platformSlugs.forEach((s) => add(`/platform/${s}`, 0.5, "monthly"));
-  solutionSlugs.forEach((s) => add(`/solutions/${s}`, 0.8, "monthly"));
-  caseStudySlugs.forEach((s) => add(`/case-studies/${s}`, 0.4, "monthly"));
-  partnerSlugs.forEach((s) => add(`/partners/${s}`, 0.5, "monthly"));
-  hardwareKitSlugs.forEach((s) => add(`/hardware/${s}`, 0.6, "monthly"));
-  resourceRoutes.forEach((p) => add(p, 0.6, "weekly"));
-  companyRoutes.forEach((p) => add(p, 0.6, "monthly"));
-  legalRoutes.forEach((p) => add(p, 0.3, "yearly"));
+  pricingProductSlugs.forEach((s) => add(`/products/${s}/pricing`, 0.85, "monthly"));
 
   return entries;
 }

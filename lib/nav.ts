@@ -8,9 +8,7 @@ import {
   serviceSlugs,
   caseStudySlugs,
   platformSlugs,
-  componentSlugs,
   partnerSlugs,
-  roadmapSlugs,
   type ProductStatus,
 } from "@/lib/i18n-config";
 import { productAppUrl } from "@/lib/product-links";
@@ -293,54 +291,4 @@ export function platformCard(d: Dictionary, slug: string): PlatformCard | undefi
   if (!(platformSlugs as readonly string[]).includes(slug)) return undefined;
   const p = d.platform.sub[slug as (typeof platformSlugs)[number]];
   return { slug, eyebrow: p.eyebrow, title: p.title, intro: p.intro };
-}
-
-export type AppCard = {
-  slug: string;
-  glyph: string;
-  name: string;
-  short: string;
-  category: string;
-  status: string;
-  oneLiner: string;
-};
-
-export function appsList(d: Dictionary): AppCard[] {
-  return componentSlugs.map((s) => {
-    const a = d.apps.items[s];
-    return {
-      slug: s,
-      glyph: a.glyph,
-      name: a.name,
-      short: a.short,
-      category: a.category,
-      status: a.status,
-      oneLiner: a.oneLiner,
-    };
-  });
-}
-
-export function appNames(d: Dictionary): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const s of componentSlugs) out[s] = d.apps.items[s].name;
-  return out;
-}
-
-export function appItem(d: Dictionary, slug: string) {
-  if (!(componentSlugs as readonly string[]).includes(slug)) return undefined;
-  return d.apps.items[slug as (typeof componentSlugs)[number]];
-}
-
-export type RoadmapCard = {
-  slug: string;
-  name: string;
-  status: string;
-  summary: string;
-};
-
-export function roadmapList(d: Dictionary): RoadmapCard[] {
-  return roadmapSlugs.map((s) => {
-    const r = d.apps.roadmap[s];
-    return { slug: s, name: r.name, status: r.status, summary: r.summary };
-  });
 }

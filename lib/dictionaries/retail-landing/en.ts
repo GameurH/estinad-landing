@@ -2,12 +2,12 @@
 export const retailLandingEn = {
   hero: {
     status: "Available now",
-    title: "Keep selling when the internet doesn't.",
-    body: "ESTINAD Retail runs your counter on a server in your own shop. Every sale is checked and recorded there, so you can explain every number in your stock, online or not.",
+    title: "Every sale, every product, every till. Under control.",
+    body: "ESTINAD Retail runs your tills, stock and staff from one server in your own shop. Every sale is checked and recorded there, so you can explain every number in your stock.",
     primaryCta: "Start the 14-day trial",
     secondaryCta: "See pricing",
     requirements: "Windows 10 or 11 PC. No card needed. Remote setup included.",
-    tillAlt: "The ESTINAD Retail till with a cart of seven grocery items totalling 1,915 DA",
+    tillAlt: "The ESTINAD Retail till with a cart of seven grocery items totalling 1,865 DA",
     dashboardAlt: "The ESTINAD Retail dashboard with today's revenue, orders and items that need attention",
     notes: [
       "The sale is settled on your shop's PC",
@@ -21,46 +21,72 @@ export const retailLandingEn = {
     { title: "Setup and support", body: "Remote setup everywhere. WhatsApp and phone, Sunday to Thursday." },
   ],
   offline: {
-    title: "Pull the cable. The counter keeps going.",
-    body: "The till talks to the server in your shop, not to the internet. When the line drops, sales are still checked, recorded and printed. The cloud copy waits and catches up when the line is back.",
-    switchLabel: "Internet",
-    online: "Connected",
-    offline: "Cut",
-    ringUp: "Ring up a sale",
-    counter: "Till",
-    counterNote: "Scans, takes payment, prints",
-    server: "Your shop's PC",
-    serverNote: "Checks and records every sale",
-    cloud: "Cloud copy",
-    cloudNote: "Optional. For reports away from the shop",
-    linkLan: "Shop network",
-    linkInternet: "Internet",
-    recorded: "Sales recorded",
-    waiting: "Waiting to send",
-    synced: "Up to date",
-    lastSale: "Last sale",
-    caption: "A diagram of how ESTINAD Retail works, not a screen recording.",
-    items: [
-      "Couscous 1 kg",
-      "Ground coffee 250 g",
-      "Deglet Nour dates 500 g",
-      "Mineral water 1.5 L",
-      "Butter croissant",
-      "Semi-skimmed milk 1 L",
-      "Harissa 380 g",
-      "Spaghetti 500 g",
+    title: "One Team. One System.",
+    titleRest: "Everything in Sync.",
+    body: "Every POS terminal and employee device works with your in-store server, connecting sales, inventory, and management in one unified system. Cashiers process sales seamlessly, stock managers track product movements from their tablets, and store managers get a clear view of daily operations.",
+    server: "Store server",
+    chapters: ["Checkout", "Delivery"],
+    people: {
+      cashier: {
+        initial: "S",
+        name: "Samir",
+        role: "Till 1",
+      },
+      cashier2: {
+        initial: "A",
+        name: "Amine",
+        role: "Till 2",
+      },
+      stock: {
+        initial: "K",
+        name: "Karim",
+        role: "Stock",
+      },
+      manager: {
+        initial: "N",
+        name: "Nabil",
+        role: "Manager",
+      },
+    },
+    chips: {
+      salePaid: "Sale paid",
+      saleRecorded: "Sales recorded",
+      stockDown: "Stock updated",
+      revenue: "Revenue updated",
+      received: "Delivery received",
+      stockRecorded: "Stock movement recorded",
+      readyToSell: "Ready to sell",
+    },
+    steps: [
+      {
+        who: "Cashiers · counter tills",
+        body: "Several tills sell at the same time. Each sale is checked against stock and recorded on the store server.",
+      },
+      {
+        who: "Stock · tablet",
+        body: "Counts the shelves and receives deliveries against the purchase order. Stock is updated in one place.",
+      },
+      {
+        who: "Manager · phone",
+        body: "Sees revenue and orders change as sales are recorded.",
+      },
+      {
+        who: "Store server",
+        body: "The PC in your store coordinates every till and device and keeps one record of sales and stock.",
+      },
     ],
+    caption: "An illustration of how ESTINAD Retail runs a store, not a screen recording. Tablets and phones pair with the store server, and roles decide what each person sees.",
   },
   day: {
     title: "Four moments in a shop's day.",
     intro: "What changes when the counter runs on your own server.",
-    withoutLabel: "With a tool that needs the internet",
+    withoutLabel: "With paper and a basic cash register",
     withLabel: "With ESTINAD Retail",
     rows: [
       {
-        moment: "The line drops at noon",
-        without: "The queue waits, or the cashier writes sales on paper.",
-        with: "The counter keeps selling and printing. The cloud catches up later.",
+        moment: "The midday rush",
+        without: "One till, a long queue, sales written on paper.",
+        with: "A second till opens on another PC. Both sell from the same stock.",
       },
       {
         moment: "A delivery arrives",
@@ -70,7 +96,7 @@ export const retailLandingEn = {
       {
         moment: "The evening count",
         without: "The cash is counted and the gap stays a mystery.",
-        with: "Count at close without seeing the expected amount. The Z report shows the difference.",
+        with: "Count the drawer at close. The Z report shows the difference.",
       },
       {
         moment: "A number looks wrong",
@@ -81,8 +107,9 @@ export const retailLandingEn = {
     footnote: "Illustrative. It describes how the product works, not a particular customer.",
   },
   features: {
-    title: "From the supplier to the end of the day.",
-    intro: "Five screens from the real app, in the order your stock moves through it.",
+    title: "From Purchase Order to Final Sale.",
+    intro: "A Complete Retail Workflow.",
+    lead: "Five connected steps showing how ESTINAD Retail helps you manage purchasing, receiving, inventory, sales, and business performance.",
     stagesNavLabel: "Steps of the retail workflow",
     stages: [
       {
@@ -99,7 +126,7 @@ export const retailLandingEn = {
       },
       {
         id: "stock",
-        navLabel: "Stock",
+        navLabel: "Manage Stock",
         title: "See what is on the shelf",
         body: "Quantities per product, with low stock flagged before it runs out.",
       },
@@ -107,11 +134,11 @@ export const retailLandingEn = {
         id: "sell",
         navLabel: "Sell",
         title: "Sell at the counter",
-        body: "Scan or search, take cash or card, print the receipt. The same record updates your stock.",
+        body: "Scan or search, take cash or record a CIB or Edahabia payment from your terminal, print the receipt. The same record updates your stock.",
       },
       {
         id: "understand",
-        navLabel: "Review",
+        navLabel: "Review Performance",
         title: "Review the day",
         body: "Revenue, orders, profit and what needs your attention, on one screen.",
       },
@@ -136,15 +163,35 @@ export const retailLandingEn = {
         imageAlt: "",
       },
     ],
+    cashIntro: "",
     cashSteps: [
       "Open the shift with a float",
-      "Count at close without seeing the expected amount",
+      "Count the drawer at close",
       "Print the X and Z reports",
     ],
+    cashDetails: [
+      "The cashier signs in with a PIN and enters the cash in the drawer. Every sale until close belongs to this shift.",
+      "Expected cash is the float plus cash sales, minus cash refunds, plus pay-ins, minus pay-outs. The difference shows as soon as the count is entered.",
+      "The X report prints the shift so far without closing it. The Z report closes it with the counted cash and the difference.",
+    ],
+    ledger: {
+      title: "Example shift close",
+      badge: "Z report",
+      currency: "DA",
+      float: "Float",
+      sales: "Cash sales",
+      refunds: "Cash refunds",
+      payIns: "Pay-ins",
+      payOuts: "Pay-outs",
+      expected: "Expected",
+      counted: "Counted",
+      difference: "Difference",
+    },
   },
   start: {
     title: "Five steps to your first sale.",
     intro: "Everything happens on one Windows PC. We stay on the line for the first hour if you want.",
+    labels: ["Request", "Install", "Add products", "Connect", "Sell"],
     steps: [
       "Request the trial. We send the download link on WhatsApp the same working day.",
       "Install ESTINAD Retail on a Windows 10 or 11 PC and start the 14-day trial.",
@@ -170,7 +217,7 @@ export const retailLandingEn = {
       "Your shop server and one counter",
       "Software updates",
       "WhatsApp and phone support, Sunday to Thursday, 9:00–17:00",
-      "Cloud sales view while ESTINAD Central is in beta",
+      "Scheduled local backups",
       "Remote setup",
     ],
     extras: [
@@ -185,7 +232,7 @@ export const retailLandingEn = {
     items: [
       {
         q: "Does it work without internet?",
-        a: "Selling does. The counter runs on your own server. Sending data to the cloud waits for the connection. The first trial activation, updates and ESTINAD Central need internet.",
+        a: "Yes. Selling, stock and reports run on the server in your shop. Internet is needed only to activate the licence and to download updates.",
       },
       {
         q: "Does it take CIB and Edahabia cards?",
@@ -201,7 +248,7 @@ export const retailLandingEn = {
       },
       {
         q: "Why a subscription and not a one-off licence?",
-        a: "Because the work on your software continues after installation: updates, support and the cloud sales view. If you stop, the software warns you first, then limits some features. Open sales always finish, and your data stays on your server.",
+        a: "Because the work on your software continues after installation: updates and support. If you stop, the software warns you first, then limits some features. Open sales always finish, and your data stays on your server.",
       },
       {
         q: "Do you train my staff?",
@@ -209,7 +256,7 @@ export const retailLandingEn = {
       },
       {
         q: "Are my data backed up?",
-        a: "The server makes scheduled local backups and checks a backup before restoring it. If you use cloud sync, contact us before restoring. Keep a copy on another disk too.",
+        a: "The server makes scheduled local backups and checks a backup before restoring it. Keep a copy on another disk too.",
       },
     ],
   },

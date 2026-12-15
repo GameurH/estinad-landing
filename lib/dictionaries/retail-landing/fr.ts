@@ -4,12 +4,12 @@ import type { RetailLandingCopy } from "./en";
 export const retailLandingFr: RetailLandingCopy = {
   hero: {
     status: "Disponible",
-    title: "Continuez à vendre, même quand internet s'arrête.",
-    body: "ESTINAD Retail fait tourner votre caisse sur un serveur installé dans votre magasin. Chaque vente y est contrôlée et enregistrée : vous savez expliquer chaque chiffre de votre stock, avec ou sans connexion.",
+    title: "Chaque vente, chaque produit, chaque caisse. Sous contrôle.",
+    body: "ESTINAD Retail fait tourner vos caisses, votre stock et votre équipe sur un serveur installé dans votre magasin. Chaque vente y est contrôlée et enregistrée : vous savez expliquer chaque chiffre de votre stock.",
     primaryCta: "Démarrer l'essai de 14 jours",
     secondaryCta: "Voir les tarifs",
     requirements: "PC Windows 10 ou 11. Sans carte bancaire. Installation à distance incluse.",
-    tillAlt: "La caisse ESTINAD Retail avec un panier de sept articles d'épicerie pour 1 915 DA",
+    tillAlt: "La caisse ESTINAD Retail avec un panier de sept articles d'épicerie pour 1 865 DA",
     dashboardAlt: "Le tableau de bord ESTINAD Retail avec le chiffre d'affaires du jour, les commandes et les points à surveiller",
     notes: [
       "La vente est réglée sur le PC du magasin",
@@ -23,46 +23,72 @@ export const retailLandingFr: RetailLandingCopy = {
     { title: "Installation et assistance", body: "Installation à distance partout. WhatsApp et téléphone, du dimanche au jeudi." },
   ],
   offline: {
-    title: "Débranchez le câble. La caisse continue.",
-    body: "La caisse parle au serveur de votre magasin, pas à internet. Quand la ligne tombe, les ventes sont toujours contrôlées, enregistrées et imprimées. La copie cloud attend et se met à jour au retour de la connexion.",
-    switchLabel: "Internet",
-    online: "Connecté",
-    offline: "Coupé",
-    ringUp: "Encaisser une vente",
-    counter: "Caisse",
-    counterNote: "Scanne, encaisse, imprime",
-    server: "Le PC du magasin",
-    serverNote: "Contrôle et enregistre chaque vente",
-    cloud: "Copie cloud",
-    cloudNote: "Facultative. Pour vos rapports à distance",
-    linkLan: "Réseau du magasin",
-    linkInternet: "Internet",
-    recorded: "Ventes enregistrées",
-    waiting: "En attente d'envoi",
-    synced: "À jour",
-    lastSale: "Dernière vente",
-    caption: "Un schéma du fonctionnement d'ESTINAD Retail, pas un enregistrement d'écran.",
-    items: [
-      "Couscous 1 kg",
-      "Café moulu 250 g",
-      "Dattes Deglet Nour 500 g",
-      "Eau minérale 1,5 L",
-      "Croissant au beurre",
-      "Lait demi-écrémé 1 L",
-      "Harissa 380 g",
-      "Spaghetti 500 g",
+    title: "Une équipe. Un seul système.",
+    titleRest: "Tout est synchronisé.",
+    body: "Toutes les caisses et les appareils des employés fonctionnent avec le serveur installé dans votre magasin, réunissant les ventes, le stock et la gestion au sein d'un système unifié. Les caissiers effectuent leurs ventes en toute fluidité, les responsables de stock suivent les mouvements des produits depuis leur tablette et les gérants disposent d'une vue claire sur l'activité quotidienne du magasin.",
+    server: "Serveur du magasin",
+    chapters: ["Encaissement", "Livraison"],
+    people: {
+      cashier: {
+        initial: "S",
+        name: "Samir",
+        role: "Caisse 1",
+      },
+      cashier2: {
+        initial: "A",
+        name: "Amine",
+        role: "Caisse 2",
+      },
+      stock: {
+        initial: "K",
+        name: "Karim",
+        role: "Stock",
+      },
+      manager: {
+        initial: "N",
+        name: "Nabil",
+        role: "Gérant",
+      },
+    },
+    chips: {
+      salePaid: "Vente payée",
+      saleRecorded: "Ventes enregistrées",
+      stockDown: "Stock mis à jour",
+      revenue: "Chiffre d'affaires à jour",
+      received: "Livraison reçue",
+      stockRecorded: "Mouvement de stock enregistré",
+      readyToSell: "Prêt à vendre",
+    },
+    steps: [
+      {
+        who: "Caissiers · caisses du comptoir",
+        body: "Plusieurs caisses vendent en même temps. Chaque vente est contrôlée sur le stock et enregistrée sur le serveur du magasin.",
+      },
+      {
+        who: "Stock · tablette",
+        body: "Compte les rayons et réceptionne les livraisons sur le bon de commande. Le stock est mis à jour au même endroit.",
+      },
+      {
+        who: "Gérant · téléphone",
+        body: "Voit le chiffre d'affaires et les ventes évoluer au fil des encaissements.",
+      },
+      {
+        who: "Serveur du magasin",
+        body: "Le PC de votre magasin coordonne chaque caisse et chaque appareil, et tient un seul registre des ventes et du stock.",
+      },
     ],
+    caption: "Une illustration du fonctionnement d'ESTINAD Retail en magasin, pas un enregistrement d'écran. Tablettes et téléphones s'associent au serveur du magasin, et les rôles décident de ce que chacun voit.",
   },
   day: {
     title: "Quatre moments dans la journée d'un magasin.",
     intro: "Ce qui change quand la caisse tourne sur votre propre serveur.",
-    withoutLabel: "Avec un outil qui dépend d'internet",
+    withoutLabel: "Avec un cahier et une caisse enregistreuse",
     withLabel: "Avec ESTINAD Retail",
     rows: [
       {
-        moment: "La ligne coupe à midi",
-        without: "La file attend, ou la caissière note les ventes sur papier.",
-        with: "La caisse continue de vendre et d'imprimer. Le cloud se met à jour plus tard.",
+        moment: "Le rush de midi",
+        without: "Une seule caisse, une longue file, des ventes notées sur papier.",
+        with: "Une deuxième caisse s'ouvre sur un autre PC. Les deux vendent sur le même stock.",
       },
       {
         moment: "Une livraison arrive",
@@ -72,7 +98,7 @@ export const retailLandingFr: RetailLandingCopy = {
       {
         moment: "Le comptage du soir",
         without: "On compte la caisse, l'écart reste un mystère.",
-        with: "Comptez à la fermeture sans voir le montant attendu. Le rapport Z montre l'écart.",
+        with: "Comptez la caisse à la fermeture. Le rapport Z montre l'écart.",
       },
       {
         moment: "Un chiffre semble faux",
@@ -83,8 +109,9 @@ export const retailLandingFr: RetailLandingCopy = {
     footnote: "Illustratif. Décrit le fonctionnement du produit, pas un client en particulier.",
   },
   features: {
-    title: "Du fournisseur à la fin de journée.",
-    intro: "Cinq écrans de l'application réelle, dans l'ordre où votre stock les traverse.",
+    title: "De la commande à la vente.",
+    intro: "Un cycle complet pour votre magasin.",
+    lead: "Cinq étapes connectées pour gérer vos achats, vos réceptions, votre stock, vos ventes et le suivi de votre activité avec ESTINAD Retail.",
     stagesNavLabel: "Étapes du parcours commerce",
     stages: [
       {
@@ -101,7 +128,7 @@ export const retailLandingFr: RetailLandingCopy = {
       },
       {
         id: "stock",
-        navLabel: "Stock",
+        navLabel: "Gérer le stock",
         title: "Voyez ce qui est en rayon",
         body: "Les quantités par article, avec les stocks bas signalés avant la rupture.",
       },
@@ -109,11 +136,11 @@ export const retailLandingFr: RetailLandingCopy = {
         id: "sell",
         navLabel: "Vendre",
         title: "Vendez à la caisse",
-        body: "Scannez ou cherchez, encaissez en espèces ou par carte, imprimez le ticket. Le même enregistrement met à jour votre stock.",
+        body: "Scannez ou cherchez, encaissez en espèces ou enregistrez un paiement CIB ou Edahabia pris sur votre terminal, imprimez le ticket. Le même enregistrement met à jour votre stock.",
       },
       {
         id: "understand",
-        navLabel: "Analyser",
+        navLabel: "Suivre les performances",
         title: "Faites le point sur la journée",
         body: "Chiffre d'affaires, commandes, marge et points à surveiller, sur un seul écran.",
       },
@@ -138,15 +165,35 @@ export const retailLandingFr: RetailLandingCopy = {
         imageAlt: "",
       },
     ],
+    cashIntro: "",
     cashSteps: [
       "Ouvrez la session de caisse avec un fond de caisse",
-      "Comptez à la fermeture sans voir le montant attendu",
+      "Comptez la caisse à la fermeture",
       "Imprimez les rapports X et Z",
     ],
+    cashDetails: [
+      "Le caissier se connecte avec son PIN et saisit le fond de caisse. Chaque vente jusqu'à la clôture appartient à cette session.",
+      "L'attendu, c'est le fond de caisse plus les ventes en espèces, moins les remboursements en espèces, plus les entrées, moins les sorties. L'écart s'affiche dès que le comptage est saisi.",
+      "Le rapport X imprime la session en cours sans la clôturer. Le rapport Z la clôture avec l'argent compté et l'écart.",
+    ],
+    ledger: {
+      title: "Exemple de clôture",
+      badge: "Rapport Z",
+      currency: "DA",
+      float: "Fond de caisse",
+      sales: "Ventes espèces",
+      refunds: "Remboursements",
+      payIns: "Entrées",
+      payOuts: "Sorties",
+      expected: "Attendu",
+      counted: "Compté",
+      difference: "Écart",
+    },
   },
   start: {
     title: "Cinq étapes jusqu'à votre première vente.",
     intro: "Tout se passe sur un seul PC Windows. Nous restons en ligne pendant la première heure si vous le souhaitez.",
+    labels: ["Demander", "Installer", "Ajouter les produits", "Brancher", "Vendre"],
     steps: [
       "Demandez l'essai. Nous envoyons le lien de téléchargement sur WhatsApp le jour ouvré même.",
       "Installez ESTINAD Retail sur un PC Windows 10 ou 11 et démarrez l'essai de 14 jours.",
@@ -172,7 +219,7 @@ export const retailLandingFr: RetailLandingCopy = {
       "Le serveur du magasin et une caisse",
       "Les mises à jour du logiciel",
       "Assistance WhatsApp et téléphone, du dimanche au jeudi, 9 h – 17 h",
-      "Vue des ventes dans le cloud pendant la bêta d'ESTINAD Central",
+      "Sauvegardes locales planifiées",
       "Installation à distance",
     ],
     extras: [
@@ -187,7 +234,7 @@ export const retailLandingFr: RetailLandingCopy = {
     items: [
       {
         q: "Fonctionne-t-il sans internet ?",
-        a: "La vente, oui : la caisse tourne sur votre propre serveur. L'envoi vers le cloud attend la connexion. La première activation de l'essai, les mises à jour et ESTINAD Central ont besoin d'internet.",
+        a: "Oui. La vente, le stock et les rapports tournent sur le serveur de votre magasin. Internet sert seulement à activer la licence et à télécharger les mises à jour.",
       },
       {
         q: "Accepte-t-il les cartes CIB et Edahabia ?",
@@ -203,7 +250,7 @@ export const retailLandingFr: RetailLandingCopy = {
       },
       {
         q: "Pourquoi un abonnement et pas une licence unique ?",
-        a: "Parce que le travail sur votre logiciel continue après l'installation : mises à jour, assistance et vue des ventes dans le cloud. Si vous arrêtez, le logiciel vous prévient d'abord, puis limite certaines fonctions. Les ventes en cours se terminent toujours et vos données restent sur votre serveur.",
+        a: "Parce que le travail sur votre logiciel continue après l'installation : mises à jour et assistance. Si vous arrêtez, le logiciel vous prévient d'abord, puis limite certaines fonctions. Les ventes en cours se terminent toujours et vos données restent sur votre serveur.",
       },
       {
         q: "Formez-vous mon personnel ?",
@@ -211,7 +258,7 @@ export const retailLandingFr: RetailLandingCopy = {
       },
       {
         q: "Mes données sont-elles sauvegardées ?",
-        a: "Le serveur fait des sauvegardes locales planifiées et vérifie une sauvegarde avant de la restaurer. Si vous utilisez la synchronisation cloud, contactez-nous avant de restaurer. Gardez aussi une copie sur un autre disque.",
+        a: "Le serveur fait des sauvegardes locales planifiées et vérifie une sauvegarde avant de la restaurer. Gardez aussi une copie sur un autre disque.",
       },
     ],
   },

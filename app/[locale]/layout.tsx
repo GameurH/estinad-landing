@@ -1,44 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Inter, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { Header, type HeaderData } from "@/components/Header";
-import { Footer, type FooterData } from "@/components/Footer";
-import { themeInitScript } from "@/components/ThemeToggle";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Header } from "@/components/chrome/Header";
+import { Footer } from "@/components/chrome/Footer";
+import type { HeaderData } from "@/components/chrome/types";
+import type { AppIconSlug } from "@/components/brand/AppIcon";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { getDict } from "@/lib/i18n";
-import {
-  locales,
-  localeMeta,
-  isLocale,
-  type Locale,
-} from "@/lib/i18n-config";
-import {
-  resourcesNav,
-  companyNav,
-  legalNav,
-  primaryNavItems,
-  footerProductsNav,
-  availableProductsList,
-  portfolioProductsList,
-  solutionsList,
-} from "@/lib/nav";
-import { getHardwareMegaNav } from "@/lib/hardware-mega-nav";
+import { siteV3 } from "@/lib/dictionaries/site-v3";
+import { defaultLocale, locales, localeMeta, isLocale, productStatus, type Locale } from "@/lib/i18n-config";
+import { listedProductSlugs } from "@/lib/products";
 import { hreflangMeta } from "@/lib/seo";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], display: "swap" });
 const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-ibm-plex-arabic",
   subsets: ["arabic", "latin"],
@@ -53,48 +29,40 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f9f9fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0f10" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
   ],
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
+
+const THEME_INIT_SCRIPT = `(function(){try{var p=location.pathname||"";var fl=/^\\/(?:(?:en|fr|ar)\\/)?products\\/[^/]+/.test(p);var k="estinad_theme",v=localStorage.getItem(k)||"system";if(v!=="light"&&v!=="dark"&&v!=="system")v="system";var d=!fl&&(v==="dark"||(v==="system"&&matchMedia("(prefers-color-scheme: dark)").matches));var r=document.documentElement;r.dataset.themePref=v;r.dataset.theme=d?"dark":"light";}catch(e){}})();`;
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const l: Locale = isLocale(locale) ? locale : "en";
+  const l: Locale = isLocale(locale) ? locale : defaultLocale;
   const d = getDict(l);
+  const m = siteV3[l].meta;
   return {
     metadataBase: new URL("https://estinad.com"),
-    title: {
-      default: d.meta.title,
-      template: d.meta.titleTemplate,
-    },
-    description: d.meta.description,
-    appleWebApp: {
-      title: "ESTINAD",
-    },
+    title: { default: m.title, template: d.meta.titleTemplate },
+    description: m.description,
+    appleWebApp: { title: "ESTINAD" },
     openGraph: {
-      title: d.meta.ogTitle,
-      description: d.meta.ogDescription,
+      title: m.ogTitle,
+      description: m.ogDescription,
       type: "website",
       siteName: "ESTINAD",
       locale: l,
-      images: [
-        {
-          url: "/images/v2/og.png",
-          width: 1536,
-          height: 1024,
-          alt: "ESTINAD — Business operating systems",
-        },
-      ],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: "ESTINAD" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: d.meta.ogTitle,
-      description: d.meta.ogDescription,
-      images: ["/images/v2/og.png"],
+      title: m.ogTitle,
+      description: m.ogDescription,
+      images: ["/og.png"],
     },
     alternates: hreflangMeta(l, ""),
   };
@@ -105,124 +73,59 @@ export default async function LocaleLayout({ children, params }: Props & { child
   if (!isLocale(locale)) notFound();
   const l = locale as Locale;
   const d = getDict(l);
+  const s = siteV3[l];
   const meta = localeMeta[l];
-
-  const companyItems = companyNav(d);
-  const resourceItems = resourcesNav(d);
-  const hardwareMegaNav = await getHardwareMegaNav(l);
 
   const headerData: HeaderData = {
     locale: l,
-    nav: d.nav,
-    common: d.common,
-    primaryNav: primaryNavItems(d),
-    availableProducts: availableProductsList(d),
-    comingSoonProducts: portfolioProductsList(d),
-    solutions: solutionsList(d),
-    hardwareMegaNav,
-    resourcesLinks: resourceItems.map((item) => ({
-      label: item.label,
-      href: item.href,
-      desc: item.desc,
+    skip: d.ui.skip,
+    menuOpen: d.ui.menuOpen,
+    menuClose: d.ui.menuClose,
+    mainNav: d.ui.mainNav,
+    localeLabel: d.ui.locale.label,
+    localeShort: d.ui.locale.short,
+    theme: d.ui.theme,
+    nav: [
+      { label: s.nav.products, href: "/products", kind: "products" },
+      { label: s.nav.architecture, href: "/architecture", kind: "architecture", desc: s.nav.drawerDesc.architecture },
+      { label: s.nav.hardware, href: "/hardware", kind: "hardware", desc: s.nav.drawerDesc.hardware },
+      { label: s.nav.partners, href: "/partners", kind: "partners", desc: s.nav.drawerDesc.partners },
+      { label: s.nav.enterprise, href: "/enterprise", kind: "enterprise", desc: s.nav.drawerDesc.enterprise },
+    ],
+    products: listedProductSlugs().map((slug) => ({
+      slug: slug as AppIconSlug,
+      name: d.products.items[slug].name,
+      oneLiner: d.products.items[slug].oneLiner,
+      status: productStatus[slug],
+      statusLabel: d.products.index.statuses[productStatus[slug]],
+      href: `/products/${slug}`,
     })),
-    companyLinks: companyItems.map((item, i) => ({
-      label: item.label,
-      href: item.href,
-      desc: item.desc,
-      featured: i === companyItems.length - 1,
-      meta: i === companyItems.length - 1 ? d.nav.contact : undefined,
-    })),
-    productsMega: {
-      intro: d.nav.megaProductsIntro,
-      groupAvailable: d.products.index.groupAvailable,
-      groupPortfolio: d.products.index.groupPortfolio,
-      statuses: d.products.index.statuses,
-      requestQuote: d.common.requestQuote,
-      viewPricing: d.common.viewPricing,
-      currentLabel: d.nav.currentLabel,
-      viewAllProducts: d.nav.megaProductsExploreAll,
-      highlights: d.nav.megaProductsHighlights,
-      helpTitle: d.nav.megaProductsHelpTitle,
-      helpBody: d.nav.megaProductsHelpBody,
-      talkExpert: d.nav.megaProductsTalkExpert,
-    },
-    solutionsMega: {
-      intro: d.nav.megaSolutionsIntro,
-      viewAll: d.common.allSolutions,
-      eyebrow: d.nav.megaSolutions.eyebrow,
-      title: d.nav.megaSolutions.title,
-      body: d.nav.megaSolutions.body,
-      highlights: d.nav.megaSolutions.highlights,
-      helpTitle: d.nav.megaSolutions.helpTitle,
-      helpBody: d.nav.megaSolutions.helpBody,
-      talkExpert: d.nav.megaSolutions.talkExpert,
-      viewAllCta: d.nav.megaSolutions.viewAll,
-      trustTitle: d.nav.megaSolutions.trustTitle,
-      trustBody: d.nav.megaSolutions.trustBody,
-      tabs: d.nav.megaSolutions.tabs,
-      exploreCategory: d.nav.megaSolutions.exploreCategory,
-      exploreTitle: d.nav.megaSolutions.exploreTitle,
-      exploreBody: d.nav.megaSolutions.exploreBody,
-      cards: d.nav.megaSolutions.cards,
-    },
-    hardwareMega: {
-      intro: d.nav.megaHardwareIntro,
-      eyebrow: d.nav.megaHardware.eyebrow,
-      title: d.nav.megaHardware.title,
-      body: d.nav.megaHardware.body,
-      categoriesLabel: d.nav.megaHardware.categoriesLabel,
-      featuredLabel: d.nav.megaHardware.featuredLabel,
-      viewCatalog: d.nav.megaHardware.viewCatalog,
-      catalogHref: d.nav.megaHardware.catalogHref,
-      requestQuote: d.nav.megaHardware.requestQuote,
-      quoteHref: d.nav.megaHardware.quoteHref,
-      checkCompatibility: d.nav.megaHardware.checkCompatibility,
-      compatibilityHref: d.nav.megaHardware.compatibilityHref,
-      emptyHint: d.nav.megaHardware.emptyHint,
-    },
-    resourcesMega: {
-      intro: d.nav.megaResourcesIntro,
-      viewAll: d.nav.resources,
-      viewAllHref: "/resources",
-    },
-    companyMega: {
-      intro: d.company.index.intro,
-      viewAll: d.nav.company,
-      viewAllHref: "/company",
-    },
-    langLabels: d.lang,
-    themeLabels: d.theme,
-    mobileNav: d.mobileNav,
-  };
-
-  const footerData: FooterData = {
-    locale: l,
-    footer: d.footer,
-    productsNav: footerProductsNav(d),
-    productsExploreLabel: d.nav.megaProductsExploreAll,
-    resourcesNav: resourcesNav(d),
-    companyNav: companyNav(d),
-    legalNav: legalNav(d),
+    productsLabel: d.ui.drawer.products,
+    productsAll: { label: s.nav.productsAll, href: "/products" },
+    productsIntro: s.nav.productsIntro,
+    exploreLabel: d.ui.drawer.explore,
+    cta: { quote: s.nav.bookDemo, trial: s.nav.startTrial, demo: s.nav.bookDemo },
+    trustLine: s.nav.trustLine,
   };
 
   return (
     <html
       lang={meta.htmlLang}
       dir={meta.dir}
-      data-primary-nav="expanded"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${ibmPlexArabic.variable} ${l === "ar" ? `${ibmPlexArabic.className} locale-ar` : ""} h-full antialiased`}
       suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable} ${ibmPlexArabic.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-bg text-ink">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInitScript}
-        </Script>
-        {/* Header outside Lenis so position:fixed / z-index stay viewport-rooted. */}
-        <Header data={headerData} />
-        <SmoothScroll>
-          <main className="flex-1">{children}</main>
-          <Footer data={footerData} />
-        </SmoothScroll>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="flex min-h-dvh flex-col">
+        <MotionProvider>
+          <Header data={headerData} />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer locale={l} d={d} />
+        </MotionProvider>
       </body>
     </html>
   );

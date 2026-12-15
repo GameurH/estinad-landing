@@ -84,13 +84,13 @@ export function statusDotClass(status: ProductStatus): string {
 export function statusSpectrumBadgeClass(status: ProductStatus): string {
   switch (status) {
     case "available":
-      return "border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-700 dark:text-emerald-400";
+      return "border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-700";
     case "beta":
-      return "border-amber-500/30 bg-amber-500/[0.08] text-amber-700 dark:text-amber-400";
+      return "border-amber-500/30 bg-amber-500/[0.08] text-amber-700";
     case "development":
-      return "border-sky-500/30 bg-sky-500/[0.08] text-sky-700 dark:text-sky-400";
+      return "border-sky-500/30 bg-sky-500/[0.08] text-sky-700";
     case "coming_soon":
-      return "border-violet-500/30 bg-violet-500/[0.08] text-violet-700 dark:text-violet-400";
+      return "border-violet-500/30 bg-violet-500/[0.08] text-violet-700";
     case "planned":
       return "border-line bg-surface-2 text-muted";
   }
