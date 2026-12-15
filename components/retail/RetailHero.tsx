@@ -3,7 +3,8 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ProductBlueprintMark } from "@/components/products/ProductBlueprintMark";
 import { StatusPill } from "@/components/ui/StatusPill";
 import type { RetailLandingCopy } from "@/lib/dictionaries/retail-landing/en";
-import { SectionCrosshairs, StageCrosshairs } from "./DatumCrosshairs";
+import { ProductStage } from "@/components/stage/ProductStage";
+import { SectionCrosshairs } from "./DatumCrosshairs";
 import { RetailBlueprintBg } from "./RetailBlueprintBg";
 
 /** Retail opening: the promise and trial actions, the real till running off the edge, and four plain facts. */
@@ -67,12 +68,9 @@ export function RetailHero({
       <div className="container-wide relative z-10 mt-14 lg:mt-20">
         {/* The full desktop till at every size: on narrow screens it keeps its width and runs off the far edge. */}
         <Reveal delay={0.08} className="relative -me-[40vw] sm:-me-[30vw] lg:-me-[10vw]">
-          <div className="hero-stage-fade">
-            <div className="stage relative w-[760px] max-w-none rounded-[22px] border border-line p-2 sm:w-[960px] sm:p-4 lg:w-auto lg:p-6">
-              <StageCrosshairs />
-              {stage}
-            </div>
-          </div>
+          <ProductStage depth fade className="w-[760px] max-w-none sm:w-[960px] lg:w-auto">
+            {stage}
+          </ProductStage>
           {overlay ? (
             <div className="absolute bottom-6 start-3 w-[230px] rounded-2xl border border-line bg-card/95 p-1.5 shadow-[var(--shadow-media)] backdrop-blur-xs sm:start-6 sm:w-[280px] lg:-bottom-12 lg:start-8 lg:w-[300px] xl:w-[340px]">
               {overlay}

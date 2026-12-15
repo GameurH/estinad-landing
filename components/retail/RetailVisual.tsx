@@ -10,12 +10,14 @@ function Frame({
   alt,
   eager,
   sizes,
+  bare = false,
   className = "",
 }: {
   source: RetailVisualSource;
   alt: string;
   eager?: boolean;
   sizes: (scale: number) => string;
+  bare?: boolean;
   className?: string;
 }) {
   const loading = eager ? "eager" : "lazy";
@@ -44,7 +46,7 @@ function Frame({
       : { width: "100%", height: "100%" };
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-[16px] bg-[#f9f9fa] shadow-[var(--shadow-media)] ring-1 ring-line ${className}`}
+      className={`relative w-full overflow-hidden bg-[#f9f9fa] ${bare ? "" : "rounded-[16px] shadow-[var(--shadow-media)] ring-1 ring-line"} ${className}`}
       style={{ aspectRatio: source.ratio }}
     >
       <div className="absolute inset-0 m-auto overflow-hidden" style={inner}>
@@ -77,6 +79,7 @@ export function RetailVisual({
   format = "responsive",
   eager = false,
   hint = {},
+  bare = false,
   className = "",
 }: {
   asset: RetailAsset;
@@ -85,6 +88,8 @@ export function RetailVisual({
   format?: VisualFormat | "responsive";
   eager?: boolean;
   hint?: Hint;
+  /** Leaves out the frame when a ProductStage already provides one. */
+  bare?: boolean;
   className?: string;
 }) {
   const vw = hint.mobileVw ?? 92;
@@ -94,10 +99,11 @@ export function RetailVisual({
   if (format !== "responsive") {
     return (
       <Frame
-        source={retailVisual(asset, locale, format)}
+        source={retailVisual(asset, locale, format, bare)}
         alt={alt}
         eager={eager}
         sizes={format === "mobile" ? mobileSizes : desktopSizes}
+        bare={bare}
         className={className}
       />
     );

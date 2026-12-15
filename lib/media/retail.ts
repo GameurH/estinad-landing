@@ -2,6 +2,7 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import type { Locale } from "@/lib/i18n-config";
+import windows from "./retail-windows.json";
 
 export type RetailAsset = "till" | "purchase" | "receive" | "stock" | "sell" | "understand";
 export type VisualFormat = "mobile" | "desktop";
@@ -51,19 +52,32 @@ function mirror(r: Rect): Rect {
   return { ...r, x: RAW.w - r.x - r.w };
 }
 
+/** The app window inside each saved visual, so a product stage can show the window without its backdrop. */
+function stageCrop(key: string, src: string, ratio: number): RetailVisualSource | null {
+  const m = (windows as Record<string, { size: number[]; window: number[] }>)[key];
+  if (!m) return null;
+  const [x, y, w, h] = m.window;
+  const size = { w: m.size[0], h: m.size[1] };
+  // A wide window keeps its own shape; a tall one loses only its bottom, where lists continue.
+  if (w / h >= ratio) return { kind: "raw", src, ratio: w / h, rect: { x, y, w, h }, fit: "cover", size };
+  return { kind: "raw", src, ratio, rect: { x, y, w, h: w / ratio }, fit: "cover", size };
+}
+
 /** Picks the enhanced visual when it has been saved, otherwise frames the real capture. */
-export function retailVisual(asset: RetailAsset, locale: Locale, format: VisualFormat): RetailVisualSource {
+export function retailVisual(asset: RetailAsset, locale: Locale, format: VisualFormat, stage = false): RetailVisualSource {
   const ratio = visualRatio(asset, format);
   const key = `${asset}-${locale}-${format}`;
   const file = `/images/retail/nb/${key}.png`;
   if (fs.existsSync(path.join(process.cwd(), "public", file))) {
-    return { kind: "enhanced", src: file, ratio };
+    return (stage && stageCrop(key, file, ratio)) || { kind: "enhanced", src: file, ratio };
   }
   const src = `/images/retail/raw/${captureOf[asset]}-${locale}.png`;
   if (locale === "ar" && HELD.has(key)) {
     // Until the new till capture exists, held slots show the enhanced Arabic order panel.
     const cart = "/images/retail/nb/till-ar-mobile.png";
-    if (fs.existsSync(path.join(process.cwd(), "public", cart))) return { kind: "enhanced", src: cart, ratio };
+    if (fs.existsSync(path.join(process.cwd(), "public", cart))) {
+      return (stage && stageCrop("till-ar-mobile", cart, ratio)) || { kind: "enhanced", src: cart, ratio };
+    }
     return { kind: "raw", src, ratio, rect: AR_CART, fit: "contain", size: RAW };
   }
   const base = ltrRects[asset][format];

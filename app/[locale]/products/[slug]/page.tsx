@@ -108,7 +108,7 @@ export default async function ProductRoute({ params }: Props) {
       <RetailHero
         copy={r.hero}
         facts={r.facts}
-        stage={<RetailVisual asset="till" locale={l} alt={r.hero.tillAlt} format="desktop" eager hint={{ desktopPx: 1400 }} />}
+        stage={<RetailVisual asset="till" locale={l} alt={r.hero.tillAlt} format="desktop" eager bare hint={{ desktopPx: 1400 }} />}
         overlay={<RetailFrag name="attention" locale={l} alt={x.attentionAlt} sizes="340px" eager />}
         trial={{ tag: x.trialTag, label: x.trialLink }}
         trialHref={trialHref}

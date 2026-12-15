@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n-config";
 import type { RetailLandingCopy } from "@/lib/dictionaries/retail-landing/en";
 import type { RetailAsset } from "@/lib/media/retail";
 import { SectionCrosshairs } from "./DatumCrosshairs";
+import { ProductStage } from "@/components/stage/ProductStage";
 import { RetailVisual } from "./RetailVisual";
 import { RetailWorkflowClient } from "./RetailWorkflowClient";
 import { TwoTone } from "./TwoTone";
@@ -31,10 +32,14 @@ export function RetailWorkflow({
           <RetailWorkflowClient
             stages={stages.map((s) => ({ id: s.id, navLabel: s.navLabel, title: s.title, body: s.body }))}
             mobileVisuals={stages.map((s) => (
-              <RetailVisual key={s.id} asset={s.id as RetailAsset} locale={locale} alt={alts[s.id]} format="mobile" hint={{ mobileVw: 84 }} />
+              <ProductStage key={s.id} light={false}>
+                <RetailVisual asset={s.id as RetailAsset} locale={locale} alt={alts[s.id]} format="mobile" bare hint={{ mobileVw: 84 }} />
+              </ProductStage>
             ))}
             desktopVisuals={stages.map((s) => (
-              <RetailVisual key={s.id} asset={s.id as RetailAsset} locale={locale} alt={alts[s.id]} format="desktop" hint={{ desktopPx: 1024 }} />
+              <ProductStage key={s.id} depth>
+                <RetailVisual asset={s.id as RetailAsset} locale={locale} alt={alts[s.id]} format="desktop" bare hint={{ desktopPx: 1024 }} />
+              </ProductStage>
             ))}
             navLabel={copy.stagesNavLabel}
             stepLabel={stepLabel}

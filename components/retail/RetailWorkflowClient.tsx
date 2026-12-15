@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { StageCrosshairs } from "./DatumCrosshairs";
 
 export type WorkflowStage = { id: string; navLabel: string; title: string; body: string };
 
@@ -138,8 +137,7 @@ export function RetailWorkflowClient({
             </button>
           ))}
         </div>
-        <div className="stage relative mt-6 grid rounded-[22px] border border-line p-6 xl:p-10">
-          <StageCrosshairs />
+        <div className="relative mt-10 grid pt-4">
           {stages.map((s, i) => (
             <div
               key={s.id}

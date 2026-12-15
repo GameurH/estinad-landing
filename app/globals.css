@@ -500,9 +500,68 @@
 @keyframes cash-rail { to { background-position: 140% 0, 0 0; } }
 @media (prefers-reduced-motion: reduce) { .cash-rail { animation: none; } }
 
-/* Hero till: the bottom edge fades into the page on narrow screens, where the screen runs off the side. */
-@media (max-width: 1023px) {
-  .hero-stage-fade {
-    mask-image: linear-gradient(to bottom, black 82%, transparent);
-  }
+
+/* Product stage: real captures on a lit frame, after the stage recipe in the product-screen-stage skill. */
+.ps-root { isolation: isolate; }
+.ps-light {
+  position: absolute;
+  inset: -12% -8% 20% -8%;
+  z-index: -2;
+  pointer-events: none;
+  background: url("/images/stage/light.png") 0 0 / 100% 100% no-repeat;
+  mask-image: radial-gradient(70% 80% at 0 0, #000 30%, transparent 75%);
 }
+[dir="rtl"] .ps-light { transform: scaleX(-1); }
+.ps-depth {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid;
+  pointer-events: none;
+}
+.ps-depth-1 { inset: -5px 10px 0; border-color: rgb(8 9 10 / 0.07); }
+.ps-depth-2 { inset: -10px 20px 0; border-color: rgb(8 9 10 / 0.05); }
+.ps-depth-3 { inset: -15px 30px 0; border-color: rgb(8 9 10 / 0.03); }
+.ps-frame {
+  border-radius: 20px;
+  padding: 8px;
+  background: var(--card);
+  border: 0.5px solid rgb(8 9 10 / 0.1);
+  box-shadow: 0 24px 64px -24px rgb(8 9 10 / 0.22);
+}
+.ps-panel {
+  border-radius: 12px;
+  border: 1px solid rgb(8 9 10 / 0.08);
+  z-index: 1;
+}
+.ps-shine {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid;
+  mask-image: radial-gradient(200px 200px at 0 0, #000 0%, rgb(0 0 0 / 0.6) 30%, rgb(0 0 0 / 0.2) 50%, transparent 70%);
+}
+[dir="rtl"] .ps-shine { mask-image: radial-gradient(200px 200px at 100% 0, #000 0%, rgb(0 0 0 / 0.6) 30%, rgb(0 0 0 / 0.2) 50%, transparent 70%); }
+.ps-shine-frame { inset: -0.5px; border-radius: 20px; border-color: rgb(255 255 255 / 0.9); }
+.ps-shine-panel { inset: 8px; border-radius: 12px; border-color: rgb(8 9 10 / 0.14); z-index: 2; }
+/* Grain sits on the frame only, behind the screen, so the capture stays sharp. */
+.ps-grain {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+  background: url("/images/stage/grain.jpg") 0 0 / 256px 256px;
+  mix-blend-mode: multiply;
+  opacity: 0.12;
+  z-index: 0;
+}
+.ps-fade {
+  position: absolute;
+  inset: auto -2px -64px;
+  height: calc(45% + 64px);
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(-4deg, var(--canvas) 30%, transparent 68%);
+}
+[dir="rtl"] .ps-fade { background: linear-gradient(4deg, var(--canvas) 30%, transparent 68%); }
