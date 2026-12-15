@@ -2,10 +2,10 @@
 export const retailLandingEn = {
   hero: {
     status: "Available now",
-    title: "Every sale, every product, every till. Under control.",
-    body: "ESTINAD Retail runs your tills, stock and staff from one server in your own shop. Every sale is checked and recorded there, so you can explain every number in your stock.",
-    primaryCta: "Start the 14-day trial",
-    secondaryCta: "See pricing",
+    title: "Your shop, running with precision.",
+    body: "Sales, stock, and every transaction. Connected, traceable, under control.",
+    primaryCta: "Explore Retail",
+    secondaryCta: "Request a demo",
     requirements: "Windows 10 or 11 PC. No card needed. Remote setup included.",
     tillAlt: "The ESTINAD Retail till with a cart of seven grocery items totalling 1,865 DA",
     dashboardAlt: "The ESTINAD Retail dashboard with today's revenue, orders and items that need attention",

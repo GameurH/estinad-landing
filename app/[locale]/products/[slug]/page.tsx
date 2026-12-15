@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { StickyCta } from "@/components/chrome/StickyCta";
 import { SectionCrosshairs } from "@/components/retail/DatumCrosshairs";
 import { RetailBlueprintBg } from "@/components/retail/RetailBlueprintBg";
@@ -30,6 +30,13 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 export function generateStaticParams() {
   return listedProductSlugs().map((slug) => ({ slug }));
 }
+
+export const viewport: Viewport = {
+  themeColor: "#f9f9fa",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
@@ -110,9 +117,8 @@ export default async function ProductRoute({ params }: Props) {
         facts={r.facts}
         stage={<RetailVisual asset="till" locale={l} alt={r.hero.tillAlt} format="desktop" eager bare hint={{ desktopPx: 1400 }} />}
         overlay={<RetailFrag name="attention" locale={l} alt={x.attentionAlt} sizes="340px" eager />}
-        trial={{ tag: x.trialTag, label: x.trialLink }}
-        trialHref={trialHref}
-        pricingHref={pricingHref}
+        exploreHref="#workflow"
+        demoHref={lp(l, "/demo")}
       />
       <RetailWorkflow locale={l} copy={r.features} alts={d.ui.workflow.alts} stepLabel={d.ui.workflow.step} ofLabel={d.ui.workflow.of} />
       <RetailOffline copy={r.offline} />

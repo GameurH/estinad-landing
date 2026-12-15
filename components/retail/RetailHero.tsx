@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Arrow } from "@/components/home-v4/Showcase";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProductBlueprintMark } from "@/components/products/ProductBlueprintMark";
 import { StatusPill } from "@/components/ui/StatusPill";
@@ -7,23 +8,21 @@ import { ProductStage } from "@/components/stage/ProductStage";
 import { SectionCrosshairs } from "./DatumCrosshairs";
 import { RetailBlueprintBg } from "./RetailBlueprintBg";
 
-/** Retail opening: the promise and trial actions, the real till running off the edge, and four plain facts. */
+/** Retail opening: the promise and two actions, the real till running off the edge, and four plain facts. */
 export function RetailHero({
   copy,
   facts,
   stage,
   overlay,
-  trial,
-  trialHref,
-  pricingHref,
+  exploreHref,
+  demoHref,
 }: {
   copy: RetailLandingCopy["hero"];
   facts: RetailLandingCopy["facts"];
   stage: React.ReactNode;
   overlay?: React.ReactNode;
-  trial: { tag: string; label: string };
-  trialHref: string;
-  pricingHref: string;
+  exploreHref: string;
+  demoHref: string;
 }) {
   return (
     <section className="relative overflow-clip">
@@ -40,29 +39,21 @@ export function RetailHero({
       </div>
 
       <div className="container-wide relative z-10 pt-12 sm:pt-16 lg:pt-24">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-          <Reveal className="max-w-3xl">
-            <div className="flex items-center gap-3">
-              <ProductBlueprintMark slug="retail" size={32} />
-              <StatusPill status="available" label={copy.status} />
-            </div>
-            <h1 className="t-hero mt-6">{copy.title}</h1>
-            <p className="t-lead mt-6 max-w-xl">{copy.body}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row" data-hero-cta>
-              <Link href={trialHref} className="btn btn-primary btn-lg rounded-full">{copy.primaryCta}</Link>
-              <Link href={pricingHref} className="btn btn-secondary btn-lg rounded-full">{copy.secondaryCta}</Link>
-            </div>
-            <p className="mt-4 text-sm text-ink-3">{copy.requirements}</p>
-          </Reveal>
-          <Link
-            href={trialHref}
-            className="group inline-flex items-center gap-2 self-start rounded-full border border-line bg-card/80 px-3.5 py-1.5 text-sm text-ink-2 backdrop-blur-xs transition-colors hover:border-line-strong hover:text-ink lg:mb-12 lg:self-end"
-          >
-            <span className="rounded-full border border-line bg-panel px-2 py-0.5 text-xs font-medium text-ink">{trial.tag}</span>
-            {trial.label}
-            <span aria-hidden className="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100">→</span>
-          </Link>
-        </div>
+        <Reveal className="max-w-5xl">
+          <div className="flex items-center gap-3">
+            <ProductBlueprintMark slug="retail" size={32} />
+            <StatusPill status="available" label={copy.status} />
+          </div>
+          <h1 className="t-hero mt-8 max-w-[19ch] text-[clamp(2.5rem,1.2rem+4.6vw,5.25rem)] font-semibold">{copy.title}</h1>
+          <p className="mt-6 max-w-[34rem] text-balance text-lg leading-relaxed text-ink-2 sm:mt-8 sm:text-xl">{copy.body}</p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" data-hero-cta>
+            <Link href={exploreHref} className="btn btn-primary btn-lg rounded-full">
+              {copy.primaryCta}
+              <Arrow className="size-4" />
+            </Link>
+            <Link href={demoHref} className="btn btn-secondary btn-lg rounded-full">{copy.secondaryCta}</Link>
+          </div>
+        </Reveal>
       </div>
 
       <div className="container-wide relative z-10 mt-14 lg:mt-20">

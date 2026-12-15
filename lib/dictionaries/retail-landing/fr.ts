@@ -4,10 +4,10 @@ import type { RetailLandingCopy } from "./en";
 export const retailLandingFr: RetailLandingCopy = {
   hero: {
     status: "Disponible",
-    title: "Chaque vente, chaque produit, chaque caisse. Sous contrôle.",
-    body: "ESTINAD Retail fait tourner vos caisses, votre stock et votre équipe sur un serveur installé dans votre magasin. Chaque vente y est contrôlée et enregistrée : vous savez expliquer chaque chiffre de votre stock.",
-    primaryCta: "Démarrer l'essai de 14 jours",
-    secondaryCta: "Voir les tarifs",
+    title: "Votre commerce, géré avec précision.",
+    body: "Ventes, stocks et transactions. Tout est connecté, traçable et sous contrôle.",
+    primaryCta: "Découvrir Retail",
+    secondaryCta: "Demander une démo",
     requirements: "PC Windows 10 ou 11. Sans carte bancaire. Installation à distance incluse.",
     tillAlt: "La caisse ESTINAD Retail avec un panier de sept articles d'épicerie pour 1 865 DA",
     dashboardAlt: "Le tableau de bord ESTINAD Retail avec le chiffre d'affaires du jour, les commandes et les points à surveiller",

@@ -565,3 +565,4 @@
   background: linear-gradient(-4deg, var(--canvas) 30%, transparent 68%);
 }
 [dir="rtl"] .ps-fade { background: linear-gradient(4deg, var(--canvas) 30%, transparent 68%); }
+
